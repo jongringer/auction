@@ -280,7 +280,8 @@
   .ms-banner{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px;padding:9px 11px;border-radius:12px;background:#FFFDF8;border:1px solid #EFE6D3}
   .ms-banner .ms-bl{font-size:12.5px;font-weight:800;color:#8A7A56;letter-spacing:-0.2px;word-break:keep-all}
 
-  .ms-index-h{display:flex;align-items:center;gap:6px;margin:11px 2px 6px;font-size:12.5px;font-weight:900;color:#1B365D;letter-spacing:-0.3px}
+  .ms-index-h{display:flex;align-items:center;flex-wrap:wrap;gap:2px 6px;margin:11px 2px 6px;font-size:12.5px;font-weight:900;color:#1B365D;letter-spacing:-0.3px}
+  .ms-index-h .ms-ih-t{white-space:nowrap}
   .ms-index-h small{margin-left:auto;font-size:10.5px;font-weight:800;color:#9A917F;letter-spacing:-0.1px;white-space:nowrap}
 
   .ms-foot{margin:9px 3px 0;font-size:10.5px;line-height:1.65;color:#9A917F;word-break:keep-all}
@@ -906,7 +907,7 @@
       h += msKpiTile('4주 전 대비', esc(msPct(L.w4, 1)), msCls(L.w4));
       h += msKpiTile('1년 전 대비', esc(msPct(L.yoy, 1)), msCls(L.yoy));
       h += '</div>';
-      h += '<div class="ms-cols two">' + msRegionSub(L.upTitle || '늘어난 곳', L.up, 'up') + msRegionSub(L.downTitle || '줄어든 곳', L.down, 'dn') + '</div>';
+      h += '<div class="ms-cols">' + msRegionSub(L.upTitle || '늘어난 곳', L.up, 'up') + msRegionSub(L.downTitle || '줄어든 곳', L.down, 'dn') + '</div>';
       h += '</div>';
       out.push(h);
     }
@@ -932,7 +933,7 @@
         h += '<div class="ms-cols two">' + msRegionSub(T.newHighTitle || '신고가 많은 곳', T.newHighTop, 'up', { mode: 'share' }) + msRegionSub(T.downTitle || '하락 거래 많은 곳', T.downTop, 'dn', { mode: 'share' }) + '</div>';
       }
       if (W) {
-        h += `<div class="ms-index-h">📊 ${esc(W.title || '주간 매매가격지수')}<small>${esc(W.weekText || W.week || '')}</small></div>`;
+        h += `<div class="ms-index-h"><span class="ms-ih-t">📊 ${esc(W.title || '주간 매매가격지수')}</span><small>${esc(W.weekText || W.week || '')}</small></div>`;
         h += '<div class="ms-kpis k4">';
         (W.items || []).forEach(it => {
           h += `<div class="ms-kpi"><span>${esc(it.name)}</span><b class="${msCls(it.pct)}">${esc(msPct(it.pct, it.dec != null ? it.dec : 2))}</b></div>`;
