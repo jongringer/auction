@@ -1,0 +1,105 @@
+{
+  "updatedAt": "2026-12-20",
+  "label": "2026년 12월 20일 기준",
+  "listings": {
+    "title": "매물 증감",
+    "source": "아실",
+    "sourceUrl": "https://www.houseprice-outlook.app/data/listings",
+    "asOf": "12/19",
+    "asOfText": "12월 19일 기준 · 아실 매물",
+    "region": "서울",
+    "metric": "매매 매물",
+    "total": 86653,
+    "totalText": "86,653건",
+    "wow": 1.2,
+    "w4": 5.2,
+    "yoy": 46.7,
+    "upTitle": "늘어난 곳 상위 5",
+    "up": [
+      { "name": "양천구", "pct": 3.9 },
+      { "name": "종로구", "pct": 3.8 },
+      { "name": "금천구", "pct": 3.5 },
+      { "name": "수원 영통구", "pct": 3.4 },
+      { "name": "성남 중원구", "pct": 3.4 }
+    ],
+    "downTitle": "줄어든 곳 상위 3",
+    "down": [
+      { "name": "중구", "pct": -1.1 },
+      { "name": "강남구", "pct": -0.9 },
+      { "name": "중랑구", "pct": -0.3 }
+    ]
+  },
+  "asking": {
+    "title": "호가 상승 · 하락",
+    "source": "네이버 부동산",
+    "sourceUrl": "https://www.houseprice-outlook.app/data/asking",
+    "asOf": "12/20",
+    "asOfText": "대장 단지 77곳 · 12월 20일 기준",
+    "overallLabel": "토허제 지역 전체 · 고점 대비",
+    "overallPct": -3.7,
+    "upTitle": "많이 오른 곳",
+    "upPeriod": "1주",
+    "up": [
+      { "name": "트리마제", "district": "성동구", "dong": "성수동1가", "area": 85, "price": "45억", "pct": 4.7, "listings": -1 },
+      { "name": "금천롯데캐슬골드파크1차", "district": "금천구", "dong": "독산동", "area": 85, "price": "13.5억", "pct": 2.3, "listings": 0 },
+      { "name": "마포프레스티지자이", "district": "마포구", "dong": "염리동", "area": 60, "price": "22.3억", "pct": 1.4, "listings": 0 }
+    ],
+    "downTitle": "많이 내린 곳",
+    "downPeriod": "1주",
+    "down": [
+      { "name": "래미안원베일리", "district": "서초구", "dong": "반포동", "area": 85, "price": "54.2억", "pct": -9.7, "listings": 3 },
+      { "name": "신현대12차", "district": "강남구", "dong": "압구정동", "area": 109, "price": "45억", "pct": -6.3, "listings": 3 },
+      { "name": "시범", "district": "영등포구", "dong": "여의도동", "area": 79, "price": "27.5억", "pct": -4.8, "listings": -2 }
+    ]
+  },
+  "trades": {
+    "title": "실거래가",
+    "source": "국토부 실거래",
+    "sourceUrl": "https://www.houseprice-outlook.app/data/newhigh",
+    "asOf": "11월",
+    "asOfText": "2026년 11월 계약 · 국토부 실거래 신고",
+    "scope": "서울 25개 구 + 경기 토허제 12곳 아파트 매매",
+    "totalDeals": 3450,
+    "newHigh": { "count": 1141, "pct": 33 },
+    "downDeals": { "count": 61, "pct": 2 },
+    "newHighTitle": "신고가 많은 곳",
+    "newHighTop": [
+      { "name": "성남 분당구", "pct": 58 },
+      { "name": "중랑구", "pct": 53 },
+      { "name": "성북구", "pct": 46 },
+      { "name": "영등포구", "pct": 44 },
+      { "name": "용인 수지구", "pct": 41 }
+    ],
+    "downTitle": "하락 거래 많은 곳",
+    "downTop": [
+      { "name": "강남구", "pct": 21 },
+      { "name": "서초구", "pct": 7 },
+      { "name": "영등포구", "pct": 6 },
+      { "name": "송파구", "pct": 4 },
+      { "name": "은평구", "pct": 4 }
+    ]
+  },
+  "weeklyIndex": {
+    "title": "주간 매매가격지수",
+    "source": "한국부동산원 R-ONE",
+    "sourceUrl": "https://realestateticker.kr/kr",
+    "week": "12/14 주",
+    "weekText": "2026년 12월 14일 주 · 한국부동산원 R-ONE",
+    "items": [
+      { "name": "수도권", "pct": 0.01, "dec": 2 },
+      { "name": "서울", "pct": -0.1, "dec": 2 },
+      { "name": "경기", "pct": 0.07, "dec": 2 },
+      { "name": "인천", "pct": -0.01, "dec": 2 }
+    ]
+  },
+  "notes": [
+    "실거래가는 계약 후 30일 신고 시차가 있어 직전 달(2026년 11월) 누적 거래와 주간 지수 기준으로 표시합니다.",
+    "호가·매물 수치는 네이버 부동산·아실 공개 자료를 매일 오전 갱신합니다."
+  ],
+  "sources": [
+    { "name": "아실 매물량", "url": "https://www.houseprice-outlook.app/data/listings" },
+    { "name": "네이버 부동산 대장 단지 호가", "url": "https://www.houseprice-outlook.app/data/asking" },
+    { "name": "국토부 실거래 신고가·하락 거래", "url": "https://www.houseprice-outlook.app/data/newhigh" },
+    { "name": "한국부동산원 R-ONE 주간 지수", "url": "https://realestateticker.kr/kr" }
+  ]
+}

@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- auction page v2 · 2026-12-20 · 하단 '매물 · 호가 · 실거래가 동향'(data/market_summary.json) 추가 -->
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
@@ -209,6 +210,83 @@
   .apa-line{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.45}
   @media (max-width:420px){.apa-s .apa-line{font-size:11.5px;letter-spacing:-0.4px}}
 
+  /* ── 매물 · 호가 · 실거래가 동향 (data/market_summary.json) ── */
+  .ms-section{max-width:520px;margin:16px auto 0}
+  @media (min-width:760px){ .ms-section{max-width:960px} }
+  .ms-head{margin:0 2px 8px}
+  .ms-head h2{margin:0;font-size:19px;font-weight:900;letter-spacing:-0.7px;color:#1B365D;line-height:1.3}
+  .ms-head p{margin:5px 0 0;font-size:12px;line-height:1.55;color:#958C79;word-break:keep-all}
+
+  .ms-grid{display:grid;grid-template-columns:1fr;gap:9px}
+  @media (min-width:760px){
+    .ms-grid{grid-template-columns:1fr 1fr}
+    .ms-span2{grid-column:1 / -1}
+  }
+  .ms-card{
+    min-width:0;background:#FAF7EE;border:1px solid #EFE4CC;border-radius:18px;
+    padding:12px 12px 11px;box-shadow:0 8px 20px rgba(183,167,135,.12);
+  }
+  .ms-ch{display:flex;align-items:baseline;gap:4px 8px;flex-wrap:wrap;padding:1px 2px 8px}
+  .ms-ch b{font-size:14.5px;font-weight:900;letter-spacing:-0.4px;color:#1B365D}
+  .ms-ch span{margin-left:auto;font-size:11px;font-weight:700;color:#9A917F;letter-spacing:-0.2px;word-break:keep-all}
+
+  .ms-kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:0 0 8px}
+  @media (max-width:759px){ .ms-kpis.k3 .ms-kpi:first-child{grid-column:1 / -1} }
+  @media (min-width:760px){
+    .ms-kpis.k3{grid-template-columns:repeat(3,1fr)}
+    .ms-kpis.k4{grid-template-columns:repeat(4,1fr)}
+  }
+  .ms-kpi{min-width:0;background:#FFFDF8;border:1px solid #EFE6D3;border-radius:12px;padding:8px 10px 9px}
+  .ms-kpi span{display:block;font-size:11px;font-weight:800;color:#9A917F;letter-spacing:-0.1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ms-kpi b{display:block;margin-top:2px;font-size:18px;font-weight:900;letter-spacing:-0.6px;color:#1B365D;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .ms-kpi b em{font-style:normal;font-size:11.5px;font-weight:800;color:#8C8371;margin-left:1px;letter-spacing:-0.2px}
+  .ms-kpi b.up{color:#C62828}
+  .ms-kpi b.dn{color:#1565C0}
+  .ms-kpi b.eq{color:#6E685C}
+
+  .ms-pill{
+    display:inline-block;padding:2px 7px;border-radius:999px;line-height:1.25;
+    font-size:12px;font-weight:900;letter-spacing:-0.2px;font-variant-numeric:tabular-nums;white-space:nowrap;
+  }
+  .ms-pill.up{background:#FDEAEA;color:#C62828}
+  .ms-pill.dn{background:#EAF2FC;color:#1565C0}
+  .ms-pill.eq{background:#EFECE4;color:#6E685C}
+  .ms-pill.big{font-size:16.5px;padding:4px 12px;letter-spacing:-0.4px}
+
+  .ms-sub{min-width:0;background:#FFFDF8;border:1px solid #EFE6D3;border-radius:12px;padding:8px 10px 6px}
+  .ms-sub + .ms-sub{margin-top:8px}
+  .ms-cols{display:grid;grid-template-columns:1fr;gap:8px}
+  .ms-cols .ms-sub + .ms-sub{margin-top:0}
+  @media (min-width:760px){ .ms-cols.two{grid-template-columns:1fr 1fr} }
+  .ms-sub-h{display:flex;align-items:center;gap:6px;margin:0 0 4px;font-size:12.5px;font-weight:900;letter-spacing:-0.2px;line-height:1.3}
+  .ms-sub-h.up{color:#C62828}
+  .ms-sub-h.dn{color:#1565C0}
+  .ms-sub-h small{margin-left:auto;font-size:10.5px;font-weight:800;color:#9A917F;letter-spacing:-0.1px;white-space:nowrap}
+
+  .ms-row{display:flex;align-items:center;gap:7px;min-width:0;padding:6px 0;border-top:1px solid #F4ECDC}
+  .ms-sub-h + .ms-row{border-top:0}
+  .ms-rank{flex:none;width:20px;height:20px;border-radius:6px;background:#F1EADB;color:#8A6A22;font-size:11px;font-weight:900;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+  .ms-name{flex:1;min-width:0;font-size:13.5px;font-weight:800;color:#3B362D;letter-spacing:-0.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ms-pct{flex:none;margin-left:auto}
+
+  .ms-apt{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:8px;row-gap:2px;padding:7px 0;border-top:1px solid #F4ECDC}
+  .ms-sub-h + .ms-apt{border-top:0}
+  .ms-apt-n{font-size:14px;font-weight:900;color:#3B362D;letter-spacing:-0.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ms-apt-p{font-size:15px;font-weight:900;color:#1B365D;letter-spacing:-0.4px;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+  .ms-apt-m{font-size:11.5px;font-weight:700;color:#8C8371;letter-spacing:-0.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ms-apt-r{display:flex;align-items:center;justify-content:flex-end;gap:6px;white-space:nowrap}
+  .ms-apt-l{font-size:11.5px;font-weight:800;color:#8C8371;font-variant-numeric:tabular-nums}
+
+  .ms-banner{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px;padding:9px 11px;border-radius:12px;background:#FFFDF8;border:1px solid #EFE6D3}
+  .ms-banner .ms-bl{font-size:12.5px;font-weight:800;color:#8A7A56;letter-spacing:-0.2px;word-break:keep-all}
+
+  .ms-index-h{display:flex;align-items:center;gap:6px;margin:11px 2px 6px;font-size:12.5px;font-weight:900;color:#1B365D;letter-spacing:-0.3px}
+  .ms-index-h small{margin-left:auto;font-size:10.5px;font-weight:800;color:#9A917F;letter-spacing:-0.1px;white-space:nowrap}
+
+  .ms-foot{margin:9px 3px 0;font-size:10.5px;line-height:1.65;color:#9A917F;word-break:keep-all}
+  .ms-foot b{color:#7C7261}
+  .ms-empty{margin:0;padding:16px 10px;text-align:center;font-size:13px;font-weight:700;line-height:1.6;color:#7C7261;word-break:keep-all;font-family:inherit}
+
   .toast{
     position:fixed;left:50%;bottom:24px;transform:translateX(-50%);
     background:rgba(27,54,93,.94);color:#FFFDF8;padding:9px 15px;border-radius:999px;
@@ -275,6 +353,17 @@
     <a class="sub-link" href="data/auction_monthly.csv" download>📥 엑셀 CSV 다운로드</a>
   </div>
 </div>
+
+<section class="ms-section" id="marketSummary" aria-label="매물 · 호가 · 실거래가 동향">
+  <div class="ms-head">
+    <h2>🏘️ 매물 · 호가 · 실거래가 동향</h2>
+    <p>서울 매매 매물 · 대장 단지 호가 · 실거래 신고 · 주간 매매가격지수 (<span id="msAsOf">기준일 확인 중</span>)</p>
+  </div>
+  <div class="ms-grid" id="msGrid">
+    <div class="ms-card ms-span2"><p class="ms-empty">시장 동향 데이터를 불러오는 중…</p></div>
+  </div>
+  <p class="ms-foot" id="msFoot">출처 · 아실 매물량 · 네이버 부동산 대장 단지 호가 · 국토부 실거래 신고 · 한국부동산원 R-ONE 주간 지수</p>
+</section>
 
 <div class="ov" id="apcTbl">
   <div class="mask" id="apcMask"></div>
@@ -755,6 +844,128 @@
     .catch(() => {
       $('#apaSido').textContent = '데이터를 불러오지 못했습니다.';
     });
+
+  /* ── 매물 · 호가 · 실거래가 동향 (data/market_summary.json) ── */
+  const msCls = v => (+v > 0 ? 'up' : (+v < 0 ? 'dn' : 'eq'));
+  function msPct(v, dec){
+    if (v == null || !isFinite(+v)) return '—';
+    const x = +v, d = dec == null ? 1 : dec;
+    const num = Math.abs(x).toFixed(d) + '%';
+    if (x > 0) return '▲ ' + num;
+    if (x < 0) return '▼ ' + num;
+    return num;
+  }
+  function msShare(v, dec){
+    if (v == null || !isFinite(+v)) return '—';
+    return (+v).toFixed(dec == null ? 0 : dec) + '%';
+  }
+  function msKpiTile(label, valueHtml, cls){
+    return `<div class="ms-kpi"><span>${esc(label)}</span><b class="${cls || ''}">${valueHtml}</b></div>`;
+  }
+  function msRegionSub(title, items, tone, opts){
+    const list = items || [];
+    if (!list.length) return '';
+    const share = opts && opts.mode === 'share';
+    return `<div class="ms-sub"><div class="ms-sub-h ${tone}">${esc(title)}</div>` +
+      list.map((it, i) => {
+        const dec = it.dec != null ? it.dec : (share ? 0 : 1);
+        const txt = share ? msShare(it.pct, dec) : msPct(it.pct, dec);
+        return `<div class="ms-row"><span class="ms-rank">${i + 1}</span>` +
+          `<span class="ms-name">${esc(it.name)}</span>` +
+          `<span class="ms-pct ms-pill ${msCls(it.pct)}">${esc(txt)}</span></div>`;
+      }).join('') + '</div>';
+  }
+  function msAptSub(title, period, items, tone){
+    const list = items || [];
+    if (!list.length) return '';
+    return `<div class="ms-sub"><div class="ms-sub-h ${tone}">${esc(title)}` +
+      (period ? `<small>${esc(period)} 기준 · 호가 / 매물</small>` : '') + `</div>` +
+      list.map(it => {
+        const met = [it.district, it.dong].filter(Boolean).join(' ') + (it.area ? ` · ${it.area}㎡` : '');
+        const lv = it.listings;
+        const dTxt = (lv == null) ? '' : ('매물 ' + (lv > 0 ? '+' + lv : (lv < 0 ? '-' + Math.abs(lv) : '0')));
+        return `<div class="ms-apt">` +
+          `<span class="ms-apt-n">${esc(it.name)}</span>` +
+          `<span class="ms-apt-p">${esc(it.price || '—')}</span>` +
+          `<span class="ms-apt-m">${esc(met)}</span>` +
+          `<span class="ms-apt-r"><span class="ms-pill ${msCls(it.pct)}">${esc(msPct(it.pct, it.dec != null ? it.dec : 1))}</span>` +
+          (dTxt ? `<span class="ms-apt-l">${esc(dTxt)}</span>` : '') + `</span></div>`;
+      }).join('') + '</div>';
+  }
+  function renderMarketSummary(ms){
+    const grid = $('#msGrid');
+    if (!grid) return;
+    const L = ms.listings || null, A = ms.asking || null, T = ms.trades || null, W = ms.weeklyIndex || null;
+    const out = [];
+    if (L) {
+      let h = '<div class="ms-card">';
+      h += `<div class="ms-ch"><b>📦 ${esc(L.title || '매물 증감')}</b><span>${esc(L.asOfText || '')}</span></div>`;
+      h += '<div class="ms-kpis k4">';
+      h += msKpiTile(`${L.region || '서울'} ${L.metric || '매매 매물'}`, esc(L.totalText || (L.total != null ? aptNum(L.total) + '건' : '—')), '');
+      h += msKpiTile('전주 대비', esc(msPct(L.wow, 1)), msCls(L.wow));
+      h += msKpiTile('4주 전 대비', esc(msPct(L.w4, 1)), msCls(L.w4));
+      h += msKpiTile('1년 전 대비', esc(msPct(L.yoy, 1)), msCls(L.yoy));
+      h += '</div>';
+      h += '<div class="ms-cols two">' + msRegionSub(L.upTitle || '늘어난 곳', L.up, 'up') + msRegionSub(L.downTitle || '줄어든 곳', L.down, 'dn') + '</div>';
+      h += '</div>';
+      out.push(h);
+    }
+    if (A) {
+      let h = '<div class="ms-card">';
+      h += `<div class="ms-ch"><b>📈 ${esc(A.title || '호가 상승 · 하락')}</b><span>${esc(A.asOfText || '')}</span></div>`;
+      h += `<div class="ms-banner"><span class="ms-bl">${esc(A.overallLabel || '토허제 지역 전체 · 고점 대비')}</span>` +
+        `<span class="ms-pill big ${msCls(A.overallPct)}">${esc(msPct(A.overallPct, 1))}</span></div>`;
+      h += msAptSub(A.upTitle || '많이 오른 곳', A.upPeriod || '1주', A.up, 'up');
+      h += msAptSub(A.downTitle || '많이 내린 곳', A.downPeriod || '1주', A.down, 'dn');
+      h += '</div>';
+      out.push(h);
+    }
+    if (T || W) {
+      let h = '<div class="ms-card ms-span2">';
+      if (T) {
+        h += `<div class="ms-ch"><b>💹 ${esc(T.title || '실거래가')}</b><span>${esc(T.asOfText || '')}</span></div>`;
+        h += '<div class="ms-kpis k3">';
+        h += msKpiTile('11월 서울·경기 토허제 거래', esc(aptNum(T.totalDeals)) + '<em>건</em>', '');
+        h += msKpiTile('신고가', esc(aptNum(T.newHigh && T.newHigh.count)) + `<em>건 (${esc(T.newHigh && T.newHigh.pct != null ? T.newHigh.pct : '—')}%)</em>`, 'up');
+        h += msKpiTile('하락 거래', esc(aptNum(T.downDeals && T.downDeals.count)) + `<em>건 (${esc(T.downDeals && T.downDeals.pct != null ? T.downDeals.pct : '—')}%)</em>`, 'dn');
+        h += '</div>';
+        h += '<div class="ms-cols two">' + msRegionSub(T.newHighTitle || '신고가 많은 곳', T.newHighTop, 'up', { mode: 'share' }) + msRegionSub(T.downTitle || '하락 거래 많은 곳', T.downTop, 'dn', { mode: 'share' }) + '</div>';
+      }
+      if (W) {
+        h += `<div class="ms-index-h">📊 ${esc(W.title || '주간 매매가격지수')}<small>${esc(W.weekText || W.week || '')}</small></div>`;
+        h += '<div class="ms-kpis k4">';
+        (W.items || []).forEach(it => {
+          h += `<div class="ms-kpi"><span>${esc(it.name)}</span><b class="${msCls(it.pct)}">${esc(msPct(it.pct, it.dec != null ? it.dec : 2))}</b></div>`;
+        });
+        h += '</div>';
+      }
+      h += '</div>';
+      out.push(h);
+    }
+    grid.innerHTML = out.length ? out.join('') : '<div class="ms-card ms-span2"><p class="ms-empty">표시할 동향 데이터가 없습니다.</p></div>';
+    const foot = $('#msFoot');
+    if (foot) {
+      const notes = (ms.notes || []).filter(Boolean).join(' ');
+      const srcNames = (ms.sources || []).map(s => s && s.name).filter(Boolean).join(' · ');
+      foot.innerHTML = (notes ? `<b>※</b> ${esc(notes)}` : '') + (srcNames ? `${notes ? ' · ' : ''}<b>출처</b> ${esc(srcNames)}` : '');
+      if (!foot.innerHTML) foot.textContent = '출처 · 아실 매물량 · 네이버 부동산 대장 단지 호가 · 국토부 실거래 신고 · 한국부동산원 R-ONE 주간 지수';
+    }
+  }
+  function fallbackMarketSummary(){
+    const grid = $('#msGrid');
+    if (grid) grid.innerHTML = '<div class="ms-card ms-span2"><p class="ms-empty">매물 · 호가 · 실거래가 동향을 불러오지 못했어요.<br>잠시 후 새로고침해 주세요.</p></div>';
+    const asOf = $('#msAsOf');
+    if (asOf) asOf.textContent = '기준일 확인 불가';
+  }
+  fetch('data/market_summary.json?t=' + Date.now())
+    .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(ms => {
+      if (!ms || typeof ms !== 'object') throw new Error('invalid market_summary.json');
+      const asOf = $('#msAsOf');
+      if (asOf) asOf.textContent = ms.label || (ms.updatedAt ? ms.updatedAt + ' 기준' : '기준일 확인 중');
+      renderMarketSummary(ms);
+    })
+    .catch(fallbackMarketSummary);
 })();
 </script>
 </body>
