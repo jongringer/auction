@@ -944,7 +944,7 @@
       out.push(h);
     }
     grid.innerHTML = out.length ? out.join('') : '<div class="ms-card ms-span2"><p class="ms-empty">표시할 동향 데이터가 없습니다.</p></div>';
-    const wkWrap=document.createElement('div');wkWrap.innerHTML=window.weeklyMapHtml?weeklyMapHtml(ms.weeklyMap):'';const wkCard=grid.querySelector('.ms-span2');if(wkCard&&wkWrap.firstChild)wkCard.appendChild(wkWrap.firstChild);const foot = $('#msFoot');
+    const wkWrap=document.createElement('div');wkWrap.innerHTML=window.weeklyMapHtml?weeklyMapHtml(ms.weeklyMap):'';const wkCard=grid.querySelector('.ms-span2');if(wkCard)while(wkWrap.firstChild)wkCard.appendChild(wkWrap.firstChild);const foot = $('#msFoot');
     if (foot) {
       const notes = (ms.notes || []).filter(Boolean).join(' ');
       const srcNames = (ms.sources || []).map(s => s && s.name).filter(Boolean).join(' · ');
