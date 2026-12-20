@@ -123,8 +123,9 @@
       function yOf(v) { return pad.t + ((maxV - v) / (maxV - minV)) * ph; }
       function yOfL(v) { return pad.t + ((maxL - v) / (maxL - minL)) * ph; }
 
-      var hasZero = !isCum && minV < 0 && maxV > 0;
-      var y0 = hasZero ? yOf(0) : null;
+      var baseVal = isCum ? 100 : 0;
+      var hasBase = minV < baseVal && maxV > baseVal;
+      var yBase = hasBase ? yOf(baseVal) : null;
       g.lineWidth = 1;
       g.font = '700 10.5px sans-serif';
       g.textBaseline = 'middle';
@@ -133,9 +134,9 @@
         var gy = yOf(gv);
         g.strokeStyle = 'rgba(138,126,106,0.16)';
         g.beginPath(); g.moveTo(pad.l, gy); g.lineTo(w - pad.r, gy); g.stroke();
-        if (!hasZero || Math.abs(gy - y0) >= 12) {
+        if (!hasBase || Math.abs(gy - yBase) >= 12) {
           g.textAlign = 'right';
-          g.fillStyle = isCum ? '#7A6F5D' : (gv > 0.005 ? '#C62828' : (gv < -0.005 ? '#1548A0' : '#20304D'));
+          g.fillStyle = gv > baseVal + 0.005 ? '#C62828' : (gv < baseVal - 0.005 ? '#1548A0' : '#20304D');
           g.fillText(isCum ? gv.toFixed(0) : (gv > 0 ? '+' : '') + gv.toFixed(1) + '%', pad.l - 5, gy);
         }
       }
@@ -151,16 +152,16 @@
           }
         }
       }
-      if (hasZero) {
+      if (hasBase) {
         g.save();
         g.strokeStyle = 'rgba(32,48,77,0.68)';
         g.lineWidth = 1.6;
-        g.beginPath(); g.moveTo(pad.l, y0); g.lineTo(w - pad.r, y0); g.stroke();
+        g.beginPath(); g.moveTo(pad.l, yBase); g.lineTo(w - pad.r, yBase); g.stroke();
         g.font = '900 11.5px sans-serif';
         g.textAlign = 'right';
         g.textBaseline = 'middle';
         g.fillStyle = '#20304D';
-        g.fillText('0%', pad.l - 5, y0);
+        g.fillText(isCum ? '100' : '0%', pad.l - 5, yBase);
         g.restore();
       }
 
