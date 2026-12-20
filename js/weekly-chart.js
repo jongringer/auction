@@ -28,6 +28,11 @@
       '.wk-chart-reset{position:absolute;right:42px;top:6px;z-index:2;display:none;border:1px solid #EAE0CC;background:rgba(255,253,249,.95);color:#4A453C;font-size:11px;font-weight:800;border-radius:999px;padding:4px 10px;box-shadow:0 2px 6px rgba(150,130,95,.18);cursor:pointer}',
       '.wk-chart-box.zoomed .wk-chart-reset{display:block}',
       '.wk-chart-box canvas{width:100%;height:100%;display:block}',
+      '.wk-chart-tip{position:absolute;top:6px;z-index:4;pointer-events:none;background:#1B365D;color:#FFFDF8;border-radius:12px;padding:8px 11px;font-size:12px;font-weight:800;line-height:1.45;box-shadow:0 8px 20px rgba(19,49,92,.28);white-space:nowrap;font-variant-numeric:tabular-nums}',
+      '.wk-chart-tip b{display:block;font-size:12.5px;color:#FFE8B0;margin-bottom:2px}',
+      '.wk-chart-tip .s{color:#FF9C92;display:block}',
+      '.wk-chart-tip .c{color:#9AC5FF;display:block}',
+      '.wk-chart-tip .l{color:#7EE7A8;display:block}',
       '.wk-chart-sub{margin:6px 0 0;font-size:11px;color:#8A7E6A;font-weight:700}'
     ].join('');
     document.head.appendChild(s);
@@ -106,10 +111,14 @@
       if (!isCum) { minV = Math.min(minV, -0.2); maxV = Math.max(maxV, 0.2); }
       var span = Math.max(0.1, maxV - minV);
       minV -= span * 0.08; maxV += span * 0.08;
-      var minL = lvals.length ? Math.min.apply(null, lvals) : 2;
-      var maxL = lvals.length ? Math.max.apply(null, lvals) : 8;
-      var spanL = Math.max(0.5, maxL - minL);
-      minL = Math.max(0, minL - spanL * 0.12); maxL += spanL * 0.12;
+      var rawMinL = lvals.length ? Math.min.apply(null, lvals) : 2;
+      var rawMaxL = lvals.length ? Math.max.apply(null, lvals) : 8;
+      var rawSpanL = Math.max(0.2, rawMaxL - rawMinL);
+      var rawStepL = rawSpanL / 4;
+      var stepL = rawStepL <= 0.1 ? 0.1 : (rawStepL <= 0.2 ? 0.2 : (rawStepL <= 0.5 ? 0.5 : (rawStepL <= 1 ? 1 : Math.ceil(rawStepL))));
+      var minL = Math.max(0, Math.floor((rawMinL - rawSpanL * 0.05) / stepL) * stepL);
+      var maxL = Math.ceil((rawMaxL + rawSpanL * 0.05) / stepL) * stepL;
+      if (maxL <= minL) maxL = minL + stepL * 4;
       function xOf(i) { return pad.l + (pts.length === 1 ? pw / 2 : (i / (pts.length - 1)) * pw); }
       function yOf(v) { return pad.t + ((maxV - v) / (maxV - minV)) * ph; }
       function yOfL(v) { return pad.t + ((maxL - v) / (maxL - minL)) * ph; }
@@ -121,7 +130,6 @@
       g.textBaseline = 'middle';
       for (var k = 0; k <= 4; k++) {
         var gv = minV + ((maxV - minV) * k / 4);
-        var gl = minL + ((maxL - minL) * k / 4);
         var gy = yOf(gv);
         g.strokeStyle = 'rgba(138,126,106,0.16)';
         g.beginPath(); g.moveTo(pad.l, gy); g.lineTo(w - pad.r, gy); g.stroke();
@@ -130,10 +138,17 @@
           g.fillStyle = isCum ? '#7A6F5D' : (gv > 0.005 ? '#C62828' : (gv < -0.005 ? '#1548A0' : '#20304D'));
           g.fillText(isCum ? gv.toFixed(0) : (gv > 0 ? '+' : '') + gv.toFixed(1) + '%', pad.l - 5, gy);
         }
-        if (lvals.length) {
-          g.textAlign = 'left';
-          g.fillStyle = '#166E3C';
-          g.fillText(gl.toFixed(1) + '%', w - pad.r + 4, gy);
+      }
+      if (lvals.length) {
+        g.textAlign = 'left';
+        g.fillStyle = '#166E3C';
+        var lastLY = 9999;
+        for (var lvTick = minL; lvTick <= maxL + stepL * 0.01; lvTick += stepL) {
+          var lgy = yOfL(lvTick);
+          if (Math.abs(lastLY - lgy) >= 18) {
+            g.fillText(lvTick.toFixed(1) + '%', w - pad.r + 4, lgy);
+            lastLY = lgy;
+          }
         }
       }
       if (hasZero) {
@@ -215,6 +230,24 @@
           + '<span class="c">수도권 ' + cvTxt + '</span>'
           + '<span class="l">대출 ' + lvTxt + '</span>';
       }
+      var tip = host.querySelector('#wkChartTip');
+      if (tip) {
+        if (WKC.hoverIdx >= 0) {
+          var svT = mp.s == null ? '–' : (isCum ? mp.si.toFixed(1) : (mp.s > 0 ? '+' : '') + mp.s.toFixed(2) + '%');
+          var cvT = mp.c == null ? '–' : (isCum ? mp.ci.toFixed(1) : (mp.c > 0 ? '+' : '') + mp.c.toFixed(2) + '%');
+          var lvT = mp.l == null ? '–' : mp.l.toFixed(2) + '%';
+          tip.innerHTML = '<b>' + mp.d.replace(/-/g, '.') + '</b>'
+            + '<span class="s">서울 ' + svT + '</span>'
+            + '<span class="c">수도권 ' + cvT + '</span>'
+            + '<span class="l">대출금리 ' + lvT + '</span>';
+          tip.hidden = false;
+          var tw = tip.offsetWidth || 128;
+          var tx = mx > w / 2 ? mx - tw - 10 : mx + 10;
+          tip.style.left = Math.max(pad.l, Math.min(w - pad.r - tw, tx)) + 'px';
+        } else {
+          tip.hidden = true;
+        }
+      }
     }
 
     function zoomBy(centerFrac, factor) {
@@ -246,7 +279,7 @@
         + '<button type="button" data-wkcmode="cum">누적(06=100)</button>'
         + '</div></div>'
         + '<div class="wk-chart-read" id="wkChartRead"></div>'
-        + '<div class="wk-chart-box" id="wkChartBox"><canvas id="wkChartCanvas"></canvas><button type="button" class="wk-chart-reset" id="wkChartReset">원래대로</button></div>'
+        + '<div class="wk-chart-box" id="wkChartBox"><canvas id="wkChartCanvas"></canvas><div class="wk-chart-tip" id="wkChartTip" hidden></div><button type="button" class="wk-chart-reset" id="wkChartReset">원래대로</button></div>'
         + '<p class="wk-chart-sub">※ 2006.01~2012.04는 월간 변동률, 2012.05~현재는 주간 변동률 · 두 손가락·더블탭으로 확대, 터치로 수치 확인</p>'
         + '</div>';
 
