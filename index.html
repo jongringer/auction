@@ -293,7 +293,7 @@
     background:rgba(27,54,93,.94);color:#FFFDF8;padding:9px 15px;border-radius:999px;
     font-size:12px;font-weight:800;z-index:90;display:none;white-space:nowrap;
   }
-.wk-map{margin-top:12px;background:#FFFDF8;border:1px solid #EFE6D3;border-radius:12px;padding:11px 10px 9px}.wk-head{display:flex;align-items:center;flex-wrap:wrap;gap:2px 6px;margin:0 2px 8px;font-size:12.5px;font-weight:900;color:#1B365D}.wk-head small{margin-left:auto;font-size:10.5px;font-weight:800;color:#9A917F}.wk-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}.wk-cell{border-radius:7px;padding:6px 1px;text-align:center;min-height:44px;display:flex;flex-direction:column;justify-content:center;color:#3B362D}.wk-cell.empty{background:transparent}.wk-name{font-size:11px;font-weight:800;line-height:1.15;white-space:nowrap}.wk-name-mid{font-size:13px}.wk-val{font-size:11.5px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}.wk-legend{display:flex;justify-content:space-between;gap:8px;margin-top:8px;font-size:10.5px;font-weight:800;color:#9A917F}.wk-legend .dn{color:#1565C0}.wk-legend .up{color:#C62828}.cat-img{margin:16px 0 0}.cat-img img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid #EFE6D3}@media(max-width:430px){.wk-grid{gap:3px}.wk-cell{min-height:40px;padding:5px 0}.wk-name{font-size:9.5px}.wk-name-mid{font-size:11.5px}.wk-val{font-size:10px}} </style>
+.cat-img{margin:16px 0 0}.cat-img img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid #EFE6D3}</style>
 </head>
 <body>
 <div class="wrap">
@@ -893,7 +893,7 @@
           (dTxt ? `<span class="ms-apt-l">${esc(dTxt)}</span>` : '') + `</span></div>`;
       }).join('') + '</div>';
   }
-  /* 주간변동률 지도: 일산 동·서 합산(평균), 상동=부천 원미, 평촌=안양 동안. 색 농도는 ±0.30%에서 포화. */ function weeklyColor(v){if(v==null||isNaN(v))return'#F3EFE7';var t=Math.min(Math.abs(v)/0.3,1);function mix(a,b){return Math.round(a+(b-a)*Math.pow(t,0.65));}var c=v>=0?[mix(253,198),mix(238,40),mix(238,40)]:[mix(238,21),mix(244,72),mix(253,160)];return'rgb('+c.join(',')+')';} function weeklyMapHtml(M){if(!M||!M.values)return'';var V=M.values;function avg(keys){var s=0,n=0;keys.forEach(function(k){if(V[k]!=null){s+=V[k];n++;}});return n?s/n:null;}var cells=[null,['일산',['고양시일산동구','고양시일산서구'],1],null,null,null,['강북','강북구'],['도봉','도봉구'],['노원','노원구'],null,null,['김포','김포시'],null,['은평','은평구'],['성북','성북구'],['동대문','동대문구'],['중랑','중랑구'],null,null,['하남','하남시'],null,['검단','인천검단구'],['강서','강서구'],['마포','마포구'],['서대문','서대문구'],['종로','종로구'],['중구','중구'],['성동','성동구'],['광진','광진구'],['강동','강동구'],null,['서해','인천서해구'],['양천','양천구'],['구로','구로구'],['영등포','영등포구'],['용산','용산구'],['동작','동작구'],['서초','서초구'],['강남','강남구'],['송파','송파구'],null,['연수','인천연수구'],['상동','부천시원미구',1],['광명','광명시'],['금천','금천구'],['관악','관악구'],['과천','과천시'],['수정','성남시수정구'],['중원','성남시중원구'],null,null,null,null,['평촌','안양시동안구',1],null,null,null,['수지','용인시수지구'],['분당','성남시분당구'],null,null,null,['화성','화성시'],['영통','수원시영통구'],null,null,null,null,null,null,null];return weeklyMapCells(M,V,cells,avg);} function weeklyMapCells(M,V,cells,avg){var h='<div class="wk-map"><div class="wk-head"><span>🗺️ '+esc(M.title||'주간변동률 지도')+'</span><small>'+esc(M.asOfText||'')+'</small></div><div class="wk-grid">';cells.forEach(function(c){if(!c){h+='<div class="wk-cell empty"></div>';return;}var v=Array.isArray(c[1])?avg(c[1]):V[c[1]];var txt=v==null?'—':(v>0?'+':'')+v.toFixed(2);var fg=v!=null&&Math.abs(v)>=0.3?'color:#fff;':'';h+='<div class="wk-cell" title="'+esc(c[0]+' '+txt+'%')+'" style="background:'+weeklyColor(v)+';'+fg+'"><span class="wk-name'+(c[2]?' wk-name-mid':'')+'">'+esc(c[0])+'</span><span class="wk-val">'+txt+'</span></div>';});h+='</div><div class="wk-legend"><span class="dn">■ 하락 -0.30% 이하</span><span>일산 동·서 합산 · 상동(부천 원미) · 평촌(안양 동안)</span><span class="up">상승 +0.30% 이상 ■</span></div></div>';return h;} function renderMarketSummary(ms){
+  function renderMarketSummary(ms){
     const grid = $('#msGrid');
     if (!grid) return;
     const L = ms.listings || null, A = ms.asking || null, T = ms.trades || null, W = ms.weeklyIndex || null;
@@ -944,7 +944,7 @@
       out.push(h);
     }
     grid.innerHTML = out.length ? out.join('') : '<div class="ms-card ms-span2"><p class="ms-empty">표시할 동향 데이터가 없습니다.</p></div>';
-    const wkWrap=document.createElement('div');wkWrap.innerHTML=weeklyMapHtml(ms.weeklyMap);const wkCard=grid.querySelector('.ms-span2');if(wkCard&&wkWrap.firstChild)wkCard.appendChild(wkWrap.firstChild);const foot = $('#msFoot');
+    const wkWrap=document.createElement('div');wkWrap.innerHTML=window.weeklyMapHtml?weeklyMapHtml(ms.weeklyMap):'';const wkCard=grid.querySelector('.ms-span2');if(wkCard&&wkWrap.firstChild)wkCard.appendChild(wkWrap.firstChild);const foot = $('#msFoot');
     if (foot) {
       const notes = (ms.notes || []).filter(Boolean).join(' ');
       const srcNames = (ms.sources || []).map(s => s && s.name).filter(Boolean).join(' · ');
@@ -969,5 +969,5 @@
     .catch(fallbackMarketSummary);
 })();
 </script>
-</body>
+<script src="js/weekly-map.js"></script></body>
 </html>
