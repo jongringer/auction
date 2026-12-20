@@ -14,7 +14,7 @@ window.weeklyMapHtml=function(M){
  function fmt(v){return v==null?'':(v>0?'+':'')+v.toFixed(2)+'%';}
  var paths='',shadow='',bevel='',labels='';
  WEEKLY_GEO.regions.forEach(function(r){var v=values[r.key];shadow+='<path d="'+r.d+'"/>';paths+='<path d="'+r.d+'" fill="'+weeklyColor(v,0.3)+'"><title>'+r.name.replace('\\n',' ')+' '+fmt(v)+'</title></path>';bevel+='<path d="'+r.d+'" fill="url(#wkBevelGrad)"/>';
-  var lines=r.name.split('\\n');
+  var lines=r.name.split(String.fromCharCode(10));
   if(lines.length>1){labels+='<text x="'+r.x+'" y="'+(r.y-18)+'" class="wk-name wk-name-west">'+lines[0]+'</text><text x="'+r.x+'" y="'+(r.y+8)+'" class="wk-name wk-name-west">'+lines[1]+'</text><text x="'+r.x+'" y="'+(r.y+36)+'" class="wk-val wk-val-west">'+fmt(v)+'</text>';}
   else if(r.west){labels+='<text x="'+r.x+'" y="'+(r.y-6)+'" class="wk-name wk-name-west">'+r.name+'</text><text x="'+r.x+'" y="'+(r.y+20)+'" class="wk-val wk-val-west">'+fmt(v)+'</text>';}
   else{labels+='<text x="'+r.x+'" y="'+(r.y-3)+'" class="wk-name">'+r.name+'</text><text x="'+r.x+'" y="'+(r.y+13)+'" class="wk-val">'+fmt(v)+'</text>';}
