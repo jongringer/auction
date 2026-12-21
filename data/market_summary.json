@@ -5,43 +5,47 @@
     "title": "매물 증감",
     "source": "아실",
     "sourceUrl": "https://www.houseprice-outlook.app/data/listings",
-    "asOf": "12/20",
-    "asOfText": "12월 20일 기준 · 아실 매물",
+    "asOf": "12/21",
+    "asOfText": "12월 21일 기준 · 아실 매물",
     "region": "서울",
     "metric": "매매 매물",
-    "total": 86284,
-    "totalText": "86,284건",
-    "wow": 1.2,
-    "w4": 4.7,
-    "yoy": 47.7,
+    "total": 85293,
+    "totalText": "85,293건",
+    "wow": 1.5,
+    "w4": 5.0,
+    "yoy": 48.3,
     "upTitle": "늘어난 곳 상위 5",
     "up": [
+      {
+        "name": "수원 영통구",
+        "pct": 4.5
+      },
       {
         "name": "양천구",
         "pct": 4.4
       },
       {
-        "name": "수원 영통구",
-        "pct": 3.6
+        "name": "광명시",
+        "pct": 3.1
       },
       {
-        "name": "성남 중원구",
-        "pct": 3.3
+        "name": "성북구",
+        "pct": 3.1
       },
       {
-        "name": "금천구",
-        "pct": 3.2
-      },
-      {
-        "name": "종로구",
-        "pct": 3.2
+        "name": "용산구",
+        "pct": 2.8
       }
     ],
-    "downTitle": "줄어든 곳 상위 1",
+    "downTitle": "줄어든 곳 상위 2",
     "down": [
       {
         "name": "강남구",
-        "pct": -0.4
+        "pct": -0.5
+      },
+      {
+        "name": "성남 수정구",
+        "pct": -0.2
       }
     ]
   },
