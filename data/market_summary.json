@@ -49,8 +49,8 @@
     "title": "호가 상승 · 하락",
     "source": "네이버 부동산",
     "sourceUrl": "https://www.houseprice-outlook.app/data/asking",
-    "asOf": "12/20",
-    "asOfText": "대장 단지 77곳 · 12월 20일 기준",
+    "asOf": "12/21",
+    "asOfText": "대장 단지 77곳 · 12월 21일 기준",
     "overallLabel": "토허제 지역 전체 · 고점 대비",
     "overallPct": -3.7,
     "upTitle": "많이 오른 곳",
@@ -63,7 +63,16 @@
         "area": 85,
         "price": "45억",
         "pct": 4.7,
-        "listings": -1
+        "listings": 0
+      },
+      {
+        "name": "래미안원베일리",
+        "district": "서초구",
+        "dong": "반포동",
+        "area": 85,
+        "price": "56억",
+        "pct": 3.3,
+        "listings": -3
       },
       {
         "name": "금천롯데캐슬골드파크1차",
@@ -73,29 +82,11 @@
         "price": "13.5억",
         "pct": 2.3,
         "listings": 0
-      },
-      {
-        "name": "마포프레스티지자이",
-        "district": "마포구",
-        "dong": "염리동",
-        "area": 60,
-        "price": "22.3억",
-        "pct": 1.4,
-        "listings": 0
       }
     ],
     "downTitle": "많이 내린 곳",
     "downPeriod": "1주",
     "down": [
-      {
-        "name": "래미안원베일리",
-        "district": "서초구",
-        "dong": "반포동",
-        "area": 85,
-        "price": "54.2억",
-        "pct": -9.7,
-        "listings": 3
-      },
       {
         "name": "신현대12차",
         "district": "강남구",
@@ -103,7 +94,7 @@
         "area": 109,
         "price": "45억",
         "pct": -6.3,
-        "listings": 3
+        "listings": 0
       },
       {
         "name": "시범",
@@ -112,7 +103,16 @@
         "area": 79,
         "price": "27.5억",
         "pct": -4.8,
-        "listings": -2
+        "listings": 0
+      },
+      {
+        "name": "올림픽파크포레온",
+        "district": "강동구",
+        "dong": "둔촌동",
+        "area": 85,
+        "price": "24억",
+        "pct": -4.0,
+        "listings": -3
       }
     ]
   },
