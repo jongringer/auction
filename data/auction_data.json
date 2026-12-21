@@ -1,8 +1,8 @@
 {
-  "seoul": 557,
-  "gyeonggi": 880,
+  "seoul": 558,
+  "gyeonggi": 855,
   "incheon": 325,
-  "total": 1762,
+  "total": 1738,
   "updatedAt": "2026-12-21",
   "source": "AUCT (auct.kr, 로그인 불필요)",
   "baseRate": 3.25,
@@ -263,7 +263,7 @@
       1319,
       1280,
       1420,
-      1674
+      1671
     ],
     "baseRates": [
       3.5,
@@ -827,7 +827,7 @@
     {
       "date": "2026-12-21",
       "label": "12.21",
-      "total": 1762,
+      "total": 1738,
       "baseRate": 3.25,
       "loanRate": 4.8
     }
@@ -884,10 +884,10 @@
     },
     {
       "date": "2026-12-21",
-      "seoul": 557,
-      "gyeonggi": 880,
+      "seoul": 558,
+      "gyeonggi": 855,
       "incheon": 325,
-      "total": 1762
+      "total": 1738
     }
   ],
   "monthlyHistory": {
@@ -1146,7 +1146,7 @@
       1319,
       1280,
       1420,
-      1674
+      1671
     ],
     "baseRates": [
       3.5,
