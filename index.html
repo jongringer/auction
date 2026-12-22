@@ -560,19 +560,19 @@
 </section>
 
 <!-- 🔥 급매탐색 (호가 하락순) TOP 20 — data/bargain_top20.json (2026-12-22, 서울 대장주 단일 기준)
-     · 59㎡: 서울 대장 단지 전용 58~60㎡ 14곳 전수 · 호가 하락순
-     · 84㎡: 서울 대장 단지 전용 84~85㎡ 34곳 중 낙폭 상위 20곳
+     · 기본 = 84㎡ (33~34평): 서울 대장 단지 전용 84~85㎡ 34곳 중 낙폭 상위 20곳 (2026-12-22 사용자 요청: 34평 먼저, 25평은 선택)
+     · 선택 = 59㎡ (25평): 서울 대장 단지 전용 58~60㎡ 14곳 전수 · 호가 하락순
      · 디자인: 차분한 크림 × 딥네이비 × 은은한 골드 -->
 <div class="bg-section">
   <section class="bg-wrap" id="aptBargain" aria-label="급매탐색 호가 하락순 TOP 20">
     <div class="bg-hero">
-      <span class="bg-pill" id="bgBadge">서울 대장주 · 전용 58~60㎡ · 2026.12.22 기준</span>
+      <span class="bg-pill" id="bgBadge">서울 대장주 · 전용 84~85㎡ · 2026.12.22 기준</span>
       <h3 class="bg-h"><span class="l1">🔥 급매탐색</span> : <span class="l2">호가 하락순 TOP20</span></h3>
       <p class="bg-sub" id="bgSub">불러오는 중…</p>
     </div>
     <div class="bg-seg" id="bgSeg" role="tablist" aria-label="전용 면적 선택">
-      <button type="button" role="tab" class="on" aria-selected="true" data-bg-area="59">전용 59㎡ <i>(25평)</i></button>
-      <button type="button" role="tab" aria-selected="false" data-bg-area="84">전용 84㎡ <i>(33~34평)</i></button>
+      <button type="button" role="tab" class="on" aria-selected="true" data-bg-area="84">전용 84㎡ <i>(33~34평)</i></button>
+      <button type="button" role="tab" aria-selected="false" data-bg-area="59">전용 59㎡ <i>(25평)</i></button>
     </div>
     <div class="bg-sectitle"><h4>급매 핵심 지표</h4><span id="bgQMeta">기준일 확인 중</span></div>
     <div class="bg-quad" id="bgQuad" aria-label="급매탐색 핵심 지표 4개">
@@ -1206,7 +1206,8 @@
   /* ── 🔥 급매탐색 (호가 하락순) TOP 20 — data/bargain_top20.json (2026-12-22)
      · 피클비서(assist) #aptBargain과 같은 데이터·같은 디자인(UI 스타일 9번 크림·단계형 + 낙폭 블루 램프)
      · 데이터 JSON만 바꾸면 표가 바로 바뀐다 */
-  const BG = { data: null, loaded: false, loading: false, area: '59' };
+  /* 기본 면적 = 전용 84㎡ (33~34평) — 2026-12-22 사용자 요청 "34평이 먼저, 25평은 선택" */
+  const BG = { data: null, loaded: false, loading: false, area: '84' };
 
   /* 만원(정수) → 통째 문자열: 239000 → '23억 9,000만', 320000 → '32억' */
   function bgWon(man) {
@@ -1276,7 +1277,7 @@
   function bgRender() {
     const d = BG.data || {};
     const areas = d.areas || {};
-    const a = areas[BG.area] || areas['59'] || {};
+    const a = areas[BG.area] || areas[BG.area === '84' ? '59' : '84'] || {};
     const items = Array.isArray(a.items) ? a.items : [];
     document.querySelectorAll('#bgSeg [data-bg-area]').forEach(b => {
       const on = b.getAttribute('data-bg-area') === BG.area;
@@ -1363,7 +1364,7 @@
         ((a.corrections && a.corrections.length) ? '<div>※ 표기 보정: ' + esc(a.corrections.join(' / ')) + '</div>' : '');
     }
   }
-  /* 면적 탭 클릭 (전용 59㎡ ↔ 전용 84㎡) */
+  /* 면적 탭 클릭 (전용 84㎡ 기본 ↔ 전용 59㎡ 선택) */
   function bgSetArea(area) {
     if (BG.area === area) return;
     BG.area = area;
