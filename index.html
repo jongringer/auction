@@ -292,8 +292,8 @@
   @media (min-width:760px){ .bg-section{max-width:960px} }
   /* ══ 🔥 급매탐색 (호가 하락순) TOP 20 — 차분한 크림 × 딥네이비 × 은은한 골드 (2026-12-22 색감 조정)
      · 바탕 크림 #FBF9F4 / #F7F3EB · 제목·수치 딥네이비 #1B365D · 보조 #6B655B / #64748B
-     · 상단 핵심 지표 4박스 = 화이트 카드 + 상단 얇은 딥네이비/골드 포인트 라인 (4컬러 헤더 띠 제거)
-     · 순위 헤더 = 얇은 딥네이비 2px 실선 / 순위 행 = 화이트·크림 사각카드 + 1~3위 금·은·동 배지 + 낙폭 블루 램프(#EEF6FF → #0F295C)
+     · 상단 핵심 지표 4박스 = 화이트 카드 + 상단 파스텔 포인트 띠(스틸블루 #7FA1C3 · 더스티로즈 #DE8E8B · 뮤트틸 #67A6A4 · 소프트앰버 #DFBE7A)와 연한 바탕
+     · 순위표 = 하나의 화이트 프레임(헤더 #EEF3F8 + 행 구분선 #EAE5DC + 엇갈린 크림 틴트 #FAF8F3) + 1~3위 금·은·동 배지 + 낙폭 블루 램프(#EEF6FF → #0F295C)
      · 맨 아래 최대 낙폭 요약 배너만 사용자 요청으로 기존 버건디 그라데이션 + 골드 숫자 유지
      · 표 칸: 순위 22 · 아파트 1fr · 최저 호가 42 · 최고 실거래 44 · 고점 대비 50 (390px에서 넘침 0) */
   .bg-wrap{
@@ -336,10 +336,20 @@
   @media (min-width:760px){ .bg-quad{grid-template-columns:repeat(4,minmax(0,1fr))} }
   .bg-qcard{position:relative;min-width:0;background:#FFFFFF;border:1px solid #E6E0D4;border-radius:14px;overflow:hidden;box-shadow:0 6px 16px rgba(27,54,93,.06)}
   .bg-qcard::before{content:'';position:absolute;left:0;top:0;right:0;height:3px;background:#1B365D}
-  .bg-qcard.b::before{background:linear-gradient(90deg,#1B365D 0% 62%,#E6C27A 62% 100%)}
+  .bg-qcard.b::before{background:#7FA1C3}
+.bg-qcard.o::before{background:#DE8E8B}
+.bg-qcard.g::before{background:#67A6A4}
+.bg-qcard.p::before{background:#DFBE7A}
   .bg-qhead{height:40px;display:flex;align-items:center;gap:7px;padding:0 10px;color:#1B365D;background:transparent}
-  .bg-qhead.b,.bg-qhead.o,.bg-qhead.g,.bg-qhead.p{background:transparent;color:#1B365D}
-  .bg-qhead .ic{flex:none;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font-size:12.5px;line-height:1;background:#EEF2F6;border:1px solid #D8E0EA}
+  .bg-qhead.b{background:#F2F6FA;color:#1B365D}
+.bg-qhead.o{background:#FCF4F4;color:#1B365D}
+.bg-qhead.g{background:#F1F8F7;color:#1B365D}
+.bg-qhead.p{background:#FCF8EE;color:#1B365D}
+  .bg-qhead .ic{flex:none;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font-size:12.5px;line-height:1;background:#FFFFFF;border:1px solid #D8E0EA}
+.bg-qcard.b .bg-qhead .ic{border-color:#C9D9E8}
+.bg-qcard.o .bg-qhead .ic{border-color:#F0D2D1}
+.bg-qcard.g .bg-qhead .ic{border-color:#C5E0DE}
+.bg-qcard.p .bg-qhead .ic{border-color:#EBD9B4}
   .bg-qhead b{font-size:12px;font-weight:900;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .bg-qbody{padding:9px 10px 10px}
   .bg-qbody .ival{font-size:21px;font-weight:900;line-height:1.14;letter-spacing:-.045em;color:#1B365D;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -350,13 +360,15 @@
   .bg-thead,.bg-row{
     display:grid;grid-template-columns:22px minmax(0,1fr) 42px 44px 50px;column-gap:3px;align-items:center;
   }
-  /* 순위 헤더 = 얇은 딥네이비 실선을 올린 화이트 사각박스 */
-  .bg-thead{position:relative;margin:0 0 8px;padding:9px 10px 7px;border-radius:12px;background:#FFFFFF;border:1px solid #E6E0D4;font-size:8px;font-weight:800;color:#6B655B;letter-spacing:-.3px;white-space:nowrap;overflow:hidden}
-  .bg-thead::before{content:'';position:absolute;left:0;top:0;right:0;height:2px;background:#1B365D}
+  /* 순위 헤더 = 파스텔 스틸 블루 바탕(#EEF3F8) + 딥네이비 글씨 — 하나의 화이트 프레임 표의 상단 */
+  .bg-thead{position:relative;margin:0;padding:10px 10px 8px;border-radius:12px 12px 0 0;background:#EEF3F8;border:1px solid #EAE5DC;border-bottom:0;font-size:8px;font-weight:800;color:#1B365D;letter-spacing:-.3px;white-space:nowrap;overflow:hidden}
+  .bg-thead::before{display:none}
   .bg-thead[hidden]{display:none}
   .bg-thead .c-rank{text-align:center}
   .bg-thead .c-low,.bg-thead .c-trade,.bg-thead .c-drop{text-align:right}
-  .bg-list{display:flex;flex-direction:column;gap:7px}
+  /* 순위표 = 하나의 화이트 프레임 (헤더 아래로 이어지는 단정한 표) */
+  .bg-list{display:flex;flex-direction:column;gap:0;background:#FFFFFF;border:1px solid #EAE5DC;border-radius:0 0 12px 12px;overflow:hidden;box-shadow:0 4px 12px rgba(27,54,93,.04)}
+  .bg-thead[hidden] + .bg-list{border-radius:12px;border-top:1px solid #EAE5DC}
 
   /* 출처 구분 띠 (자료 출처가 나뉠 때만 쓰는 줄 — 현재 단일 출처라 표시되지 않음) */
   .bg-srcbar{display:flex;align-items:stretch;gap:8px;padding:7px 10px 7px 8px;border-radius:10px;background:#F7F3EB;border:1px solid #E6E0D4}
@@ -365,13 +377,13 @@
   .bg-srcbar b{font-size:11px;font-weight:900;color:#1B365D;letter-spacing:-.02em;line-height:1.35}
   .bg-srcbar span{font-size:9.8px;font-weight:700;color:#6B655B;line-height:1.4;word-break:keep-all}
 
-  /* 순위 행 = 화이트/크림 사각카드 (딥네이비 본문) */
+  /* 순위 행 = 화이트 프레임 안의 데이터 행 — 얇은 가로 구분선 + 엇갈린 은은한 크림 틴트 (딥네이비 본문) */
   .bg-row{
-    padding:9px 10px;border-radius:13px;min-width:0;
-    background:#FFFFFF;border:1px solid #E6E0D4;color:#1B365D;
-    box-shadow:0 4px 10px rgba(27,54,93,.05);
+    padding:9px 10px;min-width:0;border-radius:0;
+    background:#FFFFFF;border:0;border-top:1px solid #EAE5DC;color:#1B365D;
   }
-  .bg-row.top3{background:linear-gradient(135deg,#FFFDF8 0%,#FAF3E3 100%);border-color:#EADFC2}
+  .bg-row:nth-child(even){background:#FAF8F3}
+  .bg-row.top3{background:linear-gradient(135deg,#FFFDF8 0%,#F9F1DF 100%)}
 
   .bg-row .c-rank{display:flex;align-items:center;justify-content:center}
   .bg-rank{
@@ -418,14 +430,14 @@
   .bg-empty-card b{font-size:15px;font-weight:900;color:#1B365D;letter-spacing:-.02em}
   .bg-empty-card span{font-size:12px;font-weight:700;color:#6B655B;word-break:keep-all}
 
-  /* 맨 아래 최대 낙폭 요약 배너 — 사용자 요청으로 기존 버건디 배너 + 골드 숫자 유지 */
+  /* 맨 아래 최대 낙폭 요약 배너 — 사용자 확정 다크 버건디 그라데이션(#8B1538→#640F28) + 골드 숫자(#E9C46A) */
   .bg-banner{
     margin:12px 0 0;border-radius:14px;padding:15px 14px 14px;text-align:center;
-    background:linear-gradient(135deg,#D6002A 0%,#B10022 100%);box-shadow:0 10px 22px rgba(214,0,42,.24);
+    background:linear-gradient(135deg,#8B1538 0%,#640F28 100%);box-shadow:0 10px 22px rgba(100,15,40,.28);
   }
   .bg-banner[hidden]{display:none}
   .bg-banner span{display:block;font-size:11.5px;font-weight:800;color:#FFD5DC;letter-spacing:.01em}
-  .bg-banner b{display:block;margin-top:3px;font-size:20px;font-weight:900;color:#FFC845;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.3}
+  .bg-banner b{display:block;margin-top:3px;font-size:20px;font-weight:900;color:#E9C46A;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.3}
   .bg-banner b i{font-style:normal;font-size:12.5px;font-weight:800;color:#FFD5DC;letter-spacing:-.02em;white-space:nowrap}
   .bg-banner p{margin:3px 0 0;font-size:11px;font-weight:700;color:#FFC7D0}
   .bg-foot{margin:11px 2px 0;font-size:10.5px;line-height:1.55;font-weight:700;color:#6B655B;word-break:keep-all}
@@ -525,7 +537,7 @@
 <!-- 🔥 급매탐색 (호가 하락순) TOP 20 — data/bargain_top20.json (2026-12-22, 서울 대장주 단일 기준)
      · 59㎡: 서울 대장 단지 전용 58~60㎡ 14곳 전수 · 호가 하락순
      · 84㎡: 서울 대장 단지 전용 84~85㎡ 34곳 중 낙폭 상위 20곳
-     · 디자인: 차분한 크림 × 딥네이비 × 은은한 골드(맨 아래 최대 낙폭 배너만 버건디 유지) -->
+     · 디자인: 차분한 크림 × 딥네이비 × 은은한 골드(맨 아래 최대 낙폭 배너만 다크 버건디 유지) -->
 <div class="bg-section">
   <section class="bg-wrap" id="aptBargain" aria-label="급매탐색 호가 하락순 TOP 20">
     <div class="bg-hero">
