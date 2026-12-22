@@ -15,9 +15,11 @@
   날짜 오름차순으로 정렬해 다시 쓴다.
 - total(총매물수) = sale + jeonse + wolse 를 매일 검산한다. 하나라도 어긋나면 저장하지 않고 종료(1).
 - 원천에 없는 날짜의 값을 지어내지 않는다. 이미 저장된 과거 날짜는 그대로 둔다.
+- 누적 시작일은 2026-12-01 고정(--since로 변경). --days 30처럼 넓게 잡아도
+  12-01보다 이른 날은 원천에서 받지 않고 days[]에도 넣지 않는다.
 
 사용
-  python3 scripts/update_seoul_listings.py            # 최근 30일 범위를 원천에서 받아 병합
+  python3 scripts/update_seoul_listings.py            # 최근 30일 범위(2026-12-01부터)를 원천에서 받아 병합
   python3 scripts/update_seoul_listings.py --days 45  # 범위 넓히기
   python3 scripts/update_seoul_listings.py --dry-run  # 파일은 쓰지 않고 결과만 출력
 """
@@ -31,6 +33,8 @@ from datetime import date, datetime, timedelta, timezone
 KST = timezone(timedelta(hours=9))
 ROOT = __import__("pathlib").Path(__file__).resolve().parent.parent
 TARGET = ROOT / "data" / "seoul_listings_daily.json"
+# 2026-12-23 사용자 요청: "12/01부터 다 채워주고 앞으로도 차곡차곡" — 누적 시작일 고정
+SERIES_START = date(2026, 12, 1)
 ENDPOINT = "https://asil.kr/app/data/data_offer_sum.jsp"
 REFERER = "https://asil.kr/app/offer_sum_chart.jsp?area=11"
 UA = ("Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 "
@@ -79,16 +83,20 @@ def parse(text: str):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--days", type=int, default=30, help="오늘부터 거슬러 받을 일수 (기본 30)")
+    ap.add_argument("--since", default=SERIES_START.isoformat(),
+                    help="누적 시작일 YYYY-MM-DD (기본 2026-12-01 · 이보다 이른 날은 받지도 저장하지도 않음)")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
+    since = date.fromisoformat(a.since)
+    since_s = since.isoformat()
 
     doc = {"days": []}
     if TARGET.exists():
         doc = json.loads(TARGET.read_text(encoding="utf-8"))
-    old = {d["date"]: d for d in doc.get("days", []) if d.get("date")}
+    old = {d["date"]: d for d in doc.get("days", []) if d.get("date") and d["date"] >= since_s}
 
     today = datetime.now(KST).date()
-    start = today - timedelta(days=max(1, a.days) - 1)
+    start = max(today - timedelta(days=max(1, a.days) - 1), since)
     text = fetch(start, today)
     live = parse(text)
     if not live:
@@ -98,6 +106,8 @@ def main():
     merged = dict(old)
     added = updated = 0
     for ds, (s, j, w) in live.items():
+        if ds < since_s:
+            continue
         total = s + j + w
         if s <= 0 or j <= 0 or w <= 0 or total <= 0:
             print(f"[warn] 비정상 값 skip {ds}: {s}+{j}+{w}", file=sys.stderr)
@@ -132,9 +142,22 @@ def main():
     if a.dry_run:
         print("[dry-run] 파일은 쓰지 않았습니다.")
         return 0
-    TARGET.write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    TARGET.write_text(dump_doc(out), encoding="utf-8")
     print(f"저장: {TARGET.relative_to(ROOT)}")
     return 0
+
+
+def dump_doc(out: dict) -> str:
+    """기존 파일과 같은 모양: 머리말은 2칸 들여쓰기, days[]의 각 날은 한 줄에 하나."""
+    head = {k: v for k, v in out.items() if k != "days"}
+    s = json.dumps(head, ensure_ascii=False, indent=2)
+    s = s[: -len("\n}")]
+    rows = ",\n".join(
+        '    { "date": "%s", "sale": %d, "jeonse": %d, "wolse": %d, "total": %d }'
+        % (d["date"], d["sale"], d["jeonse"], d["wolse"], d["total"])
+        for d in out["days"]
+    )
+    return s + ',\n  "days": [\n' + rows + "\n  ]\n}\n"
 
 
 if __name__ == "__main__":

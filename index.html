@@ -735,58 +735,6 @@
   <p class="ms-foot" id="msFoot">출처 · 아실 매물량 · 네이버 부동산 대장 단지 호가 · 국토부 실거래 신고 · 한국부동산원 R-ONE 주간 지수</p>
 </section>
 
-<!-- 📊 서울 일별 매물 건수 (매매 · 전세 · 월세) — data/seoul_listings_daily.json (2026-12-23 사용자 요청 #55030)
-     · 아실 일별 온라인집계(매매+전세+월세) 17일 시드 2026-12-07~2026-12-23
-     · UI 16번 크림·딥네이비 파스텔 데이터보드: 2×2 파스텔 KPI · 화이트 프레임 표(최근 10일 + 전체 펼치기) · 반응형 SVG 그래프(총매물 스택 막대 / 매매 추이 라인) -->
-<div class="sl-section">
-  <section class="sl-wrap" id="seoulListings" aria-label="서울 일별 매물 건수 매매 전세 월세">
-    <div class="sl-hero">
-      <span class="sl-pill" id="slBadge">기준일 26/12/23</span>
-      <h3 class="sl-h">📊 서울 일별 매물 건수 <span class="sl-h-sub">(매매 · 전세 · 월세)</span></h3>
-      <p class="sl-sub" id="slSub">일별 온라인집계 매물건수 · 총매물수 = 매매 + 전세 + 월세</p>
-    </div>
-    <div class="sl-sectitle"><h4>핵심 지표</h4><span id="slQMeta">기준일 확인 중</span></div>
-    <div class="sl-quad" id="slQuad" aria-label="서울 일별 매물 핵심 지표 4개">
-      <article class="sl-qcard b">
-        <div class="sl-qhead b"><span class="ic" aria-hidden="true">🏠</span><b>매매 매물</b></div>
-        <div class="sl-qbody"><div class="ival em-sm" id="slSale">—</div><div class="idesc" id="slSaleDesc">불러오는 중…</div></div>
-      </article>
-      <article class="sl-qcard g">
-        <div class="sl-qhead g"><span class="ic" aria-hidden="true">🔑</span><b>전세 매물</b></div>
-        <div class="sl-qbody"><div class="ival em-sm" id="slJeonse">—</div><div class="idesc" id="slJeonseDesc">불러오는 중…</div></div>
-      </article>
-      <article class="sl-qcard p">
-        <div class="sl-qhead p"><span class="ic" aria-hidden="true">📅</span><b>월세 매물</b></div>
-        <div class="sl-qbody"><div class="ival em-sm" id="slWolse">—</div><div class="idesc" id="slWolseDesc">불러오는 중…</div></div>
-      </article>
-      <article class="sl-qcard o">
-        <div class="sl-qhead o"><span class="ic" aria-hidden="true">📦</span><b>총 매물수</b></div>
-        <div class="sl-qbody"><div class="ival dark em-sm" id="slTotal">—</div><div class="idesc" id="slTotalDesc">불러오는 중…</div></div>
-      </article>
-    </div>
-    <div class="sl-sectitle"><h4>일별 매물 건수</h4><span id="slTableMeta">최신일 위 · 단위 건</span></div>
-    <div class="sl-thead" id="slThead" aria-hidden="true">
-      <span class="c-date">일자</span><span class="c-sale">매매</span><span class="c-jeonse">전세</span><span class="c-wolse">월세</span><span class="c-total">총매물</span>
-    </div>
-    <div class="sl-list" id="slTable"><div class="sl-loading">불러오는 중…</div></div>
-    <button class="sl-more" id="slMore" type="button" aria-expanded="false" hidden>전체 기간 펼치기 ▾</button>
-    <div class="sl-sectitle"><h4>추이 그래프</h4><span id="slChartMeta">최근 17일</span></div>
-    <div class="sl-seg" id="slSeg" role="tablist" aria-label="그래프 선택">
-      <button type="button" role="tab" class="on" aria-selected="true" data-sl-chart="stack">총매물 <i>(매매·전세·월세)</i></button>
-      <button type="button" role="tab" aria-selected="false" data-sl-chart="sale">매매 추이 <i>(라인)</i></button>
-    </div>
-    <div class="sl-chart-card">
-      <div class="sl-chart-leg" id="slChartLeg"></div>
-      <div class="sl-chart-box" id="slChartBox">
-        <svg id="slChartSvg" role="img" aria-label="서울 일별 매물 건수 추이 그래프"></svg>
-        <div class="sl-tip" id="slTip" hidden></div>
-      </div>
-      <div class="sl-chart-note" id="slChartNote"></div>
-    </div>
-    <div class="sl-foot" id="slFoot"></div>
-  </section>
-</div>
-
 <!-- 🔥 급매탐색 (호가 하락순) TOP 20 — data/bargain_top20.json (2026-12-22, 서울 대장주 단일 기준)
      · 기본 = 84㎡ (33~34평): 서울 대장 단지 전용 84~85㎡ 34곳 중 낙폭 상위 20곳 (2026-12-22 사용자 요청: 34평 먼저, 25평은 선택)
      · 선택 = 59㎡ (25평): 서울 대장 단지 전용 58~60㎡ 14곳 전수 · 호가 하락순
@@ -827,6 +775,59 @@
     </div>
     <div class="bg-list" id="bgTable"><div class="bg-loading">불러오는 중…</div></div>
     <div class="bg-foot" id="bgFoot"></div>
+  </section>
+</div>
+
+<!-- 📊 서울 일별 매물 건수 (매매 · 전세 · 월세) — data/seoul_listings_daily.json (2026-12-23 사용자 요청 #55030)
+     · 아실 일별 온라인집계(매매+전세+월세) 23일 2026-12-01~2026-12-23 (12/01~12/06 백필)
+     · 2026-12-23 사용자 요청: 페이지 맨 아래(급매탐색 TOP20 아래)로 이동
+     · UI 16번 크림·딥네이비 파스텔 데이터보드: 2×2 파스텔 KPI · 화이트 프레임 표(최근 10일 + 전체 펼치기) · 반응형 SVG 그래프(총매물 스택 막대 / 매매 추이 라인) -->
+<div class="sl-section">
+  <section class="sl-wrap" id="seoulListings" aria-label="서울 일별 매물 건수 매매 전세 월세">
+    <div class="sl-hero">
+      <span class="sl-pill" id="slBadge">기준일 26/12/23</span>
+      <h3 class="sl-h">📊 서울 일별 매물 건수 <span class="sl-h-sub">(매매 · 전세 · 월세)</span></h3>
+      <p class="sl-sub" id="slSub">일별 온라인집계 매물건수 · 총매물수 = 매매 + 전세 + 월세</p>
+    </div>
+    <div class="sl-sectitle"><h4>핵심 지표</h4><span id="slQMeta">기준일 확인 중</span></div>
+    <div class="sl-quad" id="slQuad" aria-label="서울 일별 매물 핵심 지표 4개">
+      <article class="sl-qcard b">
+        <div class="sl-qhead b"><span class="ic" aria-hidden="true">🏠</span><b>매매 매물</b></div>
+        <div class="sl-qbody"><div class="ival em-sm" id="slSale">—</div><div class="idesc" id="slSaleDesc">불러오는 중…</div></div>
+      </article>
+      <article class="sl-qcard g">
+        <div class="sl-qhead g"><span class="ic" aria-hidden="true">🔑</span><b>전세 매물</b></div>
+        <div class="sl-qbody"><div class="ival em-sm" id="slJeonse">—</div><div class="idesc" id="slJeonseDesc">불러오는 중…</div></div>
+      </article>
+      <article class="sl-qcard p">
+        <div class="sl-qhead p"><span class="ic" aria-hidden="true">📅</span><b>월세 매물</b></div>
+        <div class="sl-qbody"><div class="ival em-sm" id="slWolse">—</div><div class="idesc" id="slWolseDesc">불러오는 중…</div></div>
+      </article>
+      <article class="sl-qcard o">
+        <div class="sl-qhead o"><span class="ic" aria-hidden="true">📦</span><b>총 매물수</b></div>
+        <div class="sl-qbody"><div class="ival dark em-sm" id="slTotal">—</div><div class="idesc" id="slTotalDesc">불러오는 중…</div></div>
+      </article>
+    </div>
+    <div class="sl-sectitle"><h4>일별 매물 건수</h4><span id="slTableMeta">최신일 위 · 단위 건</span></div>
+    <div class="sl-thead" id="slThead" aria-hidden="true">
+      <span class="c-date">일자</span><span class="c-sale">매매</span><span class="c-jeonse">전세</span><span class="c-wolse">월세</span><span class="c-total">총매물</span>
+    </div>
+    <div class="sl-list" id="slTable"><div class="sl-loading">불러오는 중…</div></div>
+    <button class="sl-more" id="slMore" type="button" aria-expanded="false" hidden>전체 기간 펼치기 ▾</button>
+    <div class="sl-sectitle"><h4>추이 그래프</h4><span id="slChartMeta">최근 23일</span></div>
+    <div class="sl-seg" id="slSeg" role="tablist" aria-label="그래프 선택">
+      <button type="button" role="tab" class="on" aria-selected="true" data-sl-chart="stack">총매물 <i>(매매·전세·월세)</i></button>
+      <button type="button" role="tab" aria-selected="false" data-sl-chart="sale">매매 추이 <i>(라인)</i></button>
+    </div>
+    <div class="sl-chart-card">
+      <div class="sl-chart-leg" id="slChartLeg"></div>
+      <div class="sl-chart-box" id="slChartBox">
+        <svg id="slChartSvg" role="img" aria-label="서울 일별 매물 건수 추이 그래프"></svg>
+        <div class="sl-tip" id="slTip" hidden></div>
+      </div>
+      <div class="sl-chart-note" id="slChartNote"></div>
+    </div>
+    <div class="sl-foot" id="slFoot"></div>
   </section>
 </div>
 
