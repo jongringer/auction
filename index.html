@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>🏢 수도권 아파트 경매 통계</title><script src="js/weekly-map.js?v=20261221d"></script><script src="js/weekly-chart.js?v=20261221c"></script>
 <style>
+  @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
   :root{
     --bg:#F7F3E9;
     --ink:#3B362D;
@@ -17,7 +18,7 @@
     padding:16px 14px 44px;
     background:var(--bg);
     color:var(--ink);
-    font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Samsung One UI',system-ui,sans-serif;
     -webkit-font-smoothing:antialiased;
   }
   .wrap{max-width:520px;margin:0 auto}
@@ -289,13 +290,13 @@
   .ms-empty{margin:0;padding:16px 10px;text-align:center;font-size:13px;font-weight:700;line-height:1.6;color:#7C7261;word-break:keep-all;font-family:inherit}
 
   .bg-section{max-width:520px;margin:16px auto 0}
-  @media (min-width:760px){ .bg-section{max-width:960px} }
+  @media (min-width:760px){ .bg-section{max-width:760px} }
   /* ══ 🔥 급매탐색 (호가 하락순) TOP 20 — 차분한 크림 × 딥네이비 × 은은한 골드 (2026-12-22 색감 조정)
      · 바탕 크림 #FBF9F4 / #F7F3EB · 제목·수치 딥네이비 #1B365D · 보조 #6B655B / #64748B
      · 상단 핵심 지표 4박스 = 화이트 카드 + 상단 파스텔 포인트 띠(스틸블루 #7FA1C3 · 더스티로즈 #DE8E8B · 뮤트틸 #67A6A4 · 소프트앰버 #DFBE7A)와 연한 바탕
      · 순위표 = 하나의 화이트 프레임(헤더 #EEF3F8 + 행 구분선 #EAE5DC + 엇갈린 크림 틴트 #FAF8F3) + 1~3위 금·은·동 배지 + 낙폭 블루 램프(#EEF6FF → #0F295C)
      · 표 칸: 모바일(390px) 순위 22 · 아파트 1fr · 최저 호가 42 · 최고 실거래 44 · 고점 대비 50 (넘침 0)
-     · 넓은 화면(컨테이너 ≥700px) = 글씨 키우기 + 표만 780px 가운데 정렬 (2026-12-22 사용자 요청) */
+     · 넓은 화면(컨테이너 ≥700px) = 글씨 키우기 + .bg-section 760px 가운데 정렬 (2026-12-22 사용자 요청) */
   .bg-wrap{
     margin:16px 0 0;padding:14px 10px 13px;border-radius:20px;
     background:#FBF9F4;border:1px solid #E6E0D4;
@@ -311,7 +312,7 @@
     background:#EEF2F6;color:#1B365D;border:1px solid #D8E0EA;font-size:11.5px;font-weight:800;letter-spacing:-.01em;
     max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   }
-  .bg-h{margin:9px 2px 4px;font-size:clamp(16px,4.9vw,26px);line-height:1.2;font-weight:900;letter-spacing:-.05em;color:#1B365D;white-space:nowrap;position:relative;z-index:1}
+  .bg-h{margin:9px 2px 4px;font-size:clamp(16px,5.4cqw,26px);line-height:1.2;font-weight:900;letter-spacing:-.05em;color:#1B365D;white-space:nowrap;position:relative;z-index:1}
   .bg-h span{display:inline}
   .bg-h .l2{color:#1B365D}
   .bg-sub{margin:0 2px;font-size:12px;line-height:1.55;font-weight:700;color:#6B655B;letter-spacing:-.2px;word-break:keep-all;position:relative;z-index:1}
@@ -445,7 +446,7 @@
     .bg-rank{width:21px;height:21px;font-size:11px}
   }
 
-  /* 넓은 화면(표 컨테이너 ≥700px) — PC 가독성: 글씨 키우기 + 표만 780px 가운데 정렬 (2026-12-22)
+  /* 넓은 화면(표 컨테이너 ≥700px) — PC 가독성: 글씨 키우기 + .bg-section 760px 가운데 정렬 + 4×1 지표 카드 (2026-12-22)
      · .bg-wrap 컨테이너 기준이라 비서실(430px 컬럼)에서는 모바일 배치가 그대로 유지된다 */
   @container (min-width:700px){
     .bg-hero{padding:17px 18px 16px}
@@ -458,14 +459,13 @@
     .bg-sectitle h4{font-size:17px}
     .bg-sectitle span{font-size:12.5px}
     .bg-quad{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-    .bg-qhead{height:50px;gap:9px;padding:0 14px}
-    .bg-qhead .ic{width:30px;height:30px;border-radius:9px;font-size:15px}
+    .bg-qhead{height:48px;gap:9px;padding:0 14px}
+    .bg-qhead .ic{width:29px;height:29px;border-radius:9px;font-size:14.5px}
     .bg-qhead b{font-size:14.5px}
     .bg-qbody{padding:12px 14px 14px}
-    .bg-qbody .ival{font-size:27px}
+    .bg-qbody .ival{font-size:26px}
     .bg-qbody .idesc{font-size:12.5px;margin-top:4px}
-    .bg-sectitle,.bg-thead,.bg-list,.bg-foot{max-width:780px;margin-left:auto;margin-right:auto}
-    .bg-thead,.bg-row{grid-template-columns:40px minmax(0,1fr) 132px 128px 112px;column-gap:12px}
+    .bg-thead,.bg-row{grid-template-columns:38px minmax(0,1fr) 126px 122px 108px;column-gap:10px}
     .bg-thead{padding:13px 16px 10px;font-size:13px;letter-spacing:-.2px}
     .bg-row{padding:12px 16px}
     .bg-rank{width:30px;height:30px;font-size:14.5px}
