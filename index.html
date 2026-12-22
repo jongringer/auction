@@ -290,133 +290,156 @@
 
   .bg-section{max-width:520px;margin:16px auto 0}
   @media (min-width:760px){ .bg-section{max-width:960px} }
-  /* ══ 🔥 급매탐색 (호가 하락순) TOP 20 — UI 스타일 9번(크림·단계형) 구조 + 낙폭 블루 램프 (2026-12-22)
-     · 바탕 #FFFBF3 · 하락폭이 클수록 짙어지는 블루 램프:
-       #EEF6FF → #CFE4FF → #93C5FD → #1E40AF → #0F295C (짙은 단계는 흰 글씨·골드 포인트)
+  /* ══ 🔥 급매탐색 (호가 하락순) TOP 20 — UI 스타일 15번 「허니 크림 × 버건디 × 4컬러 사각박스」(2026-12-22)
+     · 바탕 허니 크림 #F8F5EE(7번) · 글자 딥 브라운 #3B1A12 / 버건디 #D6002A(9번)
+     · 상단 4컬러 헤더 사각박스(10번): 블루 #1B7FD4 · 오렌지 #F59E0B · 에메랄드 #12A47C · 퍼플 #7C5CE0
+       (낙폭 1위 · 평균 낙폭 · 집계 단지수 · 기준일/평형) + 순위 헤더 4컬러 띠
+     · 순위 행 = 화이트/크림 사각카드 + 1~3위 금·은·동 배지 + 낙폭 블루 램프 배지(#EEF6FF → #0F295C)
      · 표 칸: 순위 22 · 아파트 1fr · 최저 호가 44 · 최고 실거래 44 · 고점 대비 50 (390px에서 넘침 0) */
   .bg-wrap{
-    margin:16px 0 0;padding:16px 10px 13px;border-radius:24px;
-    background:#FFFBF3;border:1px solid #F0E3D1;
-    box-shadow:0 10px 24px rgba(120,90,50,.08);
+    margin:16px 0 0;padding:14px 10px 13px;border-radius:20px;
+    background:#F8F5EE;border:1px solid #E8E1D3;
+    box-shadow:0 10px 24px rgba(120,90,30,.08);
   }
+  .bg-hero{
+    position:relative;overflow:hidden;margin:0 0 11px;padding:13px 13px 12px;border-radius:16px;
+    background:linear-gradient(135deg,#FFFDF7 0%,#FBF3DF 100%);border:1px solid #E8E1D3;
+  }
+  .bg-hero::after{content:'';position:absolute;right:-26px;top:-26px;width:112px;height:112px;border-radius:50%;background:radial-gradient(circle, rgba(214,0,42,.10) 0%, rgba(214,0,42,0) 70%);pointer-events:none}
   .bg-pill{
-    display:inline-flex;align-items:center;height:30px;padding:0 14px;border-radius:999px;
-    background:#1E40AF;color:#FFF8E6;font-size:12px;font-weight:800;letter-spacing:-.01em;
-    box-shadow:0 5px 14px rgba(30,64,175,.25);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    position:relative;z-index:1;display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:999px;
+    background:#FCEFD7;color:#9A5B00;border:1px solid #EDD8A2;font-size:11.5px;font-weight:800;letter-spacing:-.01em;
+    max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   }
-  .bg-h{margin:12px 2px 5px;font-size:26px;line-height:1.16;font-weight:900;letter-spacing:-.05em;color:#0F295C;word-break:keep-all}
+  .bg-h{margin:9px 2px 4px;font-size:26px;line-height:1.16;font-weight:900;letter-spacing:-.05em;color:#3B1A12;word-break:keep-all;position:relative;z-index:1}
   .bg-h span{display:block}
-  .bg-h .l2{color:#1E40AF}
-  .bg-sub{margin:0 2px 13px;font-size:12px;line-height:1.55;font-weight:700;color:#8A7A67;letter-spacing:-.2px;word-break:keep-all}
-  .bg-seg{display:flex;gap:8px;margin:0 0 13px}
+  .bg-h .l2{color:#D6002A}
+  .bg-sub{margin:0 2px;font-size:12px;line-height:1.55;font-weight:700;color:#6E554B;letter-spacing:-.2px;word-break:keep-all;position:relative;z-index:1}
+  .bg-seg{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:0 0 12px;padding:5px;border-radius:14px;background:#F3EFE6}
   .bg-seg button{
-    flex:1 1 0;min-width:0;height:42px;border-radius:999px;cursor:pointer;
-    border:1.5px solid #CFE0FB;background:#FFFFFF;color:#4A638F;
+    min-width:0;height:40px;border-radius:10px;cursor:pointer;border:1px solid transparent;background:transparent;color:#6E554B;
     font-size:13px;font-weight:800;letter-spacing:-.3px;white-space:nowrap;
     display:flex;align-items:center;justify-content:center;gap:4px;
-    box-shadow:0 4px 10px rgba(30,64,175,.07);
     transition:background .15s ease,color .15s ease,box-shadow .15s ease;
   }
   .bg-seg button i{font-style:normal;font-size:10.5px;font-weight:800;opacity:.85}
-  .bg-seg button.on{
-    background:#0F295C;border-color:#0F295C;color:#FFFFFF;
-    box-shadow:0 8px 18px rgba(15,41,92,.30),inset 0 0 0 1px rgba(255,200,69,.45);
-  }
+  .bg-seg button.on{background:#D6002A;border-color:#D6002A;color:#FFFFFF;box-shadow:0 8px 18px rgba(214,0,42,.26)}
   .bg-seg button.on i{color:#FFC845;opacity:1}
   .bg-seg button:active{transform:scale(.985)}
 
-  .bg-sectitle{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:2px 2px 7px}
-  .bg-sectitle h4{margin:0;font-size:14px;font-weight:900;letter-spacing:-.03em;color:#1B2B4D}
-  .bg-sectitle span{flex:none;font-size:10.5px;font-weight:800;color:#9A8B7B;white-space:nowrap}
+  .bg-sectitle{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:12px 3px 7px}
+  .bg-sectitle h4{margin:0;font-size:14.5px;font-weight:900;letter-spacing:-.03em;color:#3B1A12}
+  .bg-sectitle span{flex:none;font-size:10.5px;font-weight:800;color:#6E554B;white-space:nowrap}
+
+  /* 4컬러 헤더 사각박스 — 낙폭 1위(블루) · 평균 낙폭(오렌지) · 집계 단지수(에메랄드) · 기준일/평형(퍼플) */
+  .bg-quad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  @media (min-width:760px){ .bg-quad{grid-template-columns:repeat(4,minmax(0,1fr))} }
+  .bg-qcard{min-width:0;background:#FFFFFF;border:1px solid #E8E1D3;border-radius:14px;overflow:hidden;box-shadow:0 6px 16px rgba(120,90,30,.07)}
+  .bg-qhead{height:40px;display:flex;align-items:center;gap:7px;padding:0 10px;color:#FFFFFF}
+  .bg-qhead.b{background:linear-gradient(135deg,#1B7FD4 0%,#57B6F2 100%)}
+  .bg-qhead.o{background:linear-gradient(135deg,#F59E0B 0%,#FBC24A 100%)}
+  .bg-qhead.g{background:linear-gradient(135deg,#12A47C 0%,#4ED2AE 100%)}
+  .bg-qhead.p{background:linear-gradient(135deg,#7C5CE0 0%,#A78BFA 100%)}
+  .bg-qhead .ic{flex:none;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font-size:12.5px;line-height:1;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.42)}
+  .bg-qhead b{font-size:12px;font-weight:900;letter-spacing:-.02em;text-shadow:0 1px 1px rgba(0,0,0,.12);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bg-qbody{padding:9px 10px 10px}
+  .bg-qbody .ival{font-size:21px;font-weight:900;line-height:1.14;letter-spacing:-.045em;color:#D6002A;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bg-qbody .ival.dark{color:#3B1A12}
+  .bg-qbody .idesc{font-size:10.5px;color:#6E554B;line-height:1.42;margin-top:3px;font-weight:700;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 
   .bg-thead,.bg-row{
-    display:grid;grid-template-columns:22px minmax(0,1fr) 44px 44px 50px;column-gap:3px;align-items:center;
+    display:grid;grid-template-columns:22px minmax(0,1fr) 44px 47px 50px;column-gap:2px;align-items:center;
   }
-  .bg-thead{padding:0 10px 5px;font-size:8.5px;font-weight:800;color:#9A8B7B;letter-spacing:-.3px;white-space:nowrap}
+  /* 순위 헤더 = 4컬러 띠를 올린 화이트 사각박스 */
+  .bg-thead{position:relative;margin:0 0 8px;padding:9px 10px 7px;border-radius:12px;background:#FFFFFF;border:1px solid #E8E1D3;font-size:8px;font-weight:800;color:#6E554B;letter-spacing:-.3px;white-space:nowrap;overflow:hidden}
+  .bg-thead::before{content:'';position:absolute;left:0;top:0;right:0;height:3px;background:linear-gradient(90deg,#1B7FD4 0% 25%,#F59E0B 25% 50%,#12A47C 50% 75%,#7C5CE0 75% 100%)}
   .bg-thead[hidden]{display:none}
   .bg-thead .c-rank{text-align:center}
   .bg-thead .c-low,.bg-thead .c-trade,.bg-thead .c-drop{text-align:right}
-  .bg-list{display:flex;flex-direction:column;gap:8px}
+  .bg-list{display:flex;flex-direction:column;gap:7px}
 
+  /* 출처 구분 띠 (1~10위 첨부 이미지 / 11~18위 대장 호가) */
+  .bg-srcbar{display:flex;align-items:stretch;gap:8px;padding:7px 10px 7px 8px;border-radius:10px;background:#FDF5DF;border:1px solid #EDD8A2}
+  .bg-srcbar i{flex:none;width:4px;border-radius:2px;background:linear-gradient(180deg,#1B7FD4 0% 25%,#F59E0B 25% 50%,#12A47C 50% 75%,#7C5CE0 75% 100%)}
+  .bg-srcbar > div{min-width:0;display:flex;flex-direction:column;gap:1px}
+  .bg-srcbar b{font-size:11px;font-weight:900;color:#9A5B00;letter-spacing:-.02em;line-height:1.35}
+  .bg-srcbar span{font-size:9.8px;font-weight:700;color:#6E554B;line-height:1.4;word-break:keep-all}
+
+  /* 순위 행 = 화이트/크림 사각카드 (딥 브라운 본문) */
   .bg-row{
-    padding:9px 10px;border-radius:16px;min-width:0;
-    background:#EEF6FF;color:#0F295C;
-    box-shadow:0 6px 14px rgba(15,41,92,.08);
+    padding:9px 10px;border-radius:13px;min-width:0;
+    background:#FFFFFF;border:1px solid #E8E1D3;color:#3B1A12;
+    box-shadow:0 4px 10px rgba(120,90,30,.06);
   }
-  .bg-row.lv1{background:#CFE4FF}
-  .bg-row.lv2{background:#93C5FD;color:#0B2559}
-  .bg-row.lv3{background:#1E40AF;color:#FFFFFF;box-shadow:0 8px 18px rgba(30,64,175,.26)}
-  .bg-row.lv4{background:#0F295C;color:#FFFFFF;box-shadow:0 10px 22px rgba(15,41,92,.32)}
+  .bg-row.top3{background:linear-gradient(135deg,#FFFDF7 0%,#FCEFD7 100%);border-color:#EDD8A2}
 
   .bg-row .c-rank{display:flex;align-items:center;justify-content:center}
   .bg-rank{
-    display:grid;place-items:center;width:23px;height:23px;border-radius:50%;
+    display:grid;place-items:center;width:22px;height:22px;border-radius:50%;
     font-size:11.5px;font-weight:900;font-style:normal;line-height:1;
-    font-variant-numeric:tabular-nums;background:#FFFFFF;color:#1E40AF;
+    font-variant-numeric:tabular-nums;background:#F3EFE6;color:#6E554B;border:1px solid #E8E1D3;
   }
-  .bg-row.lv3 .bg-rank,.bg-row.lv4 .bg-rank{background:rgba(255,255,255,.18);color:#FFFFFF}
-  .bg-rank.gold{background:linear-gradient(180deg,#FFD558,#E9A91E)!important;color:#4A2E00!important;box-shadow:0 3px 7px rgba(120,80,0,.30)}
-  .bg-rank.silver{background:linear-gradient(180deg,#D9E0E9,#A4B0BE)!important;color:#233144!important;box-shadow:0 3px 7px rgba(60,80,110,.25)}
-  .bg-rank.bronze{background:linear-gradient(180deg,#E0A066,#B7723A)!important;color:#FFF8EA!important;box-shadow:0 3px 7px rgba(120,70,20,.28)}
+  .bg-rank.gold{background:linear-gradient(180deg,#FFD558,#E9A91E)!important;color:#4A2E00!important;border-color:#E9A91E!important;box-shadow:0 3px 7px rgba(120,80,0,.30)}
+  .bg-rank.silver{background:linear-gradient(180deg,#D9E0E9,#A4B0BE)!important;color:#233144!important;border-color:#A4B0BE!important;box-shadow:0 3px 7px rgba(60,80,110,.25)}
+  .bg-rank.bronze{background:linear-gradient(180deg,#E0A066,#B7723A)!important;color:#FFF8EA!important;border-color:#B7723A!important;box-shadow:0 3px 7px rgba(120,70,20,.28)}
 
   .bg-row .c-name{min-width:0;display:flex;flex-direction:column;gap:1px}
-  .bg-row .c-name b{font-size:13px;font-weight:900;letter-spacing:-.45px;line-height:1.28;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .bg-row .c-name small{font-size:9.5px;font-weight:700;letter-spacing:-.25px;line-height:1.32;opacity:.8;word-break:keep-all}
-  .bg-row.lv3 .c-name small,.bg-row.lv4 .c-name small{color:#C7DBFF;opacity:1}
+  .bg-row .c-name b{font-size:13px;font-weight:900;letter-spacing:-.45px;line-height:1.28;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#3B1A12}
+  .bg-row .c-name small{font-size:9.5px;font-weight:700;letter-spacing:-.25px;line-height:1.32;color:#6E554B;word-break:keep-all}
 
   .bg-row .c-low,.bg-row .c-trade{
     display:flex;flex-direction:column;align-items:flex-end;gap:0;text-align:right;
     white-space:nowrap;font-variant-numeric:tabular-nums;line-height:1.2;
   }
-  .bg-row .c-low b{font-size:12.5px;font-weight:900;letter-spacing:-.45px}
-  .bg-row .c-low small{font-size:10px;font-weight:800;letter-spacing:-.35px;opacity:.9}
-  .bg-row .c-trade b{font-size:12px;font-weight:800;letter-spacing:-.45px;opacity:.92}
-  .bg-row .c-trade small{font-size:10px;font-weight:800;letter-spacing:-.35px;opacity:.85}
-  .bg-row.lv3 .c-low,.bg-row.lv4 .c-low{color:#FFFFFF}
-  .bg-row.lv3 .c-trade,.bg-row.lv4 .c-trade{color:#BFDBFE}
-  .bg-row.lv2 .c-trade{color:#1E3A8A}
+  .bg-row .c-low b{font-size:12.5px;font-weight:900;letter-spacing:-.45px;color:#3B1A12}
+  .bg-row .c-low small{font-size:10px;font-weight:800;letter-spacing:-.35px;color:#3B1A12}
+  .bg-row .c-trade b{font-size:12px;font-weight:800;letter-spacing:-.45px;color:#6E554B}
+  .bg-row .c-trade small{font-size:10px;font-weight:800;letter-spacing:-.35px;color:#6E554B}
 
-  .bg-row .c-drop{display:flex;flex-direction:column;align-items:flex-end;gap:0;text-align:right;white-space:nowrap}
-  .bg-row .c-drop b{font-size:13px;font-weight:900;letter-spacing:-.5px;line-height:1.2;font-variant-numeric:tabular-nums;color:#1E40AF}
-  .bg-row .c-drop small{font-size:8.5px;font-weight:700;letter-spacing:-.25px;line-height:1.25;opacity:.78}
-  .bg-row.lv2 .c-drop b{color:#0F295C}
-  .bg-row.lv3 .c-drop b,.bg-row.lv4 .c-drop b{color:#FFC845}
-  .bg-row.lv3 .c-drop small,.bg-row.lv4 .c-drop small{color:#C7DBFF;opacity:1}
+  /* 고점 대비 하락률 = 낙폭 블루 램프 배지 (클수록 짙은 파랑) */
+  .bg-row .c-drop{display:flex;flex-direction:column;align-items:flex-end;gap:2px;text-align:right;white-space:nowrap}
+  .bg-row .c-drop b{display:block;width:100%;padding:2px 0;border-radius:8px;text-align:center;font-size:12.5px;font-weight:900;letter-spacing:-.45px;line-height:1.25;font-variant-numeric:tabular-nums;background:#EEF6FF;color:#1E40AF}
+  .bg-row.lv1 .c-drop b{background:#CFE4FF;color:#0F295C}
+  .bg-row.lv2 .c-drop b{background:#93C5FD;color:#0B2559}
+  .bg-row.lv3 .c-drop b{background:#1E40AF;color:#FFFFFF}
+  .bg-row.lv4 .c-drop b{background:#0F295C;color:#FFC845}
+  .bg-row .c-drop small{font-size:8.5px;font-weight:700;letter-spacing:-.25px;line-height:1.25;color:#6E554B}
 
   .bg-pending{
-    display:flex;flex-direction:column;gap:2px;padding:12px 13px;border-radius:16px;
-    background:#FFFFFF;border:1.5px dashed #93C5FD;text-align:center;
+    display:flex;flex-direction:column;gap:2px;padding:12px 13px;border-radius:13px;
+    background:#FDF5DF;border:1.5px dashed #EDD8A2;text-align:center;
   }
-  .bg-pending b{font-size:13px;font-weight:900;color:#1E40AF;letter-spacing:-.3px}
-  .bg-pending span{font-size:10.5px;font-weight:700;color:#7A8BA8;line-height:1.5;word-break:keep-all}
+  .bg-pending b{font-size:13px;font-weight:900;color:#9A5B00;letter-spacing:-.3px}
+  .bg-pending span{font-size:10.5px;font-weight:700;color:#6E554B;line-height:1.5;word-break:keep-all}
 
-  .bg-loading,.bg-empty{padding:18px 8px;text-align:center;font-size:12.5px;font-weight:700;color:#8A7A67;line-height:1.6}
-  .bg-empty-card{display:flex;flex-direction:column;align-items:center;gap:4px;padding:24px 12px;border-radius:18px;background:#FFFFFF;border:1px solid #DCE9FB;text-align:center}
+  .bg-loading,.bg-empty{padding:18px 8px;text-align:center;font-size:12.5px;font-weight:700;color:#6E554B;line-height:1.6}
+  .bg-empty-card{display:flex;flex-direction:column;align-items:center;gap:4px;padding:24px 12px;border-radius:14px;background:#FFFFFF;border:1px solid #E8E1D3;text-align:center}
   .bg-empty-card .bg-empty-ic{font-size:26px;line-height:1}
-  .bg-empty-card b{font-size:15px;font-weight:900;color:#0F295C;letter-spacing:-.02em}
-  .bg-empty-card span{font-size:12px;font-weight:700;color:#7A8BA8;word-break:keep-all}
+  .bg-empty-card b{font-size:15px;font-weight:900;color:#3B1A12;letter-spacing:-.02em}
+  .bg-empty-card span{font-size:12px;font-weight:700;color:#6E554B;word-break:keep-all}
 
+  /* 15번 버건디 배너 + 골드 숫자 */
   .bg-banner{
-    margin:12px 0 0;border-radius:18px;padding:14px 14px 13px;text-align:center;
-    background:#0F295C;box-shadow:0 10px 22px rgba(15,41,92,.26);
+    margin:12px 0 0;border-radius:14px;padding:15px 14px 14px;text-align:center;
+    background:linear-gradient(135deg,#D6002A 0%,#B10022 100%);box-shadow:0 10px 22px rgba(214,0,42,.24);
   }
   .bg-banner[hidden]{display:none}
-  .bg-banner span{display:block;font-size:11.5px;font-weight:800;color:#C7DBFF;letter-spacing:.01em}
+  .bg-banner span{display:block;font-size:11.5px;font-weight:800;color:#FFD5DC;letter-spacing:.01em}
   .bg-banner b{display:block;margin-top:3px;font-size:20px;font-weight:900;color:#FFC845;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.3}
-  .bg-banner b i{font-style:normal;font-size:12.5px;font-weight:800;color:#C7DBFF;letter-spacing:-.02em}
-  .bg-banner p{margin:3px 0 0;font-size:11px;font-weight:700;color:#9FB9E8}
-  .bg-foot{margin:11px 2px 0;font-size:10.5px;line-height:1.55;font-weight:700;color:#9A8B7B;word-break:keep-all}
-  .bg-foot .bg-src{color:#6B7EA6;font-weight:800}
+  .bg-banner b i{font-style:normal;font-size:12.5px;font-weight:800;color:#FFD5DC;letter-spacing:-.02em;white-space:nowrap}
+  .bg-banner p{margin:3px 0 0;font-size:11px;font-weight:700;color:#FFC7D0}
+  .bg-foot{margin:11px 2px 0;font-size:10.5px;line-height:1.55;font-weight:700;color:#6E554B;word-break:keep-all}
+  .bg-foot .bg-src{color:#9A5B00;font-weight:800}
   /* 360px대 좁은 폰(콘텐츠 328px)에서는 이름·수치 칸을 살짝 줄여 긴 단지명도 잘리지 않게 */
   @media (max-width:374px){
-    .bg-thead,.bg-row{grid-template-columns:20px minmax(0,1fr) 40px 40px 46px;column-gap:2px}
+    .bg-thead,.bg-row{grid-template-columns:20px minmax(0,1fr) 40px 46px 46px;column-gap:2px}
     .bg-row{padding:8px 8px}
-    .bg-thead{padding:0 8px 5px}
+    .bg-thead{padding:8px 8px 6px;font-size:7.5px}
     .bg-row .c-name b{font-size:12px;letter-spacing:-.55px}
     .bg-row .c-low b{font-size:11.5px}
     .bg-row .c-low small,.bg-row .c-trade small{font-size:9.5px}
     .bg-row .c-trade b{font-size:11px}
-    .bg-row .c-drop b{font-size:12px}
+    .bg-row .c-drop b{font-size:11.5px}
     .bg-rank{width:21px;height:21px;font-size:11px}
   }
 
@@ -499,17 +522,38 @@
 </section>
 
 <!-- 🔥 급매탐색 (호가 하락순) TOP 20 — data/bargain_top20.json (2026-12-22)
-     · 59㎡: 사용자 첨부 이미지 1~10위 그대로 + 11~20위 대기
+     · 59㎡: 1~10위 사용자 첨부 이미지 그대로 + 11~18위 대장 77곳 호가(서울 25구 + 경기 토허제 · 59~60㎡ · 15~25억) · 19~20위 대기
      · 84㎡: 집값 전망 연구소 「대장 단지 호가」 2026.12.22 기준 대장 77곳 중 전용 84~85㎡ 낙폭 상위 20곳
-     · 디자인: UI 스타일 9번(크림·단계형) 구조 + 낙폭 블루 램프 (피클비서실 #aptBargain과 동일) -->
+     · 디자인: UI 스타일 15번 「허니 크림 × 버건디 × 4컬러 사각박스」(피클비서실 #aptBargain과 동일) -->
 <div class="bg-section">
   <section class="bg-wrap" id="aptBargain" aria-label="급매탐색 호가 하락순 TOP 20">
-    <span class="bg-pill" id="bgBadge">서울 전체 · 15~25억 · 전체 매물</span>
-    <h3 class="bg-h"><span class="l1">🔥 급매탐색</span><span class="l2">호가 하락순 TOP 20</span></h3>
-    <p class="bg-sub" id="bgSub">불러오는 중…</p>
+    <div class="bg-hero">
+      <span class="bg-pill" id="bgBadge">서울 25구 + 경기 토허제 · 15~25억 · 59~60㎡</span>
+      <h3 class="bg-h"><span class="l1">🔥 급매탐색</span><span class="l2">호가 하락순 TOP 20</span></h3>
+      <p class="bg-sub" id="bgSub">불러오는 중…</p>
+    </div>
     <div class="bg-seg" id="bgSeg" role="tablist" aria-label="전용 면적 선택">
       <button type="button" role="tab" class="on" aria-selected="true" data-bg-area="59">전용 59㎡ <i>(25평)</i></button>
       <button type="button" role="tab" aria-selected="false" data-bg-area="84">전용 84㎡ <i>(33~34평)</i></button>
+    </div>
+    <div class="bg-sectitle"><h4>급매 핵심 지표</h4><span id="bgQMeta">기준일 확인 중</span></div>
+    <div class="bg-quad" id="bgQuad" aria-label="급매탐색 핵심 지표 4개">
+      <article class="bg-qcard b">
+        <div class="bg-qhead b"><span class="ic" aria-hidden="true">📉</span><b>낙폭 1위</b></div>
+        <div class="bg-qbody"><div class="ival" id="bgQTop">—</div><div class="idesc" id="bgQTopName">불러오는 중…</div></div>
+      </article>
+      <article class="bg-qcard o">
+        <div class="bg-qhead o"><span class="ic" aria-hidden="true">📊</span><b>평균 낙폭</b></div>
+        <div class="bg-qbody"><div class="ival" id="bgQAvg">—</div><div class="idesc" id="bgQAvgDesc">불러오는 중…</div></div>
+      </article>
+      <article class="bg-qcard g">
+        <div class="bg-qhead g"><span class="ic" aria-hidden="true">🏘️</span><b>집계 단지수</b></div>
+        <div class="bg-qbody"><div class="ival" id="bgQCnt">—</div><div class="idesc" id="bgQCntDesc">불러오는 중…</div></div>
+      </article>
+      <article class="bg-qcard p">
+        <div class="bg-qhead p"><span class="ic" aria-hidden="true">📅</span><b>기준일 · 평형</b></div>
+        <div class="bg-qbody"><div class="ival dark" id="bgQDate">—</div><div class="idesc" id="bgQDateDesc">불러오는 중…</div></div>
+      </article>
     </div>
     <div class="bg-sectitle"><h4>고점 대비 낙폭 순위</h4><span id="bgCount">단위 억원</span></div>
     <div class="bg-thead" id="bgThead" aria-hidden="true">
@@ -1156,6 +1200,12 @@
     if (/^\d{6}$/.test(s)) return s.slice(2, 4) + '.' + s.slice(4);
     return s;
   }
+  /* '2026-12-22' → '12.22' (4컬러 요약 박스 기준일) */
+  function bgDateShort(s) {
+    const m = String(s || '').match(/^(\d{4})[.-](\d{1,2})[.-](\d{1,2})/);
+    if (!m) return String(s || '');
+    return ('0' + (+m[2])).slice(-2) + '.' + ('0' + (+m[3])).slice(-2);
+  }
   /* 낙폭 단계 — 클수록 짙은 파랑 (0: #EEF6FF · 1: #CFE4FF · 2: #93C5FD · 3: #1E40AF · 4: #0F295C) */
   function bgLevel(p) {
     const d = Math.abs(Number(p) || 0);
@@ -1212,7 +1262,17 @@
           '</div>';
         if (banner) banner.hidden = true;
       } else {
-        let html = items.map((r, i) => {
+        const grp = {};
+        (a.groups || []).forEach(g => { if (g && g.id) grp[g.id] = g; });
+        let html = '', prevSrc = '';
+        items.forEach((r, i) => {
+          const srcId = r.src || '';
+          if (srcId && srcId !== prevSrc) {
+            const g = grp[srcId] || { title: srcId, desc: '' };
+            html += '<div class="bg-srcbar"><i aria-hidden="true"></i><div><b>' + esc(g.title || '') + '</b>' +
+              (g.desc ? '<span>' + esc(g.desc) + '</span>' : '') + '</div></div>';
+          }
+          prevSrc = srcId;
           const rank = Number(r.rank) || (i + 1);
           const rc = rank === 1 ? ' gold' : (rank === 2 ? ' silver' : (rank === 3 ? ' bronze' : ''));
           const lv = bgLevel(r.dropPct);
@@ -1224,14 +1284,14 @@
           const peak = r.peakYm ? (bgYmShort(r.peakYm) + ' 고점') : '';
           let tip = '고점 ' + bgWon(r.trade) + (r.peakYm ? ' (' + esc(r.peakYm) + ')' : '');
           if (r.lastTrade != null) tip += ' · 최근 실거래 ' + bgWon(r.lastTrade) + (r.lastTradeYm ? ' (' + r.lastTradeYm + ')' : '');
-          return '<div class="bg-row lv' + lv + (rank <= 3 ? ' top3' : '') + '" title="' + tip + '">' +
+          html += '<div class="bg-row lv' + lv + (rank <= 3 ? ' top3' : '') + '" title="' + tip + '">' +
             '<span class="c-rank"><i class="bg-rank' + rc + '">' + rank + '</i></span>' +
             '<span class="c-name"><b>' + esc(r.name || '') + '</b><small>' + esc(meta.join(' · ')) + '</small></span>' +
             '<span class="c-low">' + bgPriceHtml(r.low) + '</span>' +
             '<span class="c-trade">' + bgPriceHtml(r.trade) + '</span>' +
             '<span class="c-drop"><b>' + esc(bgPct(r.dropPct)) + '</b>' + (peak ? '<small>' + esc(peak) + '</small>' : '') + '</span>' +
           '</div>';
-        }).join('');
+        });
         const maxRank = Number(a.maxRank) || 20;
         if (items.length < maxRank && a.pending) {
           html += '<div class="bg-pending"><b>' + esc(a.pending) + '</b>' +
@@ -1248,6 +1308,27 @@
           banner.hidden = false;
         }
       }
+    }
+    /* 4컬러 요약 박스(스타일 15번) — 낙폭 1위 · 평균 낙폭 · 집계 단지수 · 기준일/평형 */
+    const qTop = $('#bgQTop'), qTopN = $('#bgQTopName'), qAvg = $('#bgQAvg'), qAvgD = $('#bgQAvgDesc');
+    const qCntEl = $('#bgQCnt'), qCntD = $('#bgQCntDesc'), qDateEl = $('#bgQDate'), qDateD = $('#bgQDateDesc'), qMeta = $('#bgQMeta');
+    const upd = String(a.updatedAt || d.updatedAt || '');
+    if (qMeta) qMeta.textContent = upd ? (upd.replace(/-/g, '.') + ' 기준') : '낙폭 기준';
+    if (qDateEl) qDateEl.textContent = upd ? (bgDateShort(upd) || '—') : '—';
+    if (qDateD) qDateD.textContent = a.label || ('전용 ' + BG.area + '㎡');
+    if (!items.length) {
+      [qTop, qAvg, qCntEl].forEach(x => { if (x) x.textContent = '—'; });
+      [qTopN, qAvgD, qCntD].forEach(x => { if (x) x.textContent = '자료 준비 중'; });
+    } else {
+      const q1 = items[0];
+      let qsum = 0; items.forEach(x => { qsum += Number(x.dropPct) || 0; });
+      const qav = qsum / items.length;
+      if (qTop) qTop.textContent = bgPct(q1.dropPct);
+      if (qTopN) qTopN.textContent = [q1.gu, q1.name].filter(Boolean).join(' · ');
+      if (qAvg) qAvg.textContent = bgPct(qav);
+      if (qAvgD) qAvgD.textContent = '표에 담긴 ' + items.length + '곳 평균';
+      if (qCntEl) qCntEl.textContent = items.length + '곳';
+      if (qCntD) qCntD.textContent = '고점 대비 낙폭 집계';
     }
     const foot = $('#bgFoot');
     if (foot) {
