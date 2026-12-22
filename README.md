@@ -5,6 +5,7 @@
 ## 📂 파일 구성
 - `data/auction_data.json`: 최신 서울·경기·인천 건수, 일별 샘플(`dailySamples`), 2006.01~현재 월별 평균(`monthlyHistory`) 및 기준/대출금리 JSON (피클비서실 `🏢 아파트 경매` 코너 연동)
 - `data/market_summary.json`: 페이지 맨 아래 **「매물 · 호가 · 실거래가 동향」** 섹션 데이터 (아실 매물 증감 · 네이버 부동산 대장 단지 호가 · 국토부 실거래 신고가/하락 거래 · 한국부동산원 주간 매매가격지수)
+- `data/bargain_top20.json`: 하단 **「🔥 급매탐색 · 호가 하락순 TOP 20」** 섹션 데이터 (전용 59㎡ / 84㎡ 탭 · 고점 대비 낙폭 순위 · 단위 만원)
 - `data/auction_monthly.csv`: 최신순(2026-12 → 2006-01) 엑셀용 CSV
 - `scripts/update_auction.py`: AUCT 크롤링 및 JSON/CSV 자동 갱신 실행 스크립트
 - `run_auction_update.bat` / `run_auction_update.sh`: Windows / Mac·Linux용 바로 실행 파일
