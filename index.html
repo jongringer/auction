@@ -290,111 +290,111 @@
 
   .bg-section{max-width:520px;margin:16px auto 0}
   @media (min-width:760px){ .bg-section{max-width:960px} }
-  /* ══ 🔥 급매탐색 (호가 하락순) TOP 20 — UI 스타일 15번 「허니 크림 × 버건디 × 4컬러 사각박스」(2026-12-22)
-     · 바탕 허니 크림 #F8F5EE(7번) · 글자 딥 브라운 #3B1A12 / 버건디 #D6002A(9번)
-     · 상단 4컬러 헤더 사각박스(10번): 블루 #1B7FD4 · 오렌지 #F59E0B · 에메랄드 #12A47C · 퍼플 #7C5CE0
-       (낙폭 1위 · 평균 낙폭 · 집계 단지수 · 기준일/평형) + 순위 헤더 4컬러 띠
-     · 순위 행 = 화이트/크림 사각카드 + 1~3위 금·은·동 배지 + 낙폭 블루 램프 배지(#EEF6FF → #0F295C)
-     · 표 칸: 순위 22 · 아파트 1fr · 최저 호가 44 · 최고 실거래 44 · 고점 대비 50 (390px에서 넘침 0) */
+  /* ══ 🔥 급매탐색 (호가 하락순) TOP 20 — 차분한 크림 × 딥네이비 × 은은한 골드 (2026-12-22 색감 조정)
+     · 바탕 크림 #FBF9F4 / #F7F3EB · 제목·수치 딥네이비 #1B365D · 보조 #6B655B / #64748B
+     · 상단 핵심 지표 4박스 = 화이트 카드 + 상단 얇은 딥네이비/골드 포인트 라인 (4컬러 헤더 띠 제거)
+     · 순위 헤더 = 얇은 딥네이비 2px 실선 / 순위 행 = 화이트·크림 사각카드 + 1~3위 금·은·동 배지 + 낙폭 블루 램프(#EEF6FF → #0F295C)
+     · 맨 아래 최대 낙폭 요약 배너만 사용자 요청으로 기존 버건디 그라데이션 + 골드 숫자 유지
+     · 표 칸: 순위 22 · 아파트 1fr · 최저 호가 42 · 최고 실거래 44 · 고점 대비 50 (390px에서 넘침 0) */
   .bg-wrap{
     margin:16px 0 0;padding:14px 10px 13px;border-radius:20px;
-    background:#F8F5EE;border:1px solid #E8E1D3;
-    box-shadow:0 10px 24px rgba(120,90,30,.08);
+    background:#FBF9F4;border:1px solid #E6E0D4;
+    box-shadow:0 10px 24px rgba(27,54,93,.06);
   }
   .bg-hero{
     position:relative;overflow:hidden;margin:0 0 11px;padding:13px 13px 12px;border-radius:16px;
-    background:linear-gradient(135deg,#FFFDF7 0%,#FBF3DF 100%);border:1px solid #E8E1D3;
+    background:linear-gradient(135deg,#FFFDF8 0%,#F7F3EB 100%);border:1px solid #E6E0D4;
   }
-  .bg-hero::after{content:'';position:absolute;right:-26px;top:-26px;width:112px;height:112px;border-radius:50%;background:radial-gradient(circle, rgba(214,0,42,.10) 0%, rgba(214,0,42,0) 70%);pointer-events:none}
+  .bg-hero::after{content:'';position:absolute;right:-26px;top:-26px;width:112px;height:112px;border-radius:50%;background:radial-gradient(circle, rgba(230,194,122,.16) 0%, rgba(230,194,122,0) 70%);pointer-events:none}
   .bg-pill{
     position:relative;z-index:1;display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:999px;
-    background:#FCEFD7;color:#9A5B00;border:1px solid #EDD8A2;font-size:11.5px;font-weight:800;letter-spacing:-.01em;
+    background:#EEF2F6;color:#1B365D;border:1px solid #D8E0EA;font-size:11.5px;font-weight:800;letter-spacing:-.01em;
     max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   }
-  .bg-h{margin:9px 2px 4px;font-size:26px;line-height:1.16;font-weight:900;letter-spacing:-.05em;color:#3B1A12;word-break:keep-all;position:relative;z-index:1}
+  .bg-h{margin:9px 2px 4px;font-size:26px;line-height:1.16;font-weight:900;letter-spacing:-.05em;color:#1B365D;word-break:keep-all;position:relative;z-index:1}
   .bg-h span{display:block}
-  .bg-h .l2{color:#D6002A}
-  .bg-sub{margin:0 2px;font-size:12px;line-height:1.55;font-weight:700;color:#6E554B;letter-spacing:-.2px;word-break:keep-all;position:relative;z-index:1}
-  .bg-seg{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:0 0 12px;padding:5px;border-radius:14px;background:#F3EFE6}
+  .bg-h .l2{color:#1B365D}
+  .bg-sub{margin:0 2px;font-size:12px;line-height:1.55;font-weight:700;color:#6B655B;letter-spacing:-.2px;word-break:keep-all;position:relative;z-index:1}
+  .bg-seg{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:0 0 12px;padding:5px;border-radius:14px;background:#F1EDE3}
   .bg-seg button{
-    min-width:0;height:40px;border-radius:10px;cursor:pointer;border:1px solid transparent;background:transparent;color:#6E554B;
+    min-width:0;height:40px;border-radius:10px;cursor:pointer;border:1px solid transparent;background:transparent;color:#6B655B;
     font-size:13px;font-weight:800;letter-spacing:-.3px;white-space:nowrap;
     display:flex;align-items:center;justify-content:center;gap:4px;
     transition:background .15s ease,color .15s ease,box-shadow .15s ease;
   }
   .bg-seg button i{font-style:normal;font-size:10.5px;font-weight:800;opacity:.85}
-  .bg-seg button.on{background:#D6002A;border-color:#D6002A;color:#FFFFFF;box-shadow:0 8px 18px rgba(214,0,42,.26)}
-  .bg-seg button.on i{color:#FFC845;opacity:1}
+  .bg-seg button.on{background:#1B365D;border-color:#1B365D;color:#FFFFFF;box-shadow:0 8px 18px rgba(27,54,93,.22)}
+  .bg-seg button.on i{color:#E6C27A;opacity:1}
   .bg-seg button:active{transform:scale(.985)}
 
   .bg-sectitle{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:12px 3px 7px}
-  .bg-sectitle h4{margin:0;font-size:14.5px;font-weight:900;letter-spacing:-.03em;color:#3B1A12}
-  .bg-sectitle span{flex:none;font-size:10.5px;font-weight:800;color:#6E554B;white-space:nowrap}
+  .bg-sectitle h4{margin:0;font-size:14.5px;font-weight:900;letter-spacing:-.03em;color:#1B365D}
+  .bg-sectitle span{flex:none;font-size:10.5px;font-weight:800;color:#6B655B;white-space:nowrap}
 
-  /* 4컬러 헤더 사각박스 — 낙폭 1위(블루) · 평균 낙폭(오렌지) · 집계 단지수(에메랄드) · 기준일/평형(퍼플) */
+  /* 핵심 지표 4박스 — 화이트 카드 + 상단 얇은 딥네이비/골드 포인트 라인 */
   .bg-quad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   @media (min-width:760px){ .bg-quad{grid-template-columns:repeat(4,minmax(0,1fr))} }
-  .bg-qcard{min-width:0;background:#FFFFFF;border:1px solid #E8E1D3;border-radius:14px;overflow:hidden;box-shadow:0 6px 16px rgba(120,90,30,.07)}
-  .bg-qhead{height:40px;display:flex;align-items:center;gap:7px;padding:0 10px;color:#FFFFFF}
-  .bg-qhead.b{background:linear-gradient(135deg,#1B7FD4 0%,#57B6F2 100%)}
-  .bg-qhead.o{background:linear-gradient(135deg,#F59E0B 0%,#FBC24A 100%)}
-  .bg-qhead.g{background:linear-gradient(135deg,#12A47C 0%,#4ED2AE 100%)}
-  .bg-qhead.p{background:linear-gradient(135deg,#7C5CE0 0%,#A78BFA 100%)}
-  .bg-qhead .ic{flex:none;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font-size:12.5px;line-height:1;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.42)}
-  .bg-qhead b{font-size:12px;font-weight:900;letter-spacing:-.02em;text-shadow:0 1px 1px rgba(0,0,0,.12);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bg-qcard{position:relative;min-width:0;background:#FFFFFF;border:1px solid #E6E0D4;border-radius:14px;overflow:hidden;box-shadow:0 6px 16px rgba(27,54,93,.06)}
+  .bg-qcard::before{content:'';position:absolute;left:0;top:0;right:0;height:3px;background:#1B365D}
+  .bg-qcard.b::before{background:linear-gradient(90deg,#1B365D 0% 62%,#E6C27A 62% 100%)}
+  .bg-qhead{height:40px;display:flex;align-items:center;gap:7px;padding:0 10px;color:#1B365D;background:transparent}
+  .bg-qhead.b,.bg-qhead.o,.bg-qhead.g,.bg-qhead.p{background:transparent;color:#1B365D}
+  .bg-qhead .ic{flex:none;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font-size:12.5px;line-height:1;background:#EEF2F6;border:1px solid #D8E0EA}
+  .bg-qhead b{font-size:12px;font-weight:900;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .bg-qbody{padding:9px 10px 10px}
-  .bg-qbody .ival{font-size:21px;font-weight:900;line-height:1.14;letter-spacing:-.045em;color:#D6002A;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .bg-qbody .ival.dark{color:#3B1A12}
-  .bg-qbody .idesc{font-size:10.5px;color:#6E554B;line-height:1.42;margin-top:3px;font-weight:700;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .bg-qbody .ival{font-size:21px;font-weight:900;line-height:1.14;letter-spacing:-.045em;color:#1B365D;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bg-qcard.b .bg-qbody .ival{color:#1E40AF}
+  .bg-qbody .ival.dark{color:#1B365D}
+  .bg-qbody .idesc{font-size:10.5px;color:#6B655B;line-height:1.42;margin-top:3px;font-weight:700;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 
   .bg-thead,.bg-row{
     display:grid;grid-template-columns:22px minmax(0,1fr) 42px 44px 50px;column-gap:3px;align-items:center;
   }
-  /* 순위 헤더 = 4컬러 띠를 올린 화이트 사각박스 */
-  .bg-thead{position:relative;margin:0 0 8px;padding:9px 10px 7px;border-radius:12px;background:#FFFFFF;border:1px solid #E8E1D3;font-size:8px;font-weight:800;color:#6E554B;letter-spacing:-.3px;white-space:nowrap;overflow:hidden}
-  .bg-thead::before{content:'';position:absolute;left:0;top:0;right:0;height:3px;background:linear-gradient(90deg,#1B7FD4 0% 25%,#F59E0B 25% 50%,#12A47C 50% 75%,#7C5CE0 75% 100%)}
+  /* 순위 헤더 = 얇은 딥네이비 실선을 올린 화이트 사각박스 */
+  .bg-thead{position:relative;margin:0 0 8px;padding:9px 10px 7px;border-radius:12px;background:#FFFFFF;border:1px solid #E6E0D4;font-size:8px;font-weight:800;color:#6B655B;letter-spacing:-.3px;white-space:nowrap;overflow:hidden}
+  .bg-thead::before{content:'';position:absolute;left:0;top:0;right:0;height:2px;background:#1B365D}
   .bg-thead[hidden]{display:none}
   .bg-thead .c-rank{text-align:center}
   .bg-thead .c-low,.bg-thead .c-trade,.bg-thead .c-drop{text-align:right}
   .bg-list{display:flex;flex-direction:column;gap:7px}
 
-  /* 출처 구분 띠 (1~10위 첨부 이미지 / 11~18위 대장 호가) */
-  .bg-srcbar{display:flex;align-items:stretch;gap:8px;padding:7px 10px 7px 8px;border-radius:10px;background:#FDF5DF;border:1px solid #EDD8A2}
-  .bg-srcbar i{flex:none;width:4px;border-radius:2px;background:linear-gradient(180deg,#1B7FD4 0% 25%,#F59E0B 25% 50%,#12A47C 50% 75%,#7C5CE0 75% 100%)}
+  /* 출처 구분 띠 (자료 출처가 나뉠 때만 쓰는 줄 — 현재 단일 출처라 표시되지 않음) */
+  .bg-srcbar{display:flex;align-items:stretch;gap:8px;padding:7px 10px 7px 8px;border-radius:10px;background:#F7F3EB;border:1px solid #E6E0D4}
+  .bg-srcbar i{flex:none;width:4px;border-radius:2px;background:#1B365D}
   .bg-srcbar > div{min-width:0;display:flex;flex-direction:column;gap:1px}
-  .bg-srcbar b{font-size:11px;font-weight:900;color:#9A5B00;letter-spacing:-.02em;line-height:1.35}
-  .bg-srcbar span{font-size:9.8px;font-weight:700;color:#6E554B;line-height:1.4;word-break:keep-all}
+  .bg-srcbar b{font-size:11px;font-weight:900;color:#1B365D;letter-spacing:-.02em;line-height:1.35}
+  .bg-srcbar span{font-size:9.8px;font-weight:700;color:#6B655B;line-height:1.4;word-break:keep-all}
 
-  /* 순위 행 = 화이트/크림 사각카드 (딥 브라운 본문) */
+  /* 순위 행 = 화이트/크림 사각카드 (딥네이비 본문) */
   .bg-row{
     padding:9px 10px;border-radius:13px;min-width:0;
-    background:#FFFFFF;border:1px solid #E8E1D3;color:#3B1A12;
-    box-shadow:0 4px 10px rgba(120,90,30,.06);
+    background:#FFFFFF;border:1px solid #E6E0D4;color:#1B365D;
+    box-shadow:0 4px 10px rgba(27,54,93,.05);
   }
-  .bg-row.top3{background:linear-gradient(135deg,#FFFDF7 0%,#FCEFD7 100%);border-color:#EDD8A2}
+  .bg-row.top3{background:linear-gradient(135deg,#FFFDF8 0%,#FAF3E3 100%);border-color:#EADFC2}
 
   .bg-row .c-rank{display:flex;align-items:center;justify-content:center}
   .bg-rank{
     display:grid;place-items:center;width:22px;height:22px;border-radius:50%;
     font-size:11.5px;font-weight:900;font-style:normal;line-height:1;
-    font-variant-numeric:tabular-nums;background:#F3EFE6;color:#6E554B;border:1px solid #E8E1D3;
+    font-variant-numeric:tabular-nums;background:#F1EDE3;color:#6B655B;border:1px solid #E6E0D4;
   }
-  .bg-rank.gold{background:linear-gradient(180deg,#FFD558,#E9A91E)!important;color:#4A2E00!important;border-color:#E9A91E!important;box-shadow:0 3px 7px rgba(120,80,0,.30)}
-  .bg-rank.silver{background:linear-gradient(180deg,#D9E0E9,#A4B0BE)!important;color:#233144!important;border-color:#A4B0BE!important;box-shadow:0 3px 7px rgba(60,80,110,.25)}
-  .bg-rank.bronze{background:linear-gradient(180deg,#E0A066,#B7723A)!important;color:#FFF8EA!important;border-color:#B7723A!important;box-shadow:0 3px 7px rgba(120,70,20,.28)}
+  .bg-rank.gold{background:linear-gradient(180deg,#E6C27A,#C9A04A)!important;color:#3A2A05!important;border-color:#C9A04A!important;box-shadow:0 3px 7px rgba(120,90,30,.20)}
+  .bg-rank.silver{background:linear-gradient(180deg,#D9E0E9,#A4B0BE)!important;color:#233144!important;border-color:#A4B0BE!important;box-shadow:0 3px 7px rgba(60,80,110,.20)}
+  .bg-rank.bronze{background:linear-gradient(180deg,#D9A273,#B7723A)!important;color:#FFF8EA!important;border-color:#B7723A!important;box-shadow:0 3px 7px rgba(120,70,20,.20)}
 
   .bg-row .c-name{min-width:0;display:flex;flex-direction:column;gap:1px}
-  .bg-row .c-name b{font-size:13px;font-weight:900;letter-spacing:-.45px;line-height:1.28;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#3B1A12}
-  .bg-row .c-name small{font-size:9.5px;font-weight:700;letter-spacing:-.25px;line-height:1.32;color:#6E554B;word-break:keep-all}
+  .bg-row .c-name b{font-size:13px;font-weight:900;letter-spacing:-.45px;line-height:1.28;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#1B365D}
+  .bg-row .c-name small{font-size:9.5px;font-weight:700;letter-spacing:-.25px;line-height:1.32;color:#6B655B;word-break:keep-all}
 
   .bg-row .c-low,.bg-row .c-trade{
     display:flex;flex-direction:column;align-items:flex-end;gap:0;text-align:right;
     white-space:nowrap;font-variant-numeric:tabular-nums;line-height:1.2;
   }
-  .bg-row .c-low b{font-size:12.5px;font-weight:900;letter-spacing:-.45px;color:#3B1A12}
-  .bg-row .c-low small{font-size:10px;font-weight:800;letter-spacing:-.35px;color:#3B1A12}
-  .bg-row .c-trade b{font-size:12px;font-weight:800;letter-spacing:-.45px;color:#6E554B}
-  .bg-row .c-trade small{font-size:10px;font-weight:800;letter-spacing:-.35px;color:#6E554B}
+  .bg-row .c-low b{font-size:12.5px;font-weight:900;letter-spacing:-.45px;color:#1B365D}
+  .bg-row .c-low small{font-size:10px;font-weight:800;letter-spacing:-.35px;color:#1B365D}
+  .bg-row .c-trade b{font-size:12px;font-weight:800;letter-spacing:-.45px;color:#64748B}
+  .bg-row .c-trade small{font-size:10px;font-weight:800;letter-spacing:-.35px;color:#64748B}
 
   /* 고점 대비 하락률 = 낙폭 블루 램프 배지 (클수록 짙은 파랑) */
   .bg-row .c-drop{display:flex;flex-direction:column;align-items:flex-end;gap:2px;text-align:right;white-space:nowrap;margin-left:3px}
@@ -402,23 +402,23 @@
   .bg-row.lv1 .c-drop b{background:#CFE4FF;color:#0F295C}
   .bg-row.lv2 .c-drop b{background:#93C5FD;color:#0B2559}
   .bg-row.lv3 .c-drop b{background:#1E40AF;color:#FFFFFF}
-  .bg-row.lv4 .c-drop b{background:#0F295C;color:#FFC845}
-  .bg-row .c-drop small{font-size:8.5px;font-weight:700;letter-spacing:-.25px;line-height:1.25;color:#6E554B}
+  .bg-row.lv4 .c-drop b{background:#0F295C;color:#E5C158}
+  .bg-row .c-drop small{font-size:8.5px;font-weight:700;letter-spacing:-.25px;line-height:1.25;color:#6B655B}
 
   .bg-pending{
     display:flex;flex-direction:column;gap:2px;padding:12px 13px;border-radius:13px;
-    background:#FDF5DF;border:1.5px dashed #EDD8A2;text-align:center;
+    background:#F7F3EB;border:1.5px dashed #D8D0C0;text-align:center;
   }
-  .bg-pending b{font-size:13px;font-weight:900;color:#9A5B00;letter-spacing:-.3px}
-  .bg-pending span{font-size:10.5px;font-weight:700;color:#6E554B;line-height:1.5;word-break:keep-all}
+  .bg-pending b{font-size:13px;font-weight:900;color:#1B365D;letter-spacing:-.3px}
+  .bg-pending span{font-size:10.5px;font-weight:700;color:#6B655B;line-height:1.5;word-break:keep-all}
 
-  .bg-loading,.bg-empty{padding:18px 8px;text-align:center;font-size:12.5px;font-weight:700;color:#6E554B;line-height:1.6}
-  .bg-empty-card{display:flex;flex-direction:column;align-items:center;gap:4px;padding:24px 12px;border-radius:14px;background:#FFFFFF;border:1px solid #E8E1D3;text-align:center}
+  .bg-loading,.bg-empty{padding:18px 8px;text-align:center;font-size:12.5px;font-weight:700;color:#6B655B;line-height:1.6}
+  .bg-empty-card{display:flex;flex-direction:column;align-items:center;gap:4px;padding:24px 12px;border-radius:14px;background:#FFFFFF;border:1px solid #E6E0D4;text-align:center}
   .bg-empty-card .bg-empty-ic{font-size:26px;line-height:1}
-  .bg-empty-card b{font-size:15px;font-weight:900;color:#3B1A12;letter-spacing:-.02em}
-  .bg-empty-card span{font-size:12px;font-weight:700;color:#6E554B;word-break:keep-all}
+  .bg-empty-card b{font-size:15px;font-weight:900;color:#1B365D;letter-spacing:-.02em}
+  .bg-empty-card span{font-size:12px;font-weight:700;color:#6B655B;word-break:keep-all}
 
-  /* 15번 버건디 배너 + 골드 숫자 */
+  /* 맨 아래 최대 낙폭 요약 배너 — 사용자 요청으로 기존 버건디 배너 + 골드 숫자 유지 */
   .bg-banner{
     margin:12px 0 0;border-radius:14px;padding:15px 14px 14px;text-align:center;
     background:linear-gradient(135deg,#D6002A 0%,#B10022 100%);box-shadow:0 10px 22px rgba(214,0,42,.24);
@@ -428,8 +428,8 @@
   .bg-banner b{display:block;margin-top:3px;font-size:20px;font-weight:900;color:#FFC845;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.3}
   .bg-banner b i{font-style:normal;font-size:12.5px;font-weight:800;color:#FFD5DC;letter-spacing:-.02em;white-space:nowrap}
   .bg-banner p{margin:3px 0 0;font-size:11px;font-weight:700;color:#FFC7D0}
-  .bg-foot{margin:11px 2px 0;font-size:10.5px;line-height:1.55;font-weight:700;color:#6E554B;word-break:keep-all}
-  .bg-foot .bg-src{color:#9A5B00;font-weight:800}
+  .bg-foot{margin:11px 2px 0;font-size:10.5px;line-height:1.55;font-weight:700;color:#6B655B;word-break:keep-all}
+  .bg-foot .bg-src{color:#8A6A22;font-weight:800}
   /* 360px대 좁은 폰(콘텐츠 328px)에서는 이름·수치 칸을 살짝 줄여 긴 단지명도 잘리지 않게 */
   @media (max-width:374px){
     .bg-thead,.bg-row{grid-template-columns:20px minmax(0,1fr) 40px 46px 46px;column-gap:2px}
@@ -522,14 +522,14 @@
   <p class="ms-foot" id="msFoot">출처 · 아실 매물량 · 네이버 부동산 대장 단지 호가 · 국토부 실거래 신고 · 한국부동산원 R-ONE 주간 지수</p>
 </section>
 
-<!-- 🔥 급매탐색 (호가 하락순) TOP 20 — data/bargain_top20.json (2026-12-22)
-     · 59㎡: 1~10위 사용자 첨부 이미지 그대로 + 11~18위 대장 77곳 호가(서울 25구 + 경기 토허제 · 59~60㎡ · 15~25억) · 19~20위 대기
-     · 84㎡: 집값 전망 연구소 「대장 단지 호가」 2026.12.22 기준 대장 77곳 중 전용 84~85㎡ 낙폭 상위 20곳
-     · 디자인: UI 스타일 15번 「허니 크림 × 버건디 × 4컬러 사각박스」(피클비서실 #aptBargain과 동일) -->
+<!-- 🔥 급매탐색 (호가 하락순) TOP 20 — data/bargain_top20.json (2026-12-22, 서울 대장주 단일 기준)
+     · 59㎡: 서울 대장 단지 전용 58~60㎡ 14곳 전수 · 호가 하락순
+     · 84㎡: 서울 대장 단지 전용 84~85㎡ 34곳 중 낙폭 상위 20곳
+     · 디자인: 차분한 크림 × 딥네이비 × 은은한 골드(맨 아래 최대 낙폭 배너만 버건디 유지) -->
 <div class="bg-section">
   <section class="bg-wrap" id="aptBargain" aria-label="급매탐색 호가 하락순 TOP 20">
     <div class="bg-hero">
-      <span class="bg-pill" id="bgBadge">서울 25구 + 경기 토허제 · 15~25억 · 59~60㎡</span>
+      <span class="bg-pill" id="bgBadge">서울 대장주 · 전용 58~60㎡ · 2026.12.22 기준</span>
       <h3 class="bg-h"><span class="l1">🔥 급매탐색</span><span class="l2">호가 하락순 TOP 20</span></h3>
       <p class="bg-sub" id="bgSub">불러오는 중…</p>
     </div>
