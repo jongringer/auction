@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-22",
-  "label": "2026년 12월 22일 기준",
+  "updatedAt": "2026-12-23",
+  "label": "2026년 12월 23일 기준",
   "listings": {
     "title": "매물 증감",
     "source": "아실",
@@ -57,10 +57,10 @@
     "title": "호가 상승 · 하락",
     "source": "네이버 부동산",
     "sourceUrl": "https://www.houseprice-outlook.app/data/asking",
-    "asOf": "12/22",
-    "asOfText": "대장 단지 77곳 · 12월 22일 기준",
+    "asOf": "12/23",
+    "asOfText": "대장 단지 77곳 · 12월 23일 기준",
     "overallLabel": "토허제 지역 전체 · 고점 대비",
-    "overallPct": -3.8,
+    "overallPct": -3.9,
     "upTitle": "많이 오른 곳",
     "upPeriod": "1주",
     "up": [
@@ -74,21 +74,21 @@
         "listings": 1
       },
       {
-        "name": "래미안원베일리",
+        "name": "광교중흥에스클래스",
+        "district": "수원 영통구",
+        "dong": "원천동",
+        "area": 85,
+        "price": "21.9억",
+        "pct": 4.3,
+        "listings": 0
+      },
+      {
+        "name": "아크로리버파크",
         "district": "서초구",
         "dong": "반포동",
         "area": 85,
-        "price": "56억",
-        "pct": 3.3,
-        "listings": 3
-      },
-      {
-        "name": "청량리역롯데캐슬 SKY-L65",
-        "district": "동대문구",
-        "dong": "전농동",
-        "area": 85,
-        "price": "20억",
-        "pct": 1.5,
+        "price": "50억",
+        "pct": 2.0,
         "listings": -2
       }
     ],
@@ -96,22 +96,13 @@
     "downPeriod": "1주",
     "down": [
       {
-        "name": "아크로리버파크",
+        "name": "래미안원베일리",
         "district": "서초구",
         "dong": "반포동",
         "area": 85,
-        "price": "50억",
-        "pct": -5.7,
-        "listings": -1
-      },
-      {
-        "name": "신현대12차",
-        "district": "강남구",
-        "dong": "압구정동",
-        "area": 109,
-        "price": "45억",
-        "pct": -5.3,
-        "listings": -7
+        "price": "56억",
+        "pct": -6.7,
+        "listings": 0
       },
       {
         "name": "주공아파트 5단지",
@@ -120,7 +111,16 @@
         "area": 76,
         "price": "31.5억",
         "pct": -4.5,
-        "listings": 10
+        "listings": -6
+      },
+      {
+        "name": "신현대12차",
+        "district": "강남구",
+        "dong": "압구정동",
+        "area": 109,
+        "price": "45억",
+        "pct": -4.3,
+        "listings": -2
       }
     ]
   },
