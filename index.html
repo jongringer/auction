@@ -398,6 +398,21 @@
   .bg-row .c-name{min-width:0;display:flex;flex-direction:column;gap:1px}
   .bg-row .c-name b{font-size:13px;font-weight:900;letter-spacing:-.45px;line-height:1.28;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#1B365D}
   .bg-row .c-name small{font-size:9.5px;font-weight:700;letter-spacing:-.25px;line-height:1.32;color:#6B655B;word-break:keep-all}
+  /* 준공 10년 이내(신축급) 연도 — 약한 크림색 실크 배지 (2026-12-22 사용자 요청 #54399) */
+  .bg-row .c-name small .bg-yr{white-space:nowrap}
+  .bg-yr-new{
+    display:inline-block;
+    padding:0 5px;
+    margin-left:1px;
+    border-radius:5px;
+    background:linear-gradient(135deg,#FFFDF5 0%,#F8EED3 55%,#F2E2BA 100%);
+    border:1px solid #E5D4A6;
+    color:#6E5420;
+    font-weight:600;
+    font-size:0.96em;
+    line-height:1.35;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.85);
+  }
 
   .bg-row .c-low,.bg-row .c-trade{
     display:flex;flex-direction:column;align-items:flex-end;gap:0;text-align:right;
@@ -1317,12 +1332,20 @@
           if (r.area) meta.push(r.area + '㎡');
           if (r.age != null) meta.push(r.age + '년차');
           if (r.hh != null) meta.push(aptNum(r.hh) + '세대');
+          /* 준공년도(사용승인연도) — 세대수 옆에 작게 · 만 10년 이내(신축급)는 약한 크림색 실크 배지 (2026-12-22 #54380·#54399) */
+          const curYear = new Date().getFullYear();
+          let metaHtml = esc(meta.join(' · '));
+          if (r.built) {
+            const by = Number(r.built);
+            const isNew = isFinite(by) && (curYear - by) <= 10;
+            metaHtml += ' <span class="bg-yr">· ' + (isNew ? '<span class="bg-yr-new">' + esc(by) + '년</span>' : esc(by) + '년') + '</span>';
+          }
           const peak = r.peakYm ? (bgYmShort(r.peakYm) + ' 고점') : '';
           let tip = '고점 ' + bgWon(r.trade) + (r.peakYm ? ' (' + esc(r.peakYm) + ')' : '');
           if (r.lastTrade != null) tip += ' · 최근 실거래 ' + bgWon(r.lastTrade) + (r.lastTradeYm ? ' (' + r.lastTradeYm + ')' : '');
           html += '<div class="bg-row lv' + lv + (rank <= 3 ? ' top3' : '') + '" title="' + tip + '">' +
             '<span class="c-rank"><i class="bg-rank' + rc + '">' + rank + '</i></span>' +
-            '<span class="c-name"><b>' + esc(r.name || '') + '</b><small>' + esc(meta.join(' · ')) + '</small></span>' +
+            '<span class="c-name"><b>' + esc(r.name || '') + '</b><small>' + metaHtml + '</small></span>' +
             '<span class="c-low">' + bgPriceHtml(r.low) + '</span>' +
             '<span class="c-trade">' + bgPriceHtml(r.trade) + '</span>' +
             '<span class="c-drop"><b>' + esc(bgPct(r.dropPct)) + '</b>' + (peak ? '<small>' + esc(peak) + '</small>' : '') + '</span>' +
