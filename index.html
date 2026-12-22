@@ -294,12 +294,12 @@
      · 바탕 크림 #FBF9F4 / #F7F3EB · 제목·수치 딥네이비 #1B365D · 보조 #6B655B / #64748B
      · 상단 핵심 지표 4박스 = 화이트 카드 + 상단 파스텔 포인트 띠(스틸블루 #7FA1C3 · 더스티로즈 #DE8E8B · 뮤트틸 #67A6A4 · 소프트앰버 #DFBE7A)와 연한 바탕
      · 순위표 = 하나의 화이트 프레임(헤더 #EEF3F8 + 행 구분선 #EAE5DC + 엇갈린 크림 틴트 #FAF8F3) + 1~3위 금·은·동 배지 + 낙폭 블루 램프(#EEF6FF → #0F295C)
-     · 맨 아래 최대 낙폭 요약 배너만 사용자 요청으로 기존 버건디 그라데이션 + 골드 숫자 유지
-     · 표 칸: 순위 22 · 아파트 1fr · 최저 호가 42 · 최고 실거래 44 · 고점 대비 50 (390px에서 넘침 0) */
+     · 표 칸: 모바일(390px) 순위 22 · 아파트 1fr · 최저 호가 42 · 최고 실거래 44 · 고점 대비 50 (넘침 0)
+     · 넓은 화면(컨테이너 ≥700px) = 글씨 키우기 + 표만 780px 가운데 정렬 (2026-12-22 사용자 요청) */
   .bg-wrap{
     margin:16px 0 0;padding:14px 10px 13px;border-radius:20px;
     background:#FBF9F4;border:1px solid #E6E0D4;
-    box-shadow:0 10px 24px rgba(27,54,93,.06);
+    box-shadow:0 10px 24px rgba(27,54,93,.06);container-type:inline-size;
   }
   .bg-hero{
     position:relative;overflow:hidden;margin:0 0 11px;padding:13px 13px 12px;border-radius:16px;
@@ -311,8 +311,8 @@
     background:#EEF2F6;color:#1B365D;border:1px solid #D8E0EA;font-size:11.5px;font-weight:800;letter-spacing:-.01em;
     max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   }
-  .bg-h{margin:9px 2px 4px;font-size:26px;line-height:1.16;font-weight:900;letter-spacing:-.05em;color:#1B365D;word-break:keep-all;position:relative;z-index:1}
-  .bg-h span{display:block}
+  .bg-h{margin:9px 2px 4px;font-size:clamp(16px,4.9vw,26px);line-height:1.2;font-weight:900;letter-spacing:-.05em;color:#1B365D;white-space:nowrap;position:relative;z-index:1}
+  .bg-h span{display:inline}
   .bg-h .l2{color:#1B365D}
   .bg-sub{margin:0 2px;font-size:12px;line-height:1.55;font-weight:700;color:#6B655B;letter-spacing:-.2px;word-break:keep-all;position:relative;z-index:1}
   .bg-seg{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:0 0 12px;padding:5px;border-radius:14px;background:#F1EDE3}
@@ -333,7 +333,6 @@
 
   /* 핵심 지표 4박스 — 화이트 카드 + 상단 얇은 딥네이비/골드 포인트 라인 */
   .bg-quad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-  @media (min-width:760px){ .bg-quad{grid-template-columns:repeat(4,minmax(0,1fr))} }
   .bg-qcard{position:relative;min-width:0;background:#FFFFFF;border:1px solid #E6E0D4;border-radius:14px;overflow:hidden;box-shadow:0 6px 16px rgba(27,54,93,.06)}
   .bg-qcard::before{content:'';position:absolute;left:0;top:0;right:0;height:3px;background:#1B365D}
   .bg-qcard.b::before{background:#7FA1C3}
@@ -430,16 +429,6 @@
   .bg-empty-card b{font-size:15px;font-weight:900;color:#1B365D;letter-spacing:-.02em}
   .bg-empty-card span{font-size:12px;font-weight:700;color:#6B655B;word-break:keep-all}
 
-  /* 맨 아래 최대 낙폭 요약 배너 — 사용자 확정 다크 버건디 그라데이션(#8B1538→#640F28) + 골드 숫자(#E9C46A) */
-  .bg-banner{
-    margin:12px 0 0;border-radius:14px;padding:15px 14px 14px;text-align:center;
-    background:linear-gradient(135deg,#8B1538 0%,#640F28 100%);box-shadow:0 10px 22px rgba(100,15,40,.28);
-  }
-  .bg-banner[hidden]{display:none}
-  .bg-banner span{display:block;font-size:11.5px;font-weight:800;color:#FFD5DC;letter-spacing:.01em}
-  .bg-banner b{display:block;margin-top:3px;font-size:20px;font-weight:900;color:#E9C46A;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.3}
-  .bg-banner b i{font-style:normal;font-size:12.5px;font-weight:800;color:#FFD5DC;letter-spacing:-.02em;white-space:nowrap}
-  .bg-banner p{margin:3px 0 0;font-size:11px;font-weight:700;color:#FFC7D0}
   .bg-foot{margin:11px 2px 0;font-size:10.5px;line-height:1.55;font-weight:700;color:#6B655B;word-break:keep-all}
   .bg-foot .bg-src{color:#8A6A22;font-weight:800}
   /* 360px대 좁은 폰(콘텐츠 328px)에서는 이름·수치 칸을 살짝 줄여 긴 단지명도 잘리지 않게 */
@@ -454,6 +443,42 @@
     .bg-row .c-drop{margin-left:2px}
     .bg-row .c-drop b{font-size:11.5px}
     .bg-rank{width:21px;height:21px;font-size:11px}
+  }
+
+  /* 넓은 화면(표 컨테이너 ≥700px) — PC 가독성: 글씨 키우기 + 표만 780px 가운데 정렬 (2026-12-22)
+     · .bg-wrap 컨테이너 기준이라 비서실(430px 컬럼)에서는 모바일 배치가 그대로 유지된다 */
+  @container (min-width:700px){
+    .bg-hero{padding:17px 18px 16px}
+    .bg-pill{height:32px;padding:0 14px;font-size:13px}
+    .bg-h{margin:10px 2px 5px;font-size:26px}
+    .bg-sub{font-size:14px}
+    .bg-seg button{height:46px;font-size:15.5px}
+    .bg-seg button i{font-size:12px}
+    .bg-sectitle{margin:15px 3px 9px}
+    .bg-sectitle h4{font-size:17px}
+    .bg-sectitle span{font-size:12.5px}
+    .bg-quad{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+    .bg-qhead{height:50px;gap:9px;padding:0 14px}
+    .bg-qhead .ic{width:30px;height:30px;border-radius:9px;font-size:15px}
+    .bg-qhead b{font-size:14.5px}
+    .bg-qbody{padding:12px 14px 14px}
+    .bg-qbody .ival{font-size:27px}
+    .bg-qbody .idesc{font-size:12.5px;margin-top:4px}
+    .bg-sectitle,.bg-thead,.bg-list,.bg-foot{max-width:780px;margin-left:auto;margin-right:auto}
+    .bg-thead,.bg-row{grid-template-columns:40px minmax(0,1fr) 132px 128px 112px;column-gap:12px}
+    .bg-thead{padding:13px 16px 10px;font-size:13px;letter-spacing:-.2px}
+    .bg-row{padding:12px 16px}
+    .bg-rank{width:30px;height:30px;font-size:14.5px}
+    .bg-row .c-name b{font-size:16.5px;letter-spacing:-.5px}
+    .bg-row .c-name small{font-size:13px;letter-spacing:-.3px;margin-top:1px}
+    .bg-row .c-low,.bg-row .c-trade{flex-direction:row;align-items:baseline;justify-content:flex-end;gap:2px}
+    .bg-row .c-low b{font-size:16px}
+    .bg-row .c-low small{font-size:15px}
+    .bg-row .c-trade b{font-size:15.5px}
+    .bg-row .c-trade small{font-size:14px}
+    .bg-row .c-drop b{padding:4px 0;border-radius:9px;font-size:14px}
+    .bg-row .c-drop small{font-size:12px}
+    .bg-foot{font-size:12.5px}
   }
 
   .toast{
@@ -537,12 +562,12 @@
 <!-- 🔥 급매탐색 (호가 하락순) TOP 20 — data/bargain_top20.json (2026-12-22, 서울 대장주 단일 기준)
      · 59㎡: 서울 대장 단지 전용 58~60㎡ 14곳 전수 · 호가 하락순
      · 84㎡: 서울 대장 단지 전용 84~85㎡ 34곳 중 낙폭 상위 20곳
-     · 디자인: 차분한 크림 × 딥네이비 × 은은한 골드(맨 아래 최대 낙폭 배너만 다크 버건디 유지) -->
+     · 디자인: 차분한 크림 × 딥네이비 × 은은한 골드 -->
 <div class="bg-section">
   <section class="bg-wrap" id="aptBargain" aria-label="급매탐색 호가 하락순 TOP 20">
     <div class="bg-hero">
       <span class="bg-pill" id="bgBadge">서울 대장주 · 전용 58~60㎡ · 2026.12.22 기준</span>
-      <h3 class="bg-h"><span class="l1">🔥 급매탐색</span><span class="l2">호가 하락순 TOP 20</span></h3>
+      <h3 class="bg-h"><span class="l1">🔥 급매탐색</span> <span class="l2">호가 하락순 TOP 20</span></h3>
       <p class="bg-sub" id="bgSub">불러오는 중…</p>
     </div>
     <div class="bg-seg" id="bgSeg" role="tablist" aria-label="전용 면적 선택">
@@ -573,7 +598,6 @@
       <span class="c-rank">순위</span><span class="c-name">아파트</span><span class="c-low">최저 호가</span><span class="c-trade">최고 실거래</span><span class="c-drop">고점 대비</span>
     </div>
     <div class="bg-list" id="bgTable"><div class="bg-loading">불러오는 중…</div></div>
-    <div class="bg-banner" id="bgBanner" hidden></div>
     <div class="bg-foot" id="bgFoot"></div>
   </section>
 </div>
@@ -1265,7 +1289,6 @@
     if (cnt) cnt.textContent = items.length ? ('1~' + items.length + '위 · 단위 억원') : '단위 억원';
     const thead = $('#bgThead'); if (thead) thead.hidden = !items.length;
     const el = $('#bgTable');
-    const banner = $('#bgBanner');
     if (el) {
       if (!items.length) {
         el.innerHTML = '<div class="bg-empty-card">' +
@@ -1273,7 +1296,6 @@
           '<b>' + esc(a.emptyTitle || ((a.label || ('전용 ' + BG.area + '㎡')) + ' TOP 20')) + '</b>' +
           '<span>' + esc(a.emptyDesc || '자료가 준비되면 이 표에 바로 채워드려요.') + '</span>' +
           '</div>';
-        if (banner) banner.hidden = true;
       } else {
         const grp = {};
         (a.groups || []).forEach(g => { if (g && g.id) grp[g.id] = g; });
@@ -1311,15 +1333,6 @@
             (a.pendingDesc ? '<span>' + esc(a.pendingDesc) + '</span>' : '') + '</div>';
         }
         el.innerHTML = html;
-        if (banner) {
-          const top = items[0];
-          let sum = 0; items.forEach(x => { sum += Number(x.dropPct) || 0; });
-          const avg = items.length ? (sum / items.length) : NaN;
-          banner.innerHTML = '<span>고점 대비 낙폭 1위 · ' + esc((top.gu ? top.gu + ' ' : '') + top.name) + '</span>' +
-            '<b>' + esc(bgPct(top.dropPct)) + ' · ' + esc(bgWon(top.low)) + ' <i>(고점 ' + esc(bgWon(top.trade)) + ')</i></b>' +
-            (isFinite(avg) ? '<p>표에 담긴 ' + items.length + '곳 평균 ' + esc(bgPct(avg)) + '</p>' : '');
-          banner.hidden = false;
-        }
       }
     }
     /* 4컬러 요약 박스(스타일 15번) — 낙폭 1위 · 평균 낙폭 · 집계 단지수 · 기준일/평형 */
