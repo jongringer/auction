@@ -73,3 +73,13 @@ python scripts/update_auction.py --seoul 387 --gyeonggi 850 --incheon 321
 - 값이 없는 날짜를 지어내지 않습니다. 이미 저장된 과거 날짜는 그대로 두며, 원천에 새 날짜가 생기면 그 날만 추가됩니다.
 - 갱신 후 `python3 -m json.tool data/seoul_listings_daily.json`·`data/seoul_listings_history.json` 확인 → `jongringer/auction` 먼저 커밋·푸시 → `assist/data/seoul_listings_daily.json`·`assist/data/seoul_listings_history.json`으로 복사(SHA-256 일치)해 비서실 `관심 아파트 → 주간 변동률`·`아파트 경매` 두 곳에도 반영합니다.
 - **공개 저장소**이므로 개인 일정·거주 단지 정보는 넣지 않습니다. `days[]`는 `{date, sale, jeonse, wolse, total}`만 둡니다.
+
+## 📊 주간 · 연간 아파트 매매가격 변동률 (`data/weekly-apt.json`) — 2026-12-23 (#55120)
+
+- **매물 · 호가 · 실거래가 동향** 카드 안 `#weeklyMap`(.wk-block) 영역은 `js/weekly-map.js`의 `window.mountWeeklyBlock`이 그리고, `data/weekly-apt.json`(한국부동산원 주간 아파트가격 동향, 2006.01~현재 835시점 · 비서실 `assist/data/weekly-apt.json`과 같은 파일)을 읽습니다. 같은 파일로 바로 아래 `2006~현재 서울 · 수도권 · 대출금리` 그래프(`js/weekly-chart.js`)도 그립니다.
+- 구성은 **연도 선택 드롭다운**(2026년 … 2006년) + **`주간변동률 | 연간변동률` 토글** + **칩 줄** + KPI(서울 전체 · 수도권 전체) + 지도(41개 시군구 · 등방 투영 SVG) + 범례입니다. 로직은 비서실 `#weeklyMap`과 같습니다.
+  - `주간변동률`: 칩 줄 = 그 해의 주 날짜(`11/23 · 11/30 · 12/7 · 12/14 …`, 2006~2012.04 월간 구간은 `1월 … 12월`). 상단 연도 드롭다운을 바꾸면 그 해의 주 날짜 칩 줄로 교체됩니다.
+  - `연간변동률`: 칩 줄 = **연도 칩(`2006년 … 2026년`)**, 연도 드롭다운과 양방향 동기화(칩을 누르면 드롭다운 값도 바뀌고 선택 칩이 자동으로 보이게 스크롤). 값은 그 해 보유 주차(2006.01~2012.04는 월간) 변화율의 복리 누적이고, 올해(2026)는 최신 주(2026.12.14)까지 50주 누적입니다. 지도 색 기준(±%)은 연간 최대값에 맞춰 자동(`Math.ceil(max*2)/2`), 주간은 ±0.3% 고정입니다.
+  - 일산 = 고양시 일산동구·일산서구 평균(세대수 있으면 가중), 부천상동 = 원미구, 송도·청라·검단 = 인천 연수구·서해구·검단구 키를 그대로 씁니다.
+- 첫 화면은 `data/market_summary.json`의 `weeklyMap`(최신 주 값)+`weeklyIndex`(서울·수도권)으로 바로 그리고, 835시점 이력이 도착하면 다시 그립니다(그 사이 `연간변동률` 버튼은 잠시 비활성).
+- `data/weekly-apt.json`은 비서실 쪽 갱신분을 그대로 맞춰 둡니다(최신 주 `baseDate`가 다르면 복사). 개인 정보는 넣지 않습니다.

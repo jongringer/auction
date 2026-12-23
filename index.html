@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🏢 수도권 아파트 경매 통계</title><script src="js/weekly-map.js?v=20261221d"></script><script src="js/weekly-chart.js?v=20261221c"></script>
+<title>🏢 수도권 아파트 경매 통계</title><script src="js/weekly-map.js?v=20261223a"></script><script src="js/weekly-chart.js?v=20261221c"></script>
 <style>
   @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
   :root{
@@ -288,6 +288,48 @@
   .ms-foot{margin:9px 3px 0;font-size:10.5px;line-height:1.65;color:#9A917F;word-break:keep-all}
   .ms-foot b{color:#7C7261}
   .ms-empty{margin:0;padding:16px 10px;text-align:center;font-size:13px;font-weight:700;line-height:1.6;color:#7C7261;word-break:keep-all;font-family:inherit}
+
+  /* ── 📊 주간 · 연간 아파트 매매가격 변동률 (2026-12-23 사용자 요청 #55120)
+     · 비서실 #weeklyMap과 같은 데이터(data/weekly-apt.json 835시점)·계산 로직, auction 크림·딥네이비·골드 톤
+     · 연도 드롭다운 + [주간변동률 | 연간변동률] 토글 + 아래 칩 줄(주간=주 날짜 / 연간=연도 칩) + KPI + 지도 */
+  .wk-block{max-width:780px;margin:0 auto;border-top:1px solid #EFE3CB;margin-top:12px;padding-top:2px}
+  .wk-head{display:flex;flex-direction:column;gap:3px;margin:12px 2px 9px}
+  .wk-head-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .wk-eyebrow{font-size:11px;font-weight:800;letter-spacing:.14em;color:#A9852A;white-space:nowrap}
+  .wk-head h3{margin:0;font-size:clamp(18px,5vw,22px);letter-spacing:-.03em;color:#1B365D;line-height:1.25}
+  .wk-date{font-size:11.5px;font-weight:800;color:#7C7362;background:#FFFDF9;border:1px solid #E8DEC8;border-radius:999px;padding:4px 10px;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .wk-controls{display:flex;align-items:center;gap:8px;margin:0 2px 8px;flex-wrap:wrap}
+  .wk-year{appearance:none;-webkit-appearance:none;background:#FFFDF9;color:#1B365D;border:1px solid #D8BC7E;border-radius:12px;padding:9px 30px 9px 13px;font-family:inherit;font-size:14.5px;font-weight:800;cursor:pointer;box-shadow:0 3px 8px rgba(150,130,95,.14);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%231B365D' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center}
+  .wk-seg{display:flex;background:#F1EADB;border:1px solid #E6DAC2;border-radius:12px;padding:3px;gap:3px}
+  .wk-seg button{border:0;background:transparent;color:#7C7362;font-family:inherit;font-size:13.5px;font-weight:800;padding:7px 12px;border-radius:9px;cursor:pointer;white-space:nowrap}
+  .wk-seg button.on{background:linear-gradient(180deg,#F8E9C6,#F2DCAC);color:#1B365D;font-weight:900;box-shadow:0 2px 8px rgba(160,128,70,.22),inset 0 0 0 1px #D8BC7E}
+  .wk-seg button:disabled{opacity:.45;cursor:default}
+  .wk-chips{display:flex;gap:7px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom;overscroll-behavior:contain}
+  .wk-chips::-webkit-scrollbar{display:none}
+  .wk-chip{flex:0 0 auto;border:1px solid #E6DAC2;background:#FFFDF9;color:#6B6557;font-family:inherit;font-size:13.5px;font-weight:800;padding:7px 13px;border-radius:999px;cursor:pointer;box-shadow:0 2px 5px rgba(150,130,95,.08);font-variant-numeric:tabular-nums}
+  .wk-chip.on{background:linear-gradient(180deg,#F8E9C6,#F2DCAC);border-color:#D8BC7E;color:#1B365D;font-weight:900;box-shadow:0 4px 10px rgba(160,128,70,.24)}
+  .wk-chip:disabled{opacity:.38;cursor:default}
+  .wk-cards{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .wk-card{min-width:0;background:#FFFDF8;border:1px solid #EFE6D3;border-radius:12px;padding:10px 12px 11px;box-shadow:0 4px 12px rgba(27,54,93,.04);display:grid;gap:2px}
+  .wk-card span{font-size:12px;font-weight:800;color:#7C7362}
+  .wk-card b{font-size:25px;font-weight:900;letter-spacing:-.04em;line-height:1.15;font-variant-numeric:tabular-nums}
+  .wk-card small{font-size:11.5px;font-weight:800;line-height:1.4;word-break:keep-all}
+  .wk-up{color:#C62828}.wk-dn{color:#1565C0}
+  .wk-mapcard{position:relative;background:linear-gradient(180deg,#FFFDF8,#FBF6EC);border:1px solid #EDE3D0;border-radius:16px;margin-top:8px;padding:12px 8px 2px;box-shadow:0 6px 20px rgba(19,49,92,.06);touch-action:pan-x pan-y pinch-zoom;overscroll-behavior:contain}
+  .wk-mapcard svg{width:100%;height:auto;display:block}
+  .wk-mapcard path{stroke:#fff;stroke-width:1.4;stroke-linejoin:round}
+  .wk-mapcard .wk-extrude path{fill:#D8CBB2;stroke:#C8B99E;stroke-width:1.6}
+  .wk-mapcard .wk-extrude-mid path{fill:#E7DCC4;stroke:#D7CAB0;stroke-width:1.4}
+  .wk-mapcard .wk-bevel path{stroke:rgba(255,255,255,.45);stroke-width:.7;pointer-events:none}
+  .wk-name{font-size:14px;font-weight:800;fill:#2D2922;text-anchor:middle;letter-spacing:-.03em;paint-order:stroke fill;stroke:rgba(255,255,255,.92);stroke-width:3px}
+  .wk-val{font-size:12.5px;font-weight:800;fill:#1F1C17;text-anchor:middle;letter-spacing:-.02em;paint-order:stroke fill;stroke:rgba(255,255,255,.92);stroke-width:3px}
+  .wk-legend{display:flex;align-items:center;gap:8px;justify-content:center;font-size:11.5px;font-weight:800;color:#8C8577;padding:6px 0 8px}
+  .wk-legend i{width:70px;height:8px;border-radius:99px;background:linear-gradient(90deg,#FDECEC,#C62828)}
+  .wk-legend i.dn{background:linear-gradient(90deg,#1548A0,#EEF4FD)}
+  .wk-note{text-align:center;font-size:11px;font-weight:700;color:#8C8577;margin:8px 0 0;line-height:1.5;word-break:keep-all}
+  .wk-empty{text-align:center;font-size:12.5px;font-weight:700;color:#8C8577;padding:24px 0;margin:0}
+  #wkChartMount{max-width:780px;margin:0 auto;padding-top:10px}
+  @media (min-width:760px){ .wk-card b{font-size:30px} }
 
   .bg-section{max-width:520px;margin:16px auto 0}
   @media (min-width:760px){ .bg-section{max-width:760px} }
@@ -1365,19 +1407,25 @@
         h += '</div>';
         h += '<div class="ms-cols two">' + msRegionSub(T.newHighTitle || '신고가 많은 곳', T.newHighTop, 'up', { mode: 'share' }) + msRegionSub(T.downTitle || '하락 거래 많은 곳', T.downTop, 'dn', { mode: 'share' }) + '</div>';
       }
-      if (W) {
-        h += `<div class="ms-index-h"><span class="ms-ih-t">📊 ${esc(W.title || '주간 매매가격지수')}</span><small>${esc(W.weekText || W.week || '')}</small></div>`;
-        h += '<div class="ms-kpis k4">';
-        (W.items || []).forEach(it => {
-          h += `<div class="ms-kpi"><span>${esc(it.name)}</span><b class="${msCls(it.pct)}">${esc(msPct(it.pct, it.dec != null ? it.dec : 2))}</b></div>`;
-        });
-        h += '</div>';
-      }
+      /* 📊 주간 · 연간 아파트 매매가격 변동률 — 연도 선택·주간/연간 토글·칩 줄·KPIs·지도는 js/weekly-map.js 의 mountWeeklyBlock 이 그린다 (2026-12-23 #55120) */
+      h += '<div class="wk-block" id="weeklyMap"></div>';
       h += '</div>';
       out.push(h);
     }
     grid.innerHTML = out.length ? out.join('') : '<div class="ms-card ms-span2"><p class="ms-empty">표시할 동향 데이터가 없습니다.</p></div>';
-    const wkWrap=document.createElement('div');wkWrap.innerHTML=window.weeklyMapHtml?weeklyMapHtml(ms.weeklyMap):'';const wkCard=grid.querySelector('.ms-span2');if(wkCard){while(wkWrap.firstChild)wkCard.appendChild(wkWrap.firstChild);const chartDiv=document.createElement('div');chartDiv.id='wkChartMount';wkCard.appendChild(chartDiv);if(window.mountWeeklyChart)window.mountWeeklyChart('wkChartMount');}const foot = $('#msFoot');
+    if (window.mountWeeklyBlock) {
+      /* 첫 화면은 market_summary.json의 최신 주로 바로 그리고(빠른 표시), 이력 835시점은 weekly-map.js가 뒤에서 채운다 */
+      const wm = ms.weeklyMap || null, wi = (ms.weeklyIndex && ms.weeklyIndex.items) || [];
+      const pickItem = n => { const it = wi.find(x => x && x.name === n); return it && it.pct != null ? it.pct : null; };
+      window.mountWeeklyBlock('weeklyMap', wm && wm.baseDate && wm.values
+        ? { baseDate: wm.baseDate, source: wm.source, values: wm.values, seoul: pickItem('서울'), capital: pickItem('수도권') } : null);
+    }
+    const wkCard = grid.querySelector('.ms-span2');
+    if (wkCard && $('#weeklyMap')) {
+      const chartDiv = document.createElement('div'); chartDiv.id = 'wkChartMount'; wkCard.appendChild(chartDiv);
+      if (window.mountWeeklyChart) window.mountWeeklyChart('wkChartMount');
+    }
+    const foot = $('#msFoot');
     if (foot) {
       const notes = (ms.notes || []).filter(Boolean).join(' ');
       const srcNames = (ms.sources || []).map(s => s && s.name).filter(Boolean).join(' · ');

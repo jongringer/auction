@@ -8,18 +8,274 @@ WEEKLY_GEO.regions=WEST_EXTRA.concat(WEEKLY_GEO.regions);
 var ILSAN=[{"name": "일산", "key": "__ILSAN__", "d": "M213.5,156.9L222.0,164.5L226.8,170.0L232.0,173.5L232.1,172.1L235.2,169.9L238.2,164.9L241.5,161.6L244.6,162.7L248.0,162.9L252.8,160.3L254.8,157.8L256.3,157.0L256.8,157.6L264.0,156.9L265.9,154.7L270.8,152.9L273.2,150.2L286.8,151.7L289.6,151.1L290.7,149.3L291.8,149.2L294.1,150.0L295.8,149.9L296.8,151.1L297.9,150.8L301.5,152.2L308.1,150.9L308.5,149.7L310.8,149.6L311.4,150.4L314.0,149.9L317.2,151.0L319.7,150.1L322.2,150.0L325.4,147.1L326.9,148.7L333.2,150.3L334.2,149.3L332.6,142.8L334.5,141.2L334.1,139.3L334.9,137.9L337.6,136.3L340.4,129.9L341.1,129.6L343.3,130.3L344.1,129.8L343.6,126.3L344.0,125.7L346.6,125.1L351.9,121.3L355.6,119.7L356.8,118.3L360.4,112.0L360.6,110.8L360.1,105.2L357.5,102.9L363.3,99.7L366.5,102.6L366.7,109.6L367.6,111.0L369.0,110.1L374.0,115.4L376.8,115.8L378.5,118.2L383.1,120.8L388.3,116.6L390.4,117.6L393.5,117.8L392.7,114.5L393.9,112.6L394.9,112.5L396.8,115.1L397.6,115.4L400.4,114.6L404.0,112.0L407.6,115.5L409.4,113.7L414.7,121.2L415.7,124.1L416.7,131.2L422.9,146.0L426.8,160.0L431.8,164.3L433.2,167.0L433.2,169.2L430.1,174.6L428.4,172.8L425.8,172.1L425.0,179.0L423.2,180.6L421.4,179.4L419.0,179.0L416.6,179.6L414.7,181.2L409.1,183.2L406.5,183.3L406.4,185.5L405.1,187.7L405.4,191.2L403.2,192.6L398.6,193.7L398.3,197.0L393.5,199.1L391.4,201.0L391.6,206.3L390.9,207.3L390.8,212.3L388.7,212.2L386.8,213.5L384.7,213.9L383.9,214.7L383.2,218.2L379.8,219.2L378.9,220.2L379.2,221.3L382.2,224.4L385.3,225.7L386.0,232.2L387.9,235.4L383.8,243.2L380.7,244.0L380.4,242.1L381.8,241.3L382.7,237.8L380.9,237.0L375.1,240.7L372.8,243.7L370.3,244.5L369.2,244.2L368.1,241.8L363.0,243.6L361.6,247.6L359.4,249.5L358.0,262.7L358.7,266.8L357.0,268.5L351.3,268.5L348.8,266.4L347.3,263.7L345.9,262.7L333.8,262.1L333.7,263.8L331.9,265.4L333.5,277.1L326.4,274.8L321.4,271.5L317.4,267.8L295.0,252.7L285.5,246.6L277.3,242.6L264.9,235.3L244.3,219.8L209.7,195.7L207.0,193.3L203.5,187.6L201.5,181.5L200.9,175.9L201.8,173.8Z", "x": 326.3, "y": 189.0}];
 var SANGDONG=[{"west": 1, "name": "부천\n상동", "key": "부천시원미구", "d": "M316.6,437.9L323.2,437.9L323.0,438.4L324.3,438.9L324.4,439.7L326.9,439.7L326.9,441.8L328.7,441.8L330.3,444.2L345.1,437.7L357.1,431.0L359.8,431.2L360.6,434.5L359.5,434.5L359.7,438.5L357.9,438.9L357.5,440.2L358.0,440.5L352.3,442.4L353.6,446.3L353.2,448.9L354.7,449.7L354.5,455.1L357.1,453.9L362.3,456.7L364.9,455.1L366.4,456.2L373.4,455.1L384.0,456.7L393.8,456.6L393.0,457.6L393.3,459.4L392.1,462.4L390.1,463.6L389.6,466.1L388.6,467.5L387.5,467.6L384.8,469.4L381.7,468.6L381.1,470.8L383.2,476.2L384.2,476.0L386.6,478.1L390.8,480.0L383.1,487.2L368.7,492.8L363.4,492.0L354.2,491.9L321.0,485.6L294.6,483.4L293.6,473.2L296.7,462.9L295.0,457.7L294.3,457.9L294.6,453.3L293.7,451.9L296.3,449.8L298.4,443.0L304.7,442.5L306.3,441.9L306.5,440.2L307.3,440.7L308.2,439.7L316.3,440.5Z", "x": 339.5, "y": 465.9}];
 WEEKLY_GEO.regions=ILSAN.concat(SANGDONG).concat(WEEKLY_GEO.regions);
-function weeklyColor(v,scale){if(v==null)return '#F3EFE7';var t=Math.min(Math.abs(v)/(scale||0.3),1);function mix(a,b){return Math.round(a+(b-a)*Math.pow(t,0.65));}var c=v>=0?[mix(253,198),mix(238,40),mix(238,40)]:[mix(238,21),mix(244,72),mix(253,160)];return 'rgb('+c.join(',')+')';}
-var css='.wk-mapcard{background:#FFFDF8;border:1px solid #EFE6D8;border-radius:18px;padding:10px}.wk-extrude path{fill:#D8CBB2}.wk-extrude-mid path{fill:#E7DCC4}.wk-bevel path{stroke:rgba(255,255,255,.35);stroke-width:1}.wk-name{font-size:14px;font-weight:800;text-anchor:middle;fill:#2D2922;letter-spacing:-.03em;paint-order:stroke fill;stroke:rgba(255,255,255,.92);stroke-width:3px}.wk-val{font-size:12.5px;font-weight:800;text-anchor:middle;fill:#1F1C17;letter-spacing:-.02em;paint-order:stroke fill;stroke:rgba(255,255,255,.92);stroke-width:3px}';
-window.weeklyMapHtml=function(M){
- var values=(M&&M.values)||{};
- if(values['고양시일산동구']!=null&&values['고양시일산서구']!=null)values['__ILSAN__']=(values['고양시일산동구']+values['고양시일산서구'])/2;
- function fmt(v){return v==null?'':(v>0?'+':'')+v.toFixed(2)+'%';}
- var paths='',shadow='',bevel='',labels='';
- WEEKLY_GEO.regions.forEach(function(r){var v=values[r.key];shadow+='<path d="'+r.d+'"/>';paths+='<path d="'+r.d+'" fill="'+weeklyColor(v,0.3)+'"><title>'+r.name.replace('\\n',' ')+' '+fmt(v)+'</title></path>';bevel+='<path d="'+r.d+'" fill="url(#wkBevelGrad)"/>';
-  var lines=r.name.split(String.fromCharCode(10));
-  if(lines.length>1){labels+='<text x="'+r.x+'" y="'+(r.y-12)+'" class="wk-name">'+lines[0]+'</text><text x="'+r.x+'" y="'+(r.y+4)+'" class="wk-name">'+lines[1]+'</text><text x="'+r.x+'" y="'+(r.y+20)+'" class="wk-val">'+fmt(v)+'</text>';}
-  else{labels+='<text x="'+r.x+'" y="'+(r.y-3)+'" class="wk-name">'+r.name+'</text><text x="'+r.x+'" y="'+(r.y+13)+'" class="wk-val">'+fmt(v)+'</text>';}
- });
- return '<style>'+css+'</style><div class="wk-mapcard"><svg viewBox="0 0 '+WEEKLY_GEO.w+' '+WEEKLY_GEO.h+'" style="width:100%;height:auto;display:block"><defs><linearGradient id="wkBevelGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff" stop-opacity=".22"/><stop offset="45%" stop-color="#fff" stop-opacity="0"/><stop offset="100%" stop-color="#1A150E" stop-opacity=".10"/></linearGradient><filter id="wkDrop" x="-4%" y="-4%" width="108%" height="110%"><feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#5B4D36" flood-opacity=".18"/></filter></defs><g class="wk-extrude" transform="translate(0,7)">'+shadow+'</g><g class="wk-extrude-mid" transform="translate(0,3.5)">'+shadow+'</g><g filter="url(#wkDrop)">'+paths+'</g><g class="wk-bevel">'+bevel+'</g>'+labels+'</svg></div>';
+function weeklyColor(v,scale){
+  if(v==null||!isFinite(v))return '#F3EFE7';
+  var t=Math.min(Math.abs(v)/(scale||0.3),1);
+  function mix(a,b){return Math.round(a+(b-a)*Math.pow(t,0.65));}
+  var c=v>=0?[mix(253,198),mix(238,40),mix(238,40)]:[mix(238,21),mix(244,72),mix(253,160)];
+  return 'rgb('+c.join(',')+')';
+}
+
+/* ── 주간 · 연간 아파트 매매가격 변동률 (2026-12-23 사용자 요청 #55120)
+   비서실(assist) #weeklyMap과 같은 데이터(data/weekly-apt.json 835시점)·같은 계산 로직을
+   auction의 크림·딥네이비·골드 톤으로 옮긴 인터랙티브 블록.
+   · 연도 드롭다운 + [주간변동률 | 연간변동률] 토글 + 아래 칩 줄
+   · 주간변동률: 그 해의 주 날짜 칩(11/23 · 11/30 · 12/7 …)  ← 연도 선택 시 그 해 주 날짜로 교체
+   · 연간변동률: 연도 칩(2006년 … 2026년) — 연도 드롭다운과 양방향 동기화
+   · 연간 변동률 = 그 해 보유 주차(2006.01~2012.04는 월간) 변화율의 복리 누적, 올해는 최신 주까지 */
+var WK = { data: null, year: null, mode: 'weekly', date: null, el: null, booted: false, loading: false };
+
+function wkNormalize(d){
+  if(!d) return null;
+  var weeks = Array.isArray(d.weeks) ? d.weeks.slice() : [];
+  if(!weeks.length && d.baseDate && d.values){
+    weeks = [{ baseDate: d.baseDate, seoul: d.seoul, seoulNote: d.seoulNote, capital: d.capital, capitalNote: d.capitalNote, values: d.values }];
+  }
+  weeks = weeks.filter(function(w){ return w && w.baseDate && w.values; })
+               .sort(function(a,b){ return a.baseDate < b.baseDate ? -1 : 1; });
+  if(!weeks.length) return null;
+  /* 최상위 values(현재 주)가 있으면 해당 주차에 합친다 — 비서실 wkNormalize와 동일 */
+  if(d.values && d.baseDate){
+    var topWeek = null;
+    weeks.forEach(function(w){ if(w.baseDate === d.baseDate) topWeek = w; });
+    if(!topWeek) topWeek = weeks[weeks.length - 1];
+    var merged = {};
+    Object.keys(topWeek.values).forEach(function(k){ merged[k] = topWeek.values[k]; });
+    Object.keys(d.values).forEach(function(k){ merged[k] = d.values[k]; });
+    topWeek.values = merged;
+  }
+  /* 최신 주차 세 키 폴백(회색 방지) — 비서실과 동일 */
+  var latest = weeks[weeks.length - 1];
+  var fb = { '고양시일산동구': -0.07, '고양시일산서구': -0.07, '부천시원미구': 0.16 };
+  Object.keys(fb).forEach(function(k){ if(latest.values[k] == null) latest.values[k] = fb[k]; });
+  /* 일산 = 동구·서구 세대수 가중평균(세대수 없으면 단순평균), 두 값이 없으면 데이터 없음 */
+  weeks.forEach(function(w){
+    var a = w.values['고양시일산동구'], b = w.values['고양시일산서구'];
+    if(typeof a !== 'number' || typeof b !== 'number'){ delete w.values['일산']; return; }
+    var h = w.households || w.세대수 || w.weights || d.households || d.세대수 || d.weights || null;
+    var ha = h ? h['고양시일산동구'] : null, hb = h ? h['고양시일산서구'] : null;
+    w.values['일산'] = (typeof ha === 'number' && typeof hb === 'number' && ha > 0 && hb > 0) ? (a * ha + b * hb) / (ha + hb) : (a + b) / 2;
+  });
+  return { source: d.source || '한국부동산원 주간 아파트가격 동향', weeks: weeks };
+}
+function wkYears(){
+  var ys = {};
+  WK.data.weeks.forEach(function(w){ ys[w.baseDate.slice(0, 4)] = 1; });
+  return Object.keys(ys).sort();   /* 오름차순 2006 … 2026 */
+}
+function wkEntry(date){
+  if(!date) return null;
+  var found = null;
+  WK.data.weeks.forEach(function(w){ if(w.baseDate === date) found = w; });
+  return found;
+}
+function wkChipDates(year){
+  return WK.data.weeks.filter(function(w){ return w.baseDate.slice(0, 4) === year; })
+                      .map(function(w){ return w.baseDate; });
+}
+/* 연간 일산: 합산된 주간값 복리, 어느 주차든 두 구 값이 없으면 데이터 없음 */
+function wkAnnualIlsanValue(entry){
+  var year = entry.baseDate.slice(0, 4);
+  var list = WK.data.weeks.filter(function(w){ return w.baseDate.slice(0, 4) === year && w.baseDate <= entry.baseDate; });
+  if(!list.length) return null;
+  var f = 1;
+  for(var i = 0; i < list.length; i++){
+    var v = list[i].values['일산'];
+    if(typeof v !== 'number' || !isFinite(v)) return null;
+    f *= (1 + v / 100);
+  }
+  return (f - 1) * 100;
+}
+function wkAnnual(entry){
+  if(entry.annual && entry.annual.values){
+    return { seoul: entry.annual.seoul, capital: entry.annual.capital,
+             values: (function(){ var out = {}; Object.keys(entry.annual.values).forEach(function(k){ out[k] = entry.annual.values[k]; });
+               var iv = wkAnnualIlsanValue(entry); if(iv == null) delete out['일산']; else out['일산'] = iv; return out; })(),
+             note: entry.annual.note || '', weeks: 0 };
+  }
+  var year = entry.baseDate.slice(0, 4);
+  var list = WK.data.weeks.filter(function(w){ return w.baseDate.slice(0, 4) === year && w.baseDate <= entry.baseDate; });
+  function comp(get){
+    var f = 1, ok = false;
+    list.forEach(function(w){ var v = get(w); if(v != null && isFinite(v)){ f *= (1 + v / 100); ok = true; } });
+    return ok && isFinite(f) ? (f - 1) * 100 : null;
+  }
+  var values = {}, keys = {};
+  list.forEach(function(w){ Object.keys(w.values).forEach(function(k){ keys[k] = 1; }); });
+  Object.keys(keys).forEach(function(k){ values[k] = comp(function(w){ return w.values[k]; }); });
+  var ilsan = wkAnnualIlsanValue(entry);
+  if(ilsan == null) delete values['일산']; else values['일산'] = ilsan;
+  var m = 0, wk = 0;
+  list.forEach(function(w){ if(w.kind === 'monthly') m++; else wk++; });
+  var note = (m && wk) ? ('연초 대비 ' + m + '개월+' + wk + '주 누적')
+           : m ? (m >= 12 ? '연간 누적 (12개월)' : '연초 대비 ' + m + '개월 누적')
+           : ('연초 대비 ' + wk + '주 누적');
+  return { seoul: comp(function(w){ return w.seoul; }), capital: comp(function(w){ return w.capital; }),
+           values: values, weeks: list.length, note: note };
+}
+function wkFmt(v){ return (v == null || !isFinite(v)) ? '–' : (v > 0 ? '+' : '') + (+v).toFixed(2) + '%'; }
+function wkCls(v){ return (v != null && v < 0) ? 'wk-dn' : 'wk-up'; }
+
+function wkRender(){
+  var el = WK.el; if(!el || !WK.data) return;
+  var years = wkYears();
+  if(!years.length) return;
+  if(!WK.year || years.indexOf(WK.year) < 0) WK.year = years[years.length - 1];
+  var inYear = WK.data.weeks.filter(function(w){ return w.baseDate.slice(0, 4) === WK.year; });
+  if(!WK.date || !wkEntry(WK.date) || WK.date.slice(0, 4) !== WK.year){
+    WK.date = inYear.length ? inYear[inYear.length - 1].baseDate : null;
+  }
+  var entry = WK.date ? wkEntry(WK.date) : null;
+  var isAnnual = WK.mode === 'annual';
+  var annual = entry && isAnnual ? wkAnnual(entry) : null;
+  var view = annual || entry;
+
+  var maxAbs = 0.6;
+  if(view) Object.keys(view.values).forEach(function(k){
+    var v = view.values[k];
+    if(typeof v === 'number' && isFinite(v)) maxAbs = Math.max(maxAbs, Math.abs(v));
+  });
+  var scale = isAnnual ? Math.ceil(maxAbs * 2) / 2 : 0.3;
+
+  var paths = '', shadow = '', bevel = '', labels = '';
+  WEEKLY_GEO.regions.forEach(function(r){
+    var v = view ? view.values[r.key === '__ILSAN__' ? '일산' : r.key] : null;
+    if(typeof v !== 'number' || !isFinite(v)) v = null;
+    shadow += '<path d="' + r.d + '"/>';
+    paths += '<path d="' + r.d + '" fill="' + weeklyColor(v, scale) + '"><title>' + r.name.replace(/\n/g, ' ') + ' ' + (v == null ? '데이터 없음' : wkFmt(v)) + '</title></path>';
+    bevel += '<path d="' + r.d + '" fill="url(#wkBevelGrad)"/>';
+    var lines = r.name.split('\n');
+    if(lines.length > 1){
+      labels += '<text x="' + r.x + '" y="' + (r.y - 12) + '" class="wk-name">' + lines[0] + '</text>'
+              + '<text x="' + r.x + '" y="' + (r.y + 4) + '" class="wk-name">' + lines[1] + '</text>'
+              + '<text x="' + r.x + '" y="' + (r.y + 20) + '" class="wk-val">' + (v == null ? '' : wkFmt(v)) + '</text>';
+    } else {
+      labels += '<text x="' + r.x + '" y="' + (r.y - 3) + '" class="wk-name">' + r.name + '</text>'
+              + '<text x="' + r.x + '" y="' + (r.y + 13) + '" class="wk-val">' + (v == null ? '' : wkFmt(v)) + '</text>';
+    }
+  });
+
+  var yearOpts = years.slice().reverse().map(function(y){
+    return '<option value="' + y + '"' + (y === WK.year ? ' selected' : '') + '>' + y + '년</option>';
+  }).join('');
+
+  var chips;
+  if(isAnnual){
+    /* 연간변동률: 아래 칩 줄은 주 날짜가 아니라 연도 — 드롭다운과 같은 선택 상태를 공유 */
+    chips = years.map(function(y){
+      return '<button type="button" class="wk-chip' + (y === WK.year ? ' on' : '') + '" data-wkyear="' + y + '" role="tab" aria-selected="' + (y === WK.year) + '">' + y + '년</button>';
+    }).join('');
+  } else {
+    chips = wkChipDates(WK.year).map(function(ds){
+      var ent = wkEntry(ds);
+      var label = ent && ent.kind === 'monthly' ? ((+ds.slice(5, 7)) + '월') : ((+ds.slice(5, 7)) + '/' + (+ds.slice(8, 10)));
+      return '<button type="button" class="wk-chip' + (ds === WK.date ? ' on' : '') + '" data-wkdate="' + ds + '" role="tab" aria-selected="' + (ds === WK.date) + '">' + label + '</button>';
+    }).join('');
+  }
+
+  var periodTitle = isAnnual ? '연간' : (entry && entry.kind === 'monthly' ? '월간' : '주간');
+  var eyebrow = (isAnnual ? 'ANNUAL' : 'WEEKLY') + ' · 한국부동산원';
+  var badge = '';
+  if(entry){
+    if(isAnnual) badge = WK.year + '년 연간 · ' + entry.baseDate.slice(5).replace('-', '.') + ' 기준';
+    else if(entry.kind === 'monthly') badge = entry.baseDate.slice(0, 7).replace('-', '.') + ' 기준';
+    else badge = entry.baseDate.replace(/-/g, '.') + ' 기준';
+  }
+  var seoulNote = annual ? annual.note : (entry ? (entry.seoulNote || (entry.kind === 'monthly' ? '월간 변동률' : '')) : '');
+  var capitalNote = annual ? annual.note : (entry ? (entry.capitalNote || (entry.kind === 'monthly' ? '월간 변동률' : '')) : '');
+  var annualReady = !(WK.booted && isAnnual);
+
+  el.innerHTML =
+    '<div class="wk-head"><div class="wk-head-top"><div class="wk-eyebrow">' + eyebrow + '</div>'
+    + (badge ? '<span class="wk-date">' + badge + '</span>' : '')
+    + '</div><h3>' + periodTitle + ' 아파트 매매가격 변동률</h3></div>'
+    + '<div class="wk-controls"><select class="wk-year" id="wkYear" aria-label="연도 선택">' + yearOpts + '</select>'
+    + '<div class="wk-seg" role="tablist" aria-label="변동률 구간">'
+    + '<button type="button" role="tab" data-wkmode="weekly" aria-selected="' + (!isAnnual) + '" class="' + (!isAnnual ? 'on' : '') + '">주간변동률</button>'
+    + '<button type="button" role="tab" data-wkmode="annual" aria-selected="' + isAnnual + '" class="' + (isAnnual ? 'on' : '') + '"' + (WK.booted ? ' disabled title="불러오는 중"' : '') + '>연간변동률</button>'
+    + '</div></div>'
+    + '<div class="wk-chips" id="wkChips" role="tablist" aria-label="' + (isAnnual ? '연도 선택' : '기준 주 선택') + '">' + chips + '</div>'
+    + (entry
+      ? '<div class="wk-cards">'
+        + '<div class="wk-card"><span>서울 전체</span><b class="' + wkCls(view.seoul) + '">' + wkFmt(view.seoul) + '</b>'
+        + (seoulNote ? '<small class="' + wkCls(view.seoul) + '">' + seoulNote + '</small>' : '') + '</div>'
+        + '<div class="wk-card"><span>수도권 전체</span><b class="' + wkCls(view.capital) + '">' + wkFmt(view.capital) + '</b>'
+        + (capitalNote ? '<small class="' + wkCls(view.capital) + '">' + capitalNote + '</small>' : '') + '</div>'
+        + '</div>'
+        + '<div class="wk-mapcard"><svg viewBox="0 0 ' + WEEKLY_GEO.w + ' ' + WEEKLY_GEO.h + '" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" role="img" aria-label="서울 수도권 변동률 지도">'
+        + '<defs>'
+        + '<linearGradient id="wkBevelGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/><stop offset="45%" stop-color="#ffffff" stop-opacity="0"/><stop offset="100%" stop-color="#1A150E" stop-opacity="0.10"/></linearGradient>'
+        + '<filter id="wkDrop" x="-4%" y="-4%" width="108%" height="110%"><feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#5B4D36" flood-opacity="0.18"/></filter>'
+        + '</defs>'
+        + '<g class="wk-extrude" transform="translate(0,7)">' + shadow + '</g>'
+        + '<g class="wk-extrude-mid" transform="translate(0,3.5)">' + shadow + '</g>'
+        + '<g filter="url(#wkDrop)">' + paths + '</g>'
+        + '<g class="wk-bevel">' + bevel + '</g>'
+        + labels + '</svg>'
+        + '<div class="wk-legend"><span>+' + scale.toFixed(1) + '%</span><i></i><span>0</span><i class="dn"></i><span>-' + scale.toFixed(1) + '%</span></div></div>'
+        + '<p class="wk-note">' + entry.baseDate.replace(/-/g, '.') + ' (매매) · ' + WK.data.source + ' · 매일 오전 8시 갱신 확인'
+        + ' · 송도 연수구 · 청라 서해구 · 검단 검단구 · 일산 동·서구 평균 · 부천상동 원미구(2024.01 이전 부천시)</p>'
+      : '<p class="wk-empty">' + WK.year + '년 데이터가 아직 없습니다.</p>');
+
+  var ysel = el.querySelector('#wkYear');
+  if(ysel) ysel.addEventListener('change', function(){
+    WK.year = ysel.value; WK.date = null; wkRender();
+  });
+  el.querySelectorAll('[data-wkmode]').forEach(function(b){
+    b.addEventListener('click', function(){
+      if(b.disabled) return;
+      var m = b.getAttribute('data-wkmode');
+      if(m === WK.mode) return;
+      WK.mode = m;
+      WK.date = null;   /* 연간=그 해 마지막 주까지 누적 · 주간으로 돌아오면 그 해 마지막 주 선택 */
+      wkRender();
+    });
+  });
+  el.querySelectorAll('[data-wkdate]').forEach(function(b){
+    b.addEventListener('click', function(){ WK.date = b.getAttribute('data-wkdate'); wkRender(); });
+  });
+  el.querySelectorAll('[data-wkyear]').forEach(function(b){
+    b.addEventListener('click', function(){ WK.year = b.getAttribute('data-wkyear'); WK.date = null; wkRender(); });
+  });
+
+  /* 선택된 칩이 보이게 가로 스크롤 (연도 칩 = 가운데, 주 날짜 칩 = 오른쪽 끝 기준) */
+  var chipBox = el.querySelector('#wkChips'), onChip = chipBox && chipBox.querySelector('.wk-chip.on');
+  if(chipBox && onChip){
+    var cr = chipBox.getBoundingClientRect(), or = onChip.getBoundingClientRect();
+    var rel = (or.left - cr.left) + chipBox.scrollLeft;
+    chipBox.scrollLeft = isAnnual
+      ? Math.max(0, rel - (chipBox.clientWidth - or.width) / 2)
+      : Math.max(0, rel - chipBox.clientWidth + or.width + 24);
+  }
+}
+
+window.mountWeeklyBlock = function(id, boot){
+  var el = document.getElementById(id);
+  if(!el) return;
+  WK.el = el;
+  if(WK.data && !WK.booted){ wkRender(); return; }
+  /* 첫 화면은 market_summary.json의 최신 주(weeklyMap)로 바로 그리고, 이력(835시점)은 뒤에서 채운다 */
+  if(!WK.data && boot && boot.baseDate && boot.values){
+    WK.data = wkNormalize({ source: boot.source, weeks: [{ baseDate: boot.baseDate, seoul: boot.seoul, capital: boot.capital, values: boot.values }] });
+    WK.year = null; WK.date = null;
+    if(WK.data){ WK.booted = true; wkRender(); }
+  }
+  if(WK.loading) return;
+  WK.loading = true;
+  if(!WK.data) el.innerHTML = '<p class="wk-empty">주간 변동률 데이터를 불러오는 중…</p>';
+  fetch('data/weekly-apt.json?t=' + Date.now())
+    .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function(d){
+      WK.loading = false;
+      var norm = wkNormalize(d);
+      if(!norm || !norm.weeks.length) throw new Error('empty');
+      WK.data = norm; WK.booted = false;
+      wkRender();
+    })
+    .catch(function(){
+      WK.loading = false;
+      if(WK.data){ WK.booted = false; wkRender(); }
+      else if(WK.el) WK.el.innerHTML = '<p class="wk-empty">주간 변동률 데이터를 불러오지 못했어요.<br>잠시 후 새로고침해 주세요.</p>';
+    });
 };
 })();
