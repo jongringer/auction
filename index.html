@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- auction page v4 · 2026-12-23 · 「📊 서울 일별 매물 건수 (매매 · 전세 · 월세)」(data/seoul_listings_daily.json) 섹션 추가 — UI 16번 크림·딥네이비 파스텔 데이터보드 -->
+<!-- auction page v4 · 2026-12-23 · 「📊 서울 일별 매물 건수 (매매 · 전세 · 월세)」 — 표/핵심 지표는 data/seoul_listings_daily.json(2026-12-01~), 추이 그래프는 data/seoul_listings_history.json(2023-01-01~ 실측 전수) · 집계 단위(일별/주별/월별) × 기간(12월~/6개월/1년/전체 23년~) -->
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
@@ -593,6 +593,14 @@
   .sl-seg button.on{background:#1B365D;border-color:#1B365D;color:#FFFFFF;box-shadow:0 8px 18px rgba(27,54,93,.22)}
   .sl-seg button.on i{color:#E6C27A;opacity:1}
   .sl-seg button:active{transform:scale(.985)}
+  .sl-seg[hidden]{display:none}
+  /* 집계 단위(일별·주별·월별) + 기간(12월~·6개월·1년·전체 23년~) — 2줄 토글 (2026-12-23 사용자 요청 #55333) */
+  .sl-seg.sl-unit{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-bottom:5px}
+  .sl-seg.sl-range{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+  .sl-seg.sl-range button{font-size:11px;letter-spacing:-.45px;padding:0 1px;height:40px}
+  .sl-seg.sl-unit button{height:40px}
+  .sl-tip .t-sub{margin:-1px 0 5px;font-size:9.5px;font-weight:800;color:#E6C27A;white-space:nowrap}
+  .sl-foot .sl-hist{color:#4A6285;font-weight:800;margin-top:2px}
   .sl-chart-card{background:#FFFFFF;border:1px solid #EAE5DC;border-radius:14px;padding:10px 8px 8px;box-shadow:0 4px 12px rgba(27,54,93,.04)}
   .sl-chart-leg{display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px;margin:0 4px 7px;font-size:10.5px;font-weight:800;color:#6B655B}
   .sl-chart-leg .lg{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
@@ -649,8 +657,10 @@
     .sl-row small.dd{font-size:12px;min-height:14px}
     .sl-more{height:48px;font-size:14.5px}
     .sl-more span{font-size:12px}
-    .sl-seg button{height:48px;font-size:15.5px}
+    .sl-seg button{height:46px;font-size:15.5px}
     .sl-seg button i{font-size:12px}
+    .sl-seg.sl-range button{font-size:15px;letter-spacing:-.3px}
+    .sl-tip .t-sub{font-size:11.5px}
     .sl-chart-leg{font-size:13px}
     .sl-chart-leg small{font-size:12px}
     .sl-chart-note{font-size:12px}
@@ -814,8 +824,19 @@
     </div>
     <div class="sl-list" id="slTable"><div class="sl-loading">불러오는 중…</div></div>
     <button class="sl-more" id="slMore" type="button" aria-expanded="false" hidden>전체 기간 펼치기 ▾</button>
-    <div class="sl-sectitle"><h4>추이 그래프</h4><span id="slChartMeta">최근 23일</span></div>
-    <div class="sl-seg" id="slSeg" role="tablist" aria-label="그래프 선택">
+    <div class="sl-sectitle"><h4>추이 그래프</h4><span id="slChartMeta">2023년~ 불러오는 중…</span></div>
+    <div class="sl-seg sl-unit" id="slUnitSeg" role="tablist" aria-label="집계 단위">
+      <button type="button" role="tab" aria-selected="false" data-sl-unit="day">일별</button>
+      <button type="button" role="tab" class="on" aria-selected="true" data-sl-unit="week">주별</button>
+      <button type="button" role="tab" aria-selected="false" data-sl-unit="month">월별</button>
+    </div>
+    <div class="sl-seg sl-range" id="slRangeSeg" role="tablist" aria-label="그래프 기간">
+      <button type="button" role="tab" aria-selected="false" data-sl-range="dec">12월~</button>
+      <button type="button" role="tab" aria-selected="false" data-sl-range="6m">6개월</button>
+      <button type="button" role="tab" aria-selected="false" data-sl-range="1y">1년</button>
+      <button type="button" role="tab" class="on" aria-selected="true" data-sl-range="all">전체(23년~)</button>
+    </div>
+    <div class="sl-seg" id="slSeg" role="tablist" aria-label="그래프 보기">
       <button type="button" role="tab" class="on" aria-selected="true" data-sl-chart="stack">총매물 <i>(매매·전세·월세)</i></button>
       <button type="button" role="tab" aria-selected="false" data-sl-chart="sale">매매 추이 <i>(라인)</i></button>
     </div>
@@ -1432,27 +1453,106 @@
       renderMarketSummary(ms);
     })
     .catch(fallbackMarketSummary);
-  /* ── 📊 서울 일별 매물 건수 (매매 · 전세 · 월세) — data/seoul_listings_daily.json (2026-12-23 사용자 요청 #55030)
-     · 마스터는 이 저장소의 data/seoul_listings_daily.json · 피클비서(assist) #seoulListings와 같은 마크업·코드
-     · UI 16번 크림·딥네이비 파스텔 데이터보드: 2×2 KPI · 화이트 프레임 표(최근 10일 + 전체 펼치기) · 반응형 SVG 그래프
-     · 그래프 탭: 총매물(스택 막대: 매매·전세·월세) ↔ 매매 추이(딥네이비 라인 + 은은한 채우기) · 호버/탭 툴팁 */
-  const SL = { data: null, loaded: false, loading: false, all: false, chart: 'stack', hover: -1 };
+  /* ── 📊 서울 일별 매물 건수 (매매 · 전세 · 월세) — 2026-12-23 사용자 요청 #55030 · #55291 · #55308 · #55333
+     · 표(#slTable)·핵심 지표 = data/seoul_listings_daily.json (2026-12-01~) 그대로
+     · 추이 그래프 = data/seoul_listings_history.json (2023-01-01~ 실측 전수) 전용 (마스터는 이 저장소, 피클비서 assist와 같은 마크업·코드)
+     · 집계 단위(일별/주별/월별) × 기간(12월~/6개월/1년/전체 23년~) × 보기(총매물 스택 / 매매 추이 라인)
+       · 일별 ≤45일(12월~): 또렷한 스택 막대 / 딥네이비 라인+점
+       · 장기 일별·주별·월별: 부드러운 스택 영역(매매 #7FA1C3 · 전세 #67A6A4 · 월세 #DFBE7A + 총매물 #1B365D 외곽선) / 딥네이비 라인
+       · 주별 = ISO 주차별 주 평균(반올림 정수) · 월별 = 월 평균(반올림 정수) · 원천에 없는 날은 지어내지 않고 비운다 */
+  const SL = { data: null, hist: null, loaded: false, loading: false, all: false, chart: 'stack', unit: 'week', range: 'all', hover: -1, dailyBase: '2026-12-01' };
   const SL_C = { sale: '#7FA1C3', jeonse: '#67A6A4', wolse: '#DFBE7A', navy: '#1B365D', gold: '#E6C27A' };
+  const SL_UNIT_TXT = { day: '일별', week: '주별', month: '월별' };
 
   function slFmt(n){ const v = Number(n); return isFinite(v) ? Math.round(v).toLocaleString('ko-KR') : '—'; }
   function slDir(d){ return d > 0 ? 'up' : (d < 0 ? 'dn' : 'eq'); }
   function slArrow(d){ return d > 0 ? '▲' : (d < 0 ? '▼' : '–'); }
   function slPctTxt(d, prev){ if (!prev) return ''; const p = d / prev * 100; return (p > 0 ? '+' : (p < 0 ? '−' : '')) + Math.abs(p).toFixed(1) + '%'; }
   function slShort(ds){ const m = String(ds || '').match(/^\d{4}-(\d{1,2})-(\d{1,2})/); return m ? ('0' + (+m[1])).slice(-2) + '/' + ('0' + (+m[2])).slice(-2) : String(ds || ''); }
+  function slShortD(ds){ const m = String(ds || '').match(/^(\d{4})-(\d{1,2})-(\d{1,2})/); return m ? m[1].slice(2) + '/' + ('0' + (+m[2])).slice(-2) + '/' + ('0' + (+m[3])).slice(-2) : String(ds || ''); }
+  function slYM(ds){ const m = String(ds || '').match(/^(\d{4})-(\d{1,2})/); return m ? m[1].slice(2) + '/' + ('0' + (+m[2])).slice(-2) : String(ds || ''); }
   function slYYMMDD(ds){ const m = String(ds || '').match(/^\d{2}(\d{2})-(\d{2})-(\d{2})/); return m ? m[1] + '/' + m[2] + '/' + m[3] : String(ds || ''); }
   function slWd(ds){ try { return ['일','월','화','수','목','금','토'][new Date(String(ds) + 'T12:00:00').getDay()] + '요일'; } catch (e) { return ''; } }
+  function slDN(ds){ return Math.round(Date.parse(String(ds) + 'T00:00:00Z') / 86400000); }
+  function slISO(d){ return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function slWeekStart(ds){ const d = new Date(String(ds) + 'T00:00:00Z'); const dow = (d.getUTCDay() + 6) % 7; return new Date(d.getTime() - dow * 86400000).toISOString().slice(0, 10); }
+  function slISOWeek(ds){
+    const d = new Date(String(ds) + 'T00:00:00Z');
+    const t = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()));
+    const day = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - day);
+    const y0 = new Date(Date.UTC(t.getUTCFullYear(), 0, 1));
+    const wk = Math.ceil((((t - y0) / 86400000) + 1) / 7);
+    return t.getUTCFullYear().toString().slice(2) + '-W' + ('0' + wk).slice(-2);
+  }
 
-  function slDays(){
-    const arr = (SL.data && Array.isArray(SL.data.days)) ? SL.data.days : [];
-    return arr.filter(d => d && d.date).map(d => ({
-      date: String(d.date), sale: +d.sale, jeonse: +d.jeonse, wolse: +d.wolse,
-      total: +(d.total != null ? d.total : (+d.sale + +d.jeonse + +d.wolse))
-    })).sort((a, b) => a.date < b.date ? -1 : (a.date > b.date ? 1 : 0));
+  function slNorm(arr){
+    return (Array.isArray(arr) ? arr : []).filter(d => d && d.date).map(d => {
+      const sale = +d.sale, jeonse = +d.jeonse, wolse = +d.wolse;
+      return { date: String(d.date), sale, jeonse, wolse, total: +(d.total != null ? d.total : (sale + jeonse + wolse)) };
+    }).sort((a, b) => a.date < b.date ? -1 : (a.date > b.date ? 1 : 0));
+  }
+  function slDays(){ return slNorm(SL.data && SL.data.days); }        // 표·핵심 지표 = 일별 파일(2026-12-01~)
+  function slHistDays(){ return slNorm(SL.hist && SL.hist.days); }    // 그래프 = 장기 실측 파일(2023-01-01~)
+
+  /* 집계 단위 — 일별(실측 그대로) / 주별(ISO 주차 주 평균·반올림) / 월별(월 평균·반올림) */
+  function slAggregate(days, unit){
+    if (unit === 'day' || !days.length) {
+      return days.map(d => ({ date: d.date, from: d.date, to: d.date, n: 1, sale: d.sale, jeonse: d.jeonse, wolse: d.wolse, total: d.total }));
+    }
+    const keys = [], map = {};
+    days.forEach(d => {
+      const k = unit === 'week' ? slWeekStart(d.date) : d.date.slice(0, 7);
+      if (!map[k]) { map[k] = []; keys.push(k); }
+      map[k].push(d);
+    });
+    return keys.map(k => {
+      const arr = map[k], cnt = arr.length;
+      const mean = key => Math.round(arr.reduce((a, b) => a + b[key], 0) / cnt);
+      const sale = mean('sale'), jeonse = mean('jeonse'), wolse = mean('wolse');
+      return { date: arr[0].date, from: arr[0].date, to: arr[cnt - 1].date, n: cnt, sale, jeonse, wolse, total: sale + jeonse + wolse };
+    }).sort((a, b) => a.date < b.date ? -1 : (a.date > b.date ? 1 : 0));
+  }
+
+  function slRangeCutoff(range, latest){
+    if (range === 'dec') return SL.dailyBase || '2026-12-01';
+    if (range === '6m') { const d = new Date(latest + 'T12:00:00'); d.setMonth(d.getMonth() - 6); return slISO(d); }
+    if (range === '1y') { const d = new Date(latest + 'T12:00:00'); d.setFullYear(d.getFullYear() - 1); return slISO(d); }
+    return null;
+  }
+  function slFullSeries(){ const h = slHistDays(); return h.length ? h : slDays(); }
+  function slChartDays(){
+    const all = slFullSeries();
+    if (!all.length) return [];
+    const agg = slAggregate(all, SL.unit);
+    if (SL.range === 'all') return agg;
+    const cut = slRangeCutoff(SL.range, all[all.length - 1].date);
+    const out = agg.filter(p => SL.range === 'dec' ? p.to >= cut : p.to > cut);
+    return out.length ? out : agg.slice(-1);
+  }
+  function slIsShort(days){ return SL.unit === 'day' && days.length > 1 && days.length <= 45; }
+  function slXMap(days, pL, pR){
+    const n = days.length;
+    if (slIsShort(days)) { const slot = (pR - pL) / n; return { short: true, slot: slot, x: i => pL + slot * (i + 0.5) }; }
+    const a = slDN(days[0].date), b = slDN(days[n - 1].date), span = Math.max(1, b - a);
+    return { short: false, a: a, b: b, span: span, x: i => pL + 1 + (slDN(days[i].date) - a) / span * (pR - pL - 2) };
+  }
+  function slIdxAtX(days, x, pL, pR){
+    const n = days.length; if (!n) return -1;
+    if (x < pL - 6 || x > pR + 6) return -1;
+    if (slIsShort(days)) { const slot = (pR - pL) / n; return Math.max(0, Math.min(n - 1, Math.floor((x - pL) / slot))); }
+    if (n === 1) return 0;
+    const a = slDN(days[0].date), b = slDN(days[n - 1].date), span = Math.max(1, b - a);
+    const target = a + (Math.max(pL, Math.min(pR, x)) - pL - 1) / Math.max(1, pR - pL - 2) * span;
+    let lo = 0, hi = n - 1;
+    while (hi - lo > 1) { const m = (lo + hi) >> 1; if (slDN(days[m].date) <= target) lo = m; else hi = m; }
+    return Math.abs(slDN(days[lo].date) - target) <= Math.abs(slDN(days[hi].date) - target) ? lo : hi;
+  }
+
+  function slUnitHow(){
+    return SL.unit === 'week' ? '주 평균(ISO 주차·반올림)' : (SL.unit === 'month' ? '월 평균(반올림)' : '일별 실측');
+  }
+  function slUnitShort(){
+    return SL.unit === 'week' ? '주 평균' : (SL.unit === 'month' ? '월 평균' : '일별');
   }
 
   function slTableRender(){
@@ -1494,46 +1594,60 @@
 
   /* 눈금 — 값 범위를 4~5칸으로 나누는 보기 좋은 간격 (바닥에 최소값이 붙지 않게 한 칸 여유) */
   function slScale(minV, maxV){
-    const steps = [500, 1000, 2000, 2500, 5000, 10000, 20000, 50000];
+    if (!(minV > 0)) minV = 0;
+    const steps = [500, 1000, 2000, 2500, 5000, 10000, 20000, 25000, 50000];
     for (let k = 0; k < steps.length; k++) {
       const st = steps[k];
       let lo = Math.floor(minV / st) * st, hi = Math.ceil(maxV / st) * st;
+      if (hi === lo) hi = lo + st;
       if ((hi - lo) / st > 5) continue;
       if (minV - lo < (hi - lo) * 0.15 && lo - st >= 0) lo -= st;
       if ((hi - lo) / st > 5) continue;
       return { lo: lo, hi: hi, st: st };
     }
     const st = steps[steps.length - 1];
-    return { lo: Math.floor(minV / st) * st, hi: Math.ceil(maxV / st) * st, st: st };
+    let lo = Math.floor(minV / st) * st, hi = Math.ceil(maxV / st) * st;
+    if (hi === lo) hi = lo + st;
+    return { lo: lo, hi: hi, st: st };
   }
 
   function slChartLegend(){
     const leg = $('#slChartLeg'), meta = $('#slChartMeta');
-    const days = slDays(), n = days.length;
+    const days = slChartDays(), n = days.length;
     if (!n) { if (leg) leg.innerHTML = ''; return; }
-    if (meta) meta.textContent = slShort(days[0].date) + '~' + slShort(days[n - 1].date) + ' · ' + n + '일';
+    const u = SL.unit === 'week' ? '주' : (SL.unit === 'month' ? '개월' : '일');
+    if (meta) meta.textContent = slShortD(days[0].date) + '~' + slShortD(days[n - 1].to) + ' · ' + n + u + ' · ' + slUnitShort();
     if (!leg) return;
     if (SL.chart === 'stack') {
       leg.innerHTML = '<span class="lg"><i style="background:#7FA1C3"></i>매매</span>' +
         '<span class="lg"><i style="background:#67A6A4"></i>전세</span>' +
         '<span class="lg"><i style="background:#DFBE7A"></i>월세</span>' +
-        '<small>막대 높이 = 총매물 (스택)</small>';
+        '<small>' + (slIsShort(days) || n === 1 ? '막대 높이 = 총매물 (스택)' : '영역 = 총매물 (스택)') + ' · ' + slUnitHow() + '</small>';
     } else {
-      leg.innerHTML = '<span class="lg line"><i></i>매매 매물</span><small>딥네이비 라인 + 은은한 채우기</small>';
+      leg.innerHTML = '<span class="lg line"><i></i>매매 매물</span><small>딥네이비 라인 + 은은한 채우기 · ' + slUnitHow() + '</small>';
     }
   }
 
   function slTipFill(i){
     const tip = $('#slTip'); if (!tip) return false;
-    const days = slDays(), n = days.length, d = days[i];
+    const days = slChartDays(), n = days.length, d = days[i];
     if (!d) { tip.hidden = true; return false; }
     const p = i > 0 ? days[i - 1] : null;
     const row = (c, k, v) => '<div class="t-r"><i style="background:' + c + '"></i><span>' + k + '</span><b>' + slFmt(v) + '</b></div>';
-    let h = '<div class="t-h"><b>' + esc(d.date.replace(/-/g, '.')) + '</b><span>' + slWd(d.date) + (i === n - 1 ? ' · 최신' : '') + '</span></div>';
+    let h;
+    if (SL.unit === 'week') {
+      const t1 = d.from.slice(2).replace(/-/g, '.') + '~' + d.to.slice(5).replace(/-/g, '.');
+      h = '<div class="t-h"><b>' + esc(t1) + '</b></div><div class="t-sub">' + slISOWeek(d.date) + ' · 주 평균 · ' + d.n + '일</div>';
+    } else if (SL.unit === 'month') {
+      h = '<div class="t-h"><b>' + esc(d.date.slice(0, 7).replace(/-/g, '.')) + '</b><span>월 평균 · ' + d.n + '일</span></div>';
+    } else {
+      h = '<div class="t-h"><b>' + esc(d.date.replace(/-/g, '.')) + '</b><span>' + slWd(d.date) + (i === n - 1 ? ' · 최신' : '') + '</span></div>';
+    }
     h += row(SL_C.sale, '매매', d.sale) + row(SL_C.jeonse, '전세', d.jeonse) + row(SL_C.wolse, '월세', d.wolse) + row(SL_C.gold, '총매물', d.total);
     if (p) {
       const diff = d.total - p.total;
-      h += '<div class="t-d">총매물 전일 ' + (diff === 0 ? '보합' : '<em class="' + slDir(diff) + '">' + slArrow(diff) + ' ' + slFmt(Math.abs(diff)) + ' · ' + slPctTxt(diff, p.total) + '</em>') + '</div>';
+      const lbl = SL.unit === 'week' ? '전주' : (SL.unit === 'month' ? '전월' : '전일');
+      h += '<div class="t-d">총매물 ' + lbl + ' ' + (diff === 0 ? '보합' : '<em class="' + slDir(diff) + '">' + slArrow(diff) + ' ' + slFmt(Math.abs(diff)) + ' · ' + slPctTxt(diff, p.total) + '</em>') + '</div>';
     }
     tip.innerHTML = h; tip.hidden = false;
     return true;
@@ -1541,24 +1655,30 @@
 
   function slChartDraw(){
     const box = $('#slChartBox'), svg = $('#slChartSvg'); if (!box || !svg) return;
-    const days = slDays(), n = days.length; if (!n) return;
+    const days = slChartDays(), n = days.length; if (!n) { svg.innerHTML = ''; return; }
     const W = Math.round(box.clientWidth || 0);
     if (W < 80) return;                                   // 숨겨진 패인에서는 그리지 않는다
     const wide = W >= 600, H = wide ? 300 : 232;
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
     svg.setAttribute('width', W); svg.setAttribute('height', H);
     const isStack = SL.chart === 'stack';
-    svg.setAttribute('aria-label', '서울 일별 매물 건수 ' + (isStack ? '총매물 스택 막대' : '매매 추이') + ' 그래프');
+    const unitTxt = SL_UNIT_TXT[SL.unit] || '일별';
+    svg.setAttribute('aria-label', '서울 일별 매물 건수 ' + unitTxt + ' ' + (isStack ? '총매물 스택' : '매매 추이') + ' 그래프');
     const L = wide ? 64 : 47, R = wide ? 14 : 8, T = wide ? 44 : 34, B = wide ? 30 : 22;
     const pL = L, pR = W - R, pT = T, pB = H - B, pW = pR - pL, pH = pB - pT;
-    const slot = pW / n, cx = i => pL + slot * (i + 0.5);
+    const short = slIsShort(days);
+    const bars = isStack && (short || n === 1);
+    const xm = slXMap(days, pL, pR);
+    const cx = i => xm.x(i);
     const vals = days.map(d => isStack ? d.total : d.sale);
     const minV = Math.min.apply(null, vals), maxV = Math.max.apply(null, vals);
-    const sc = slScale(minV, maxV);
+    const scaleMin = (isStack && !bars) ? Math.min.apply(null, days.map(d => d.sale)) : minV;
+    const sc = slScale(scaleMin, maxV);
     const yv = v => pB - (v - sc.lo) / (sc.hi - sc.lo) * pH;
     const minIdx = vals.indexOf(minV), maxIdx = vals.indexOf(maxV);
     const fsAx = wide ? 12 : 10, fsLab = wide ? 13.5 : 10.5, fsVal = wide ? 15.5 : 12;
-    const bw = Math.max(6, Math.min(wide ? 30 : 15, slot * 0.62));
+    const slot = short ? (pR - pL) / n : (pW / n);
+    const bw = Math.max(6, Math.min(wide ? 30 : 15, slot * (short ? 0.62 : 0.22)));
     let s = '', defs = '';
 
     /* 가로 눈금선 + y축 값 */
@@ -1568,82 +1688,126 @@
       s += '<text x="' + (pL - 5) + '" y="' + (+yy + (wide ? 4.2 : 3.4)).toFixed(1) + '" text-anchor="end" font-size="' + fsAx + '" font-weight="700" fill="#8C8371">' + slFmt(v) + '</text>';
     }
 
-    if (isStack) {
-      /* 총매물 스택 막대 — 보이는 구간(sc.lo~total)을 매매·전세·월세 구성 비율로 나눠 쌓는다 */
+    if (bars) {
+      /* 총매물 스택 막대 — 보이는 구간(sc.lo~total)을 매매·전세·월세 구성 비율로 나눠 쌓는다 (일별 12월~ / 한 점일 때) */
+      const barW = (n === 1) ? Math.min(wide ? 76 : 46, pW * 0.3) : bw;
       days.forEach((d, i) => {
         const top = yv(d.total), h = pB - top;
         if (h <= 0.5) return;
-        const x = cx(i) - bw / 2;
+        const x = (n === 1 ? (pL + pW / 2) : cx(i)) - barW / 2;
         const hw = d.total ? h * d.wolse / d.total : 0;
         const hj = d.total ? h * d.jeonse / d.total : 0;
         const yW = pB - h, yJ = yW + hw, yS = yJ + hj;
         const dim = SL.hover >= 0 && SL.hover !== i;
-        defs += '<clipPath id="slClip' + i + '"><rect x="' + x.toFixed(1) + '" y="' + yW.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + (h + 0.5).toFixed(1) + '" rx="' + (wide ? 5 : 3.5) + '"/></clipPath>';
+        defs += '<clipPath id="slClip' + i + '"><rect x="' + x.toFixed(1) + '" y="' + yW.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + (h + 0.5).toFixed(1) + '" rx="' + (wide ? 5 : 3.5) + '"/></clipPath>';
         s += '<g opacity="' + (dim ? 0.38 : 1) + '" clip-path="url(#slClip' + i + ')">';
-        s += '<rect x="' + x.toFixed(1) + '" y="' + yS.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + (pB - yS + 1).toFixed(1) + '" fill="' + SL_C.sale + '"/>';
-        s += '<rect x="' + x.toFixed(1) + '" y="' + yJ.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + (hj + 0.5).toFixed(1) + '" fill="' + SL_C.jeonse + '"/>';
-        s += '<rect x="' + x.toFixed(1) + '" y="' + yW.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + (hw + 0.5).toFixed(1) + '" fill="' + SL_C.wolse + '"/>';
+        s += '<rect x="' + x.toFixed(1) + '" y="' + yS.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + (pB - yS + 1).toFixed(1) + '" fill="' + SL_C.sale + '"/>';
+        s += '<rect x="' + x.toFixed(1) + '" y="' + yJ.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + (hj + 0.5).toFixed(1) + '" fill="' + SL_C.jeonse + '"/>';
+        s += '<rect x="' + x.toFixed(1) + '" y="' + yW.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + (hw + 0.5).toFixed(1) + '" fill="' + SL_C.wolse + '"/>';
         s += '</g>';
       });
+    } else if (isStack) {
+      /* 부드러운 스택 영역 — 매매(아래) · 전세 · 월세(위) + 총매물 딥네이비 외곽선 */
+      const areaPath = (topFn, botFn) => {
+        let d = '';
+        for (let i = 0; i < n; i++) d += (i ? ' L' : 'M') + cx(i).toFixed(1) + ' ' + topFn(days[i]).toFixed(1);
+        for (let i = n - 1; i >= 0; i--) d += ' L' + cx(i).toFixed(1) + ' ' + botFn(days[i]).toFixed(1);
+        return d + ' Z';
+      };
+      const ySale = d => yv(d.sale), ySaleJe = d => yv(d.sale + d.jeonse), yTot = d => yv(d.total), yBase = () => pB;
+      s += '<path d="' + areaPath(ySale, yBase) + '" fill="' + SL_C.sale + '"/>';
+      s += '<path d="' + areaPath(ySaleJe, ySale) + '" fill="' + SL_C.jeonse + '"/>';
+      s += '<path d="' + areaPath(yTot, ySaleJe) + '" fill="' + SL_C.wolse + '"/>';
+      let topLine = '', b1 = '', b2 = '';
+      for (let i = 0; i < n; i++) {
+        const x = cx(i).toFixed(1);
+        topLine += (i ? ' L' : 'M') + x + ' ' + yTot(days[i]).toFixed(1);
+        b1 += (i ? ' L' : 'M') + x + ' ' + ySale(days[i]).toFixed(1);
+        b2 += (i ? ' L' : 'M') + x + ' ' + ySaleJe(days[i]).toFixed(1);
+      }
+      s += '<path d="' + b1 + '" fill="none" stroke="#FFFDF8" stroke-width="0.8" opacity=".5"/>';
+      s += '<path d="' + b2 + '" fill="none" stroke="#FFFDF8" stroke-width="0.8" opacity=".5"/>';
+      s += '<path d="' + topLine + '" fill="none" stroke="#1B365D" stroke-width="' + (wide ? 2.4 : 2) + '" stroke-linejoin="round" stroke-linecap="round"/>';
     } else {
-      /* 매매 추이 — 딥네이비 라인 + 은은한 채우기 */
+      /* 매매 추이 — 딥네이비 라인 + 은은한 채우기 (점은 12월~ 일별에서만 모두 표시) */
       const pts = days.map((d, i) => [cx(i), yv(d.sale)]);
       let line = '';
       pts.forEach((p, i) => { line += (i ? ' L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); });
       const area = line + ' L' + pts[n - 1][0].toFixed(1) + ' ' + pB.toFixed(1) + ' L' + pts[0][0].toFixed(1) + ' ' + pB.toFixed(1) + ' Z';
       defs += '<linearGradient id="slAreaGrad" x1="0" y1="0" x2="0" y2="1">' +
         '<stop offset="0%" stop-color="#1B365D" stop-opacity="0.20"/><stop offset="100%" stop-color="#1B365D" stop-opacity="0.01"/></linearGradient>';
-      s += '<path d="' + area + '" fill="url(#slAreaGrad)"/>';
+      if (n > 1) s += '<path d="' + area + '" fill="url(#slAreaGrad)"/>';
       s += '<path d="' + line + '" fill="none" stroke="#1B365D" stroke-width="' + (wide ? 3 : 2.2) + '" stroke-linejoin="round" stroke-linecap="round"/>';
       pts.forEach((p, i) => {
-        const hov = SL.hover === i, last = i === n - 1;
+        const last = i === n - 1;
+        if (!short && !last) return;
+        const hov = SL.hover === i;
         const r = hov ? (wide ? 6.5 : 5.2) : (last ? (wide ? 5.5 : 4.4) : (wide ? 3.4 : 2.6));
         s += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + r + '" fill="' + ((last || hov) ? '#1B365D' : '#FFFFFF') + '" stroke="#1B365D" stroke-width="' + ((last || hov) ? 2 : 1.5) + '"/>';
       });
     }
 
-    /* 호버/탭 강조 — 세로 안내선 + 선택 막대 테두리 */
+    /* 호버/탭 강조 — 세로 안내선 + 선택 지점 표시 */
     if (SL.hover >= 0 && SL.hover < n) {
       const hx = cx(SL.hover);
-      if (isStack) {
+      if (bars && n > 1) {
         const yTop = yv(days[SL.hover].total);
         s += '<rect x="' + (hx - bw / 2 - 2).toFixed(1) + '" y="' + (yTop - 2).toFixed(1) + '" width="' + (bw + 4).toFixed(1) + '" height="' + (pB - yTop + 2).toFixed(1) + '" rx="' + (wide ? 8 : 5.5) + '" fill="none" stroke="#1B365D" stroke-width="1.5" opacity=".6"/>';
+      } else if (!bars) {
+        const hy = isStack ? yv(days[SL.hover].total) : yv(days[SL.hover].sale);
+        s += '<circle cx="' + hx.toFixed(1) + '" cy="' + hy.toFixed(1) + '" r="' + (wide ? 6 : 4.8) + '" fill="#1B365D" stroke="#FFFDF8" stroke-width="2"/>';
       }
       s += '<line x1="' + hx.toFixed(1) + '" y1="' + pT + '" x2="' + hx.toFixed(1) + '" y2="' + pB + '" stroke="#1B365D" stroke-width="1.1" stroke-dasharray="3 3" opacity=".5"/>';
     }
 
-    /* x축 날짜 라벨 */
+    /* x축 날짜 라벨 — 같은 비율 위치의 점에 붙인다 (연속 일별·주별·월별 모두 동일) */
     const lidx = [];
-    if (n <= 5) { for (let i = 0; i < n; i++) lidx.push(i); }
+    if (n === 1) { /* 한 점이면 축 라벨 생략 */ }
+    else if (n <= 5) { for (let i = 0; i < n; i++) lidx.push(i); }
     else {
       const cnt = wide ? 8 : 4;
       for (let k = 0; k <= cnt; k++) { const i = Math.round(k * (n - 1) / cnt); if (lidx.indexOf(i) < 0) lidx.push(i); }
+      lidx.sort((x, y) => x - y);
     }
+    const spanD = n > 1 ? (slDN(days[n - 1].date) - slDN(days[0].date)) : 0;
+    const axTxt = ds => (SL.unit === 'month' || spanD > 200) ? slYM(ds) : slShort(ds);
     lidx.forEach(i => {
       const first = i === 0, last = i === n - 1;
       const x = first ? pL : (last ? pR : cx(i));
-      s += '<text x="' + x.toFixed(1) + '" y="' + (H - 5) + '" text-anchor="' + (first ? 'start' : (last ? 'end' : 'middle')) + '" font-size="' + fsAx + '" font-weight="800" fill="' + (last ? '#1B365D' : '#8C8371') + '">' + slShort(days[i].date) + '</text>';
+      s += '<text x="' + x.toFixed(1) + '" y="' + (H - 5) + '" text-anchor="' + (first ? 'start' : (last ? 'end' : 'middle')) + '" font-size="' + fsAx + '" font-weight="800" fill="' + (last ? '#1B365D' : '#8C8371') + '">' + axTxt(days[i].date) + '</text>';
     });
 
-    /* 상단 직표 라벨 — 시작일(최저/최고) · 최신일(최고/최저) 값 */
+    /* 상단 직표 라벨 — 기간 내 최저·최고·시작·최신 */
     const halo = (x, yy, str, anchor, size, color, weight) =>
       '<text x="' + x.toFixed(1) + '" y="' + yy.toFixed(1) + '" text-anchor="' + anchor + '" font-size="' + size + '" font-weight="' + weight + '" fill="' + color + '" stroke="#FFFDF8" stroke-width="' + (wide ? 5 : 3.4) + '" stroke-linejoin="round" paint-order="stroke">' + esc(str) + '</text>';
     const topY = wide ? 20 : 15;
-    const sTag = minIdx === 0 ? '최저 ' : (maxIdx === 0 ? '최고 ' : '');
-    const eTag = maxIdx === n - 1 ? '최고 ' : (minIdx === n - 1 ? '최저 ' : '');
-    s += halo(pL, topY, '시작 ' + slShort(days[0].date) + ' · ' + sTag + slFmt(vals[0]), 'start', fsLab, '#6B655B', 800);
-    s += halo(pR, topY, '최신 ' + slShort(days[n - 1].date) + ' · ' + eTag + slFmt(vals[n - 1]), 'end', fsVal, '#1B365D', 900);
-    /* 시작·끝이 아닌 내부에 최저/최고가 있으면 그 지점에도 표시 */
-    if (minIdx > 0 && minIdx < n - 1) s += halo(cx(minIdx), Math.min(pB - 4, yv(minV) + (wide ? 20 : 16)), '최저 ' + slFmt(minV), 'middle', fsLab, '#1565C0', 800);
-    if (maxIdx > 0 && maxIdx < n - 1) s += halo(cx(maxIdx), Math.max(pT - 6, yv(maxV) - (wide ? 10 : 8)), '최고 ' + slFmt(maxV), 'middle', fsLab, '#1B365D', 800);
+    const sameYear = days[0].date.slice(0, 4) === days[n - 1].to.slice(0, 4);
+    const labTxt = d => SL.unit === 'month' ? slYM(d.date) : (sameYear ? slShort(d.date) : slShortD(d.date));
+    if (n === 1) {
+      s += halo(pR, topY, labTxt(days[0]) + ' · ' + slFmt(vals[0]), 'end', fsVal, '#1B365D', 900);
+    } else {
+      const sTag = minIdx === 0 ? '최저 ' : (maxIdx === 0 ? '최고 ' : '');
+      const eTag = maxIdx === n - 1 ? '최고 ' : (minIdx === n - 1 ? '최저 ' : '');
+      s += halo(pL, topY, '시작 ' + labTxt(days[0]) + ' · ' + sTag + slFmt(vals[0]), 'start', fsLab, '#6B655B', 800);
+      s += halo(pR, topY, '최신 ' + labTxt(days[n - 1]) + ' · ' + eTag + slFmt(vals[n - 1]), 'end', fsVal, '#1B365D', 900);
+      /* 시작·끝이 아닌 내부에 최저/최고가 있으면 그 지점에도 표시 */
+      if (minIdx > 0 && minIdx < n - 1) s += halo(cx(minIdx), Math.min(pB - 4, yv(minV) + (wide ? 20 : 16)), '최저 ' + slFmt(minV), 'middle', fsLab, '#1565C0', 800);
+      if (maxIdx > 0 && maxIdx < n - 1) s += halo(cx(maxIdx), Math.max(pT - 6, yv(maxV) - (wide ? 10 : 8)), '최고 ' + slFmt(maxV), 'middle', fsLab, '#1B365D', 800);
+    }
 
     svg.innerHTML = '<defs>' + defs + '</defs>' + s;
 
     /* 그래프 아래 안내 */
     const note = $('#slChartNote');
     if (note) {
-      note.innerHTML = '세로축 <b>' + slFmt(sc.lo) + '건</b>부터 확대한 눈금입니다 · ' +
-        (isStack ? '막대를 누르거나 마우스를 올리면 그 날의 매매·전세·월세·총매물을 보여 줍니다.' : '점을 누르거나 마우스를 올리면 그 날의 수치를 보여 줍니다.');
+      const scTxt = sc.lo > 0 ? ('세로축 <b>' + slFmt(sc.lo) + '건</b>부터 확대한 눈금입니다') : '세로축 <b>0건</b>부터 보여 줍니다';
+      const howTxt = SL.unit === 'week' ? '주별은 ISO 주차별 <b>주 평균</b>(반올림 정수), ' : (SL.unit === 'month' ? '월별은 <b>월 평균</b>(반올림 정수), ' : '');
+      const dimTxt = SL.unit === 'day' ? '날' : (SL.unit === 'week' ? '주' : '월');
+      const tapTxt = isStack
+        ? ((bars) ? '막대를' : '영역을') + ' 누르거나 마우스를 올리면 그 ' + dimTxt + '의 매매·전세·월세·총매물을 보여 줍니다.'
+        : '점을 누르거나 마우스를 올리면 그 ' + dimTxt + '의 수치를 보여 줍니다.';
+      note.innerHTML = scTxt + ' · ' + howTxt + tapTxt +
+        (SL.unit !== 'day' ? (SL.unit === 'week' ? ' 마지막 주는' : ' 마지막 월은') + ' 아직 끝나지 않은 기간의 평균입니다.' : '');
     }
 
     /* 툴팁 위치 */
@@ -1660,17 +1824,43 @@
     } else { const tip = $('#slTip'); if (tip) tip.hidden = true; }
   }
 
+  function slSyncSegs(){
+    document.querySelectorAll('#slUnitSeg [data-sl-unit]').forEach(x => {
+      const on = x.getAttribute('data-sl-unit') === SL.unit;
+      x.classList.toggle('on', on); x.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    document.querySelectorAll('#slRangeSeg [data-sl-range]').forEach(x => {
+      const on = x.getAttribute('data-sl-range') === SL.range;
+      x.classList.toggle('on', on); x.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    document.querySelectorAll('#slSeg [data-sl-chart]').forEach(x => {
+      const on = x.getAttribute('data-sl-chart') === SL.chart;
+      x.classList.toggle('on', on); x.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+  }
   function slSetChart(mode){
     if (SL.chart === mode) return;
     SL.chart = mode; SL.hover = -1;
-    document.querySelectorAll('#slSeg [data-sl-chart]').forEach(x => {
-      const on = x.getAttribute('data-sl-chart') === mode;
-      x.classList.toggle('on', on); x.setAttribute('aria-selected', on ? 'true' : 'false');
-    });
-    slChartLegend(); slChartDraw();
+    slSyncSegs(); slChartLegend(); slChartDraw();
+  }
+  function slSetUnit(u){
+    if (SL.unit === u) return;
+    SL.unit = u; SL.hover = -1;
+    slSyncSegs(); slChartLegend(); slChartDraw();
+  }
+  function slSetRange(r){
+    if (SL.range === r) return;
+    SL.range = r; SL.hover = -1;
+    slSyncSegs(); slChartLegend(); slChartDraw();
   }
   document.querySelectorAll('#slSeg [data-sl-chart]').forEach(b => {
     b.addEventListener('click', () => slSetChart(b.getAttribute('data-sl-chart')));
+  });
+  document.querySelectorAll('#slUnitSeg [data-sl-unit]').forEach(b => {
+    b.addEventListener('click', () => slSetUnit(b.getAttribute('data-sl-unit')));
+  });
+  document.querySelectorAll('#slRangeSeg [data-sl-range]').forEach(b => {
+    b.addEventListener('click', () => slSetRange(b.getAttribute('data-sl-range')));
   });
   const slMoreBtn = $('#slMore');
   if (slMoreBtn) slMoreBtn.addEventListener('click', () => { SL.all = !SL.all; slTableRender(); });
@@ -1682,14 +1872,13 @@
       if (!svg || !W) return null;
       const rect = svg.getBoundingClientRect(); if (!rect.width) return null;
       const wide = W >= 600, L = wide ? 64 : 47, R = wide ? 14 : 8;
-      return { svg: svg, rect: rect, W: W, L: L, R: R, n: slDays().length };
+      const days = slChartDays();
+      return { svg: svg, rect: rect, W: W, pL: L, pR: W - R, n: days.length, days: days };
     }
     function idxAt(clientX){
       const g = geom(); if (!g || !g.n) return -1;
       const x = (clientX - g.rect.left) / g.rect.width * g.W;
-      if (x < g.L - 5 || x > g.W - g.R + 5) return -1;
-      const slot = (g.W - g.R - g.L) / g.n;
-      return Math.max(0, Math.min(g.n - 1, Math.floor((x - g.L) / slot)));
+      return slIdxAtX(g.days, x, g.pL, g.pR);
     }
     function setHover(i, toggle){
       if (toggle && SL.hover === i) i = -1;
@@ -1733,6 +1922,13 @@
     const box = $('#seoulListings'); if (!box) return;
     const days = slDays(), n = days.length;
     if (!n) { const el = $('#slTable'); if (el) el.innerHTML = '<div class="sl-empty">서울 일별 매물 데이터가 없습니다.</div>'; return; }
+    SL.dailyBase = (SL.data && SL.data.baselineDate) || '2026-12-01';
+    const hasHist = slHistDays().length > 0;
+    const useg = $('#slUnitSeg'), rseg = $('#slRangeSeg');
+    if (useg) useg.hidden = !hasHist;
+    if (rseg) rseg.hidden = !hasHist;
+    if (!hasHist && SL.unit !== 'day') { SL.unit = 'day'; SL.range = 'dec'; }
+    slSyncSegs();
     const last = days[n - 1], prev = n > 1 ? days[n - 2] : null, base = days[0];
     const badge = $('#slBadge'); if (badge) badge.textContent = '기준일 ' + slYYMMDD(last.date);
     const sub = $('#slSub'); if (sub) sub.textContent = '아실 일별 온라인집계 · ' + slShort(base.date) + '~' + slShort(last.date) + ' (' + n + '일) · 총매물수 = 매매 + 전세 + 월세';
@@ -1761,17 +1957,30 @@
     slChartLegend();
     requestAnimationFrame(slChartDraw);
     const foot = $('#slFoot');
-    if (foot) foot.innerHTML = '<div class="sl-src">' + esc((SL.data && SL.data.source) || '아실 (asil.kr) · APT 매물 추이 일별 온라인집계') + '</div>' +
-      '<div>' + esc((SL.data && SL.data.note) || '') + '</div>';
+    if (foot) {
+      const h = SL.hist || {};
+      const histLine = hasHist
+        ? '<div class="sl-hist">그래프: 서울 일별 매물 ' + esc(h.baselineDate || '2023-01-01') + '~' + esc(h.latestDate || last.date) +
+          ' · 실측 ' + slFmt((h.days || []).length) + '일' +
+          (h.missingCount ? ' (아실 원천에 값이 없는 ' + slFmt(h.missingCount) + '일은 비워 둠)' : '') + '</div>'
+        : '';
+      foot.innerHTML = '<div class="sl-src">' + esc((SL.data && SL.data.source) || '아실 (asil.kr) · APT 매물 추이 일별 온라인집계') + '</div>' +
+        histLine + '<div>' + esc((SL.data && SL.data.note) || '') + '</div>';
+    }
   }
 
   function slEnsure(){
     if (SL.loaded) { slRender(); return; }
     if (SL.loading) return;
     SL.loading = true;
-    fetch('data/seoul_listings_daily.json?t=' + Date.now(), { cache: 'no-store' })
+    const pDaily = fetch('data/seoul_listings_daily.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(r => { if (!r.ok) throw new Error('http ' + r.status); return r.json(); });
+    const pHist = fetch('data/seoul_listings_history.json?t=' + Date.now(), { cache: 'no-store' })
       .then(r => { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
-      .then(j => { SL.data = j; SL.loaded = true; SL.loading = false; slRender(); })
+      .then(j => (j && Array.isArray(j.days) && j.days.length) ? j : null)
+      .catch(() => null);
+    Promise.all([pDaily, pHist])
+      .then(([d, h]) => { SL.loading = false; SL.data = d; if (h) SL.hist = h; SL.loaded = true; slRender(); })
       .catch(() => {
         SL.loading = false;
         const el = $('#slTable');
