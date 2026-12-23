@@ -5,51 +5,51 @@
     "title": "매물 증감",
     "source": "아실",
     "sourceUrl": "https://www.houseprice-outlook.app/data/listings",
-    "asOf": "12/22",
-    "asOfText": "12월 22일 기준 · 아실 매물",
+    "asOf": "12/23",
+    "asOfText": "12월 23일 기준 · 아실 매물",
     "region": "서울",
     "metric": "매매 매물",
-    "total": 86170,
-    "totalText": "86,170건",
-    "wow": 1.0,
+    "total": 87371,
+    "totalText": "87,371건",
+    "wow": 0.9,
     "w4": 5.2,
-    "yoy": 48.6,
+    "yoy": 48.8,
     "upTitle": "늘어난 곳 상위 5",
     "up": [
       {
         "name": "수원 영통구",
-        "pct": 3.2
+        "pct": 2.6
       },
       {
-        "name": "강서구",
-        "pct": 2.8
-      },
-      {
-        "name": "성북구",
+        "name": "수원 팔달구",
         "pct": 2.5
       },
       {
-        "name": "광명시",
+        "name": "강북구",
         "pct": 2.4
       },
       {
-        "name": "과천시",
-        "pct": 2.2
+        "name": "광명시",
+        "pct": 2.1
+      },
+      {
+        "name": "동작구",
+        "pct": 2.1
       }
     ],
     "downTitle": "줄어든 곳 상위 3",
     "down": [
       {
-        "name": "강남구",
-        "pct": -0.4
-      },
-      {
         "name": "하남시",
-        "pct": -0.2
+        "pct": -0.6
       },
       {
-        "name": "도봉구",
-        "pct": -0.1
+        "name": "강남구",
+        "pct": -0.5
+      },
+      {
+        "name": "중랑구",
+        "pct": -0.2
       }
     ]
   },
