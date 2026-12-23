@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- auction page v4 · 2026-12-23 · 「📊 서울 일별 매물 건수 (매매 · 전세 · 월세)」 — 표/핵심 지표는 data/seoul_listings_daily.json(2026-12-01~), 추이 그래프는 data/seoul_listings_history.json(2023-01-01~ 실측 전수) · 집계 단위(일별/주별/월별) × 기간(12월~/6개월/1년/전체 23년~) -->
+<!-- auction page v5 · 2026-12-23 · 「📊 서울 일별 매물 건수 (매매 · 전세 · 월세)」 — 매물 · 호가 · 실거래가 동향 바로 아래(ms 카드 스타일)로 이동 — 표/핵심 지표는 data/seoul_listings_daily.json(2026-12-01~), 추이 그래프는 data/seoul_listings_history.json(2023-01-01~ 실측 전수) · 집계 단위(일별/주별/월별) × 기간(12월~/6개월/1년/전체 23년~) -->
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
@@ -496,62 +496,30 @@
     .bg-foot{font-size:12.5px}
   }
 
-  /* ══ 📊 서울 일별 매물 건수 (매매 · 전세 · 월세) — data/seoul_listings_daily.json (2026-12-23 사용자 요청 #55030)
-     · UI 16번 크림·딥네이비 파스텔 데이터보드: 2×2 파스텔 KPI(항상 2×2) · 화이트 프레임 표(최근 10일 + 전체 펼치기) · 반응형 SVG 그래프
-     · 파스텔: 매매 #7FA1C3(스틸블루) · 전세 #67A6A4(틸세이지) · 월세 #DFBE7A(소프트골드) · 총매물/강조 #1B365D(딥네이비) · 더스티로즈 #DE8E8B */
+  /* ══ 📊 서울 일별 매물 건수 (매매 · 전세 · 월세) — data/seoul_listings_daily.json (2026-12-23 사용자 요청 #55030 · #55405 · #55417)
+     · 매물 · 호가 · 실거래가 동향(ms-section)과 같은 크림 카드 언어로 통일 (2026-12-23 사용자 요청):
+       섹션 제목(h2 19px) + ms-card 크림 카드 안에 핵심 지표(ms-kpi) · 일별 표 · 추이 그래프 — 두꺼운 외곽 박스/파스텔 띠 헤더는 없앰
+     · 위치: 매물 · 호가 · 실거래가 동향(끝의 2006~현재 서울·수도권·대출금리 그래프) 바로 아래
+       — 비서실 '관심 아파트 → 주간 변동률' 순서(주간 변동률 지도 → 매물 동향 → 일별 매물)와 같은 흐름
+     · 폭: 모바일 520px · PC(≥760px) 960px (ms-section과 같은 폭) · 글씨 크기는 ms와 같은 기준(과한 확대 없음)
+     · 기능 100% 유지: 핵심 지표 4개 · 표(최근 10일 + 전체 기간 펼치기) · 그래프(일별/주별/월별 × 12월~/6개월/1년/전체(23년~) × 총매물/매매 추이 + 툴팁) */
   .sl-section{max-width:520px;margin:16px auto 0}
-  @media (min-width:760px){ .sl-section{max-width:760px} }
-  .sl-wrap{
-    margin:16px 0 0;padding:14px 10px 13px;border-radius:20px;
-    background:#FBF9F4;border:1px solid #E6E0D4;
-    box-shadow:0 10px 24px rgba(27,54,93,.06);container-type:inline-size;
-  }
-  .sl-hero{
-    position:relative;overflow:hidden;margin:0 0 11px;padding:13px 13px 12px;border-radius:16px;
-    background:linear-gradient(135deg,#FFFDF8 0%,#F7F3EB 100%);border:1px solid #E6E0D4;
-  }
-  .sl-hero::after{content:'';position:absolute;right:-26px;top:-26px;width:112px;height:112px;border-radius:50%;background:radial-gradient(circle, rgba(230,194,122,.16) 0%, rgba(230,194,122,0) 70%);pointer-events:none}
-  .sl-pill{
-    position:relative;z-index:1;display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:999px;
-    background:#EEF2F6;color:#1B365D;border:1px solid #D8E0EA;font-size:11.5px;font-weight:800;letter-spacing:-.01em;
-    max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-  }
-  .sl-h{margin:9px 2px 4px;font-size:clamp(15px,5cqw,24px);line-height:1.25;font-weight:900;letter-spacing:-.05em;color:#1B365D;position:relative;z-index:1;word-break:keep-all}
-  .sl-h .sl-h-sub{font-size:.72em;font-weight:800;color:#4A6285;letter-spacing:-.03em;white-space:nowrap}
-  .sl-sub{margin:0 2px;font-size:12px;line-height:1.55;font-weight:700;color:#6B655B;letter-spacing:-.2px;word-break:keep-all;position:relative;z-index:1}
+  @media (min-width:760px){ .sl-section{max-width:960px} }
+  .sl-head{margin:0 2px 8px}
+  .sl-head h2{margin:0;font-size:19px;font-weight:900;letter-spacing:-0.7px;color:#1B365D;line-height:1.3}
+  .sl-h-sub{font-size:.72em;font-weight:800;color:#4A6285;letter-spacing:-0.3px;white-space:nowrap}
+  .sl-head p{margin:5px 0 0;font-size:12px;line-height:1.55;color:#958C79;word-break:keep-all}
 
-  .sl-sectitle{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:12px 3px 7px}
-  .sl-sectitle h4{margin:0;font-size:14.5px;font-weight:900;letter-spacing:-.03em;color:#1B365D}
-  .sl-sectitle span{flex:none;font-size:10.5px;font-weight:800;color:#6B655B;white-space:nowrap}
+  .sl-grid{display:grid;grid-template-columns:1fr;gap:9px}
+  .sl-grid > .ms-card{min-width:0}
 
-  /* 핵심 지표 2×2 파스텔 카드 — 항상 2×2 (PC 비서실 430px 셸·넓은 화면 모두) */
-  .sl-quad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-  .sl-qcard{position:relative;min-width:0;background:#FFFFFF;border:1px solid #E6E0D4;border-radius:14px;overflow:hidden;box-shadow:0 6px 16px rgba(27,54,93,.06)}
-  .sl-qcard::before{content:'';position:absolute;left:0;top:0;right:0;height:3px;background:#1B365D}
-  .sl-qcard.b::before{background:#7FA1C3}
-  .sl-qcard.g::before{background:#67A6A4}
-  .sl-qcard.p::before{background:#DFBE7A}
-  .sl-qcard.o::before{background:#DE8E8B}
-  .sl-qhead{height:40px;display:flex;align-items:center;gap:7px;padding:0 10px;color:#1B365D;background:transparent}
-  .sl-qhead.b{background:#F2F6FA}
-  .sl-qhead.g{background:#F1F8F7}
-  .sl-qhead.p{background:#FCF8EE}
-  .sl-qhead.o{background:#FCF4F4}
-  .sl-qhead .ic{flex:none;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font-size:12.5px;line-height:1;background:#FFFFFF;border:1px solid #D8E0EA}
-  .sl-qcard.b .sl-qhead .ic{border-color:#C9D9E8}
-  .sl-qcard.g .sl-qhead .ic{border-color:#C5E0DE}
-  .sl-qcard.p .sl-qhead .ic{border-color:#EBD9B4}
-  .sl-qcard.o .sl-qhead .ic{border-color:#F0D2D1}
-  .sl-qhead b{font-size:12.5px;font-weight:900;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .sl-qbody{padding:9px 10px 10px}
-  .sl-qbody .ival{font-size:22px;font-weight:900;line-height:1.14;letter-spacing:-.04em;color:#1B365D;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .sl-qbody .ival.em-sm em{font-style:normal;font-size:12px;font-weight:800;color:#6B655B;margin-left:1px;letter-spacing:-.02em}
-  .sl-qbody .idesc{font-size:11px;color:#6B655B;line-height:1.45;margin-top:3px;font-weight:700;word-break:keep-all;font-variant-numeric:tabular-nums}
-  .sl-qbody .idesc .up{color:#C62828}
-  .sl-qbody .idesc .dn{color:#1565C0}
-  .sl-qbody .idesc .eq{color:#6E685C}
+  /* 핵심 지표 — ms-kpi 타일 그대로(라벨 11px · 값 18px · 단위 em) + 전일 대비 한 줄 */
+  .sl-kdesc{margin-top:3px;font-size:11px;font-weight:700;line-height:1.42;color:#6B655B;letter-spacing:-0.1px;word-break:keep-all;font-variant-numeric:tabular-nums}
+  .sl-kdesc .up{color:#C62828}
+  .sl-kdesc .dn{color:#1565C0}
+  .sl-kdesc .eq{color:#6E685C}
 
-  /* 일별 표 = 하나의 화이트 프레임 (헤더 #EEF3F8 · 구분선 #EAE5DC · 은은한 크림 틴트) */
+  /* 일별 표 = ms-card 안 화이트 프레임 (헤더 #EEF3F8 · 구분선 #EAE5DC · 은은한 크림 틴트) */
   .sl-thead,.sl-row{display:grid;grid-template-columns:38px repeat(4,minmax(0,1fr));column-gap:2px;align-items:center}
   .sl-thead{margin:0;padding:9px 6px 7px;border-radius:12px 12px 0 0;background:#EEF3F8;border:1px solid #EAE5DC;border-bottom:0;font-size:10px;font-weight:800;color:#1B365D;letter-spacing:-.3px;white-space:nowrap}
   .sl-thead .c-date{text-align:left;padding-left:3px}
@@ -573,18 +541,18 @@
   .sl-row small.dd.eq{color:#8C8371}
   .sl-row small.dd.na{color:#B5AC9A}
   .sl-more{
-    display:flex;align-items:center;justify-content:center;gap:5px;width:100%;height:42px;margin:6px 0 0;
-    border-radius:12px;border:1px solid #D8E0EA;background:#F4F7FB;color:#1B365D;
+    display:flex;align-items:center;justify-content:center;gap:5px;width:100%;height:42px;margin:8px 0 0;
+    border-radius:12px;border:1px solid #E6E0D4;background:#FFFDF8;color:#1B365D;
     font:inherit;font-size:12.5px;font-weight:900;letter-spacing:-.2px;cursor:pointer;-webkit-tap-highlight-color:transparent;
   }
   .sl-more span{font-size:10.5px;font-weight:800;color:#6B655B}
-  .sl-more:active{transform:scale(.99)}
+  .sl-more:active{transform:scale(.99);background:#F7F3EB}
   .sl-more[hidden]{display:none}
 
   /* 그래프 탭 토글 + 반응형 SVG 차트 */
-  .sl-seg{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:0 0 10px;padding:5px;border-radius:14px;background:#F1EDE3}
+  .sl-seg{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:0 0 8px;padding:5px;border-radius:14px;background:#F1EDE3}
   .sl-seg button{
-    min-width:0;height:42px;border-radius:10px;cursor:pointer;border:1px solid transparent;background:transparent;color:#6B655B;
+    min-width:0;height:40px;border-radius:10px;cursor:pointer;border:1px solid transparent;background:transparent;color:#6B655B;
     font:inherit;font-size:12.5px;font-weight:800;letter-spacing:-.3px;white-space:nowrap;
     display:flex;align-items:center;justify-content:center;gap:4px;
     transition:background .15s ease,color .15s ease,box-shadow .15s ease;
@@ -598,18 +566,17 @@
   .sl-seg.sl-unit{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-bottom:5px}
   .sl-seg.sl-range{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
   .sl-seg.sl-range button{font-size:11px;letter-spacing:-.45px;padding:0 1px;height:40px}
-  .sl-seg.sl-unit button{height:40px}
   .sl-tip .t-sub{margin:-1px 0 5px;font-size:9.5px;font-weight:800;color:#E6C27A;white-space:nowrap}
   .sl-foot .sl-hist{color:#4A6285;font-weight:800;margin-top:2px}
-  .sl-chart-card{background:#FFFFFF;border:1px solid #EAE5DC;border-radius:14px;padding:10px 8px 8px;box-shadow:0 4px 12px rgba(27,54,93,.04)}
-  .sl-chart-leg{display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px;margin:0 4px 7px;font-size:10.5px;font-weight:800;color:#6B655B}
+  .sl-chart-card{background:#FFFDF8;border:1px solid #EFE6D3;border-radius:12px;padding:10px 8px 8px}
+  .sl-chart-leg{display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px;margin:0 4px 7px;font-size:11px;font-weight:800;color:#6B655B}
   .sl-chart-leg .lg{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
   .sl-chart-leg .lg i{display:block;width:9px;height:9px;border-radius:3px}
   .sl-chart-leg .lg.line i{width:14px;height:3px;border-radius:2px;background:#1B365D}
   .sl-chart-leg small{margin-left:auto;font-size:10px;font-weight:700;color:#8C8371;white-space:nowrap}
   .sl-chart-box{position:relative;width:100%;min-height:120px;touch-action:pan-y}
   .sl-chart-box svg{display:block;width:100%;height:auto;-webkit-user-select:none;user-select:none;cursor:pointer}
-  .sl-chart-note{margin:7px 4px 0;font-size:9.8px;font-weight:700;color:#8C8371;line-height:1.45;word-break:keep-all}
+  .sl-chart-note{margin:7px 4px 0;font-size:10px;font-weight:700;color:#8C8371;line-height:1.45;word-break:keep-all}
   .sl-chart-note b{color:#6B655B;font-weight:800}
   .sl-tip{
     position:absolute;top:2px;left:0;z-index:5;min-width:124px;max-width:176px;padding:7px 9px 8px;border-radius:11px;
@@ -626,47 +593,32 @@
   .sl-tip .t-d{margin-top:4px;padding-top:4px;border-top:1px solid rgba(255,255,255,.18);font-size:9.8px;color:#CFE0F5;white-space:nowrap}
   .sl-tip .t-d em{font-style:normal;font-weight:900;color:#FFD9A0}
   .sl-tip .t-d em.dn{color:#9FD0FF}
-  .sl-foot{margin:11px 2px 0;font-size:10.5px;line-height:1.55;font-weight:700;color:#6B655B;word-break:keep-all}
+  .sl-foot{margin:9px 3px 0;font-size:10.5px;line-height:1.65;font-weight:700;color:#9A917F;word-break:keep-all}
   .sl-foot .sl-src{color:#8A6A22;font-weight:800}
-  .sl-loading,.sl-empty{padding:18px 8px;text-align:center;font-size:12.5px;font-weight:700;color:#6B655B;line-height:1.6}
+  .sl-loading,.sl-empty{padding:18px 8px;text-align:center;font-size:12.5px;font-weight:700;line-height:1.6;color:#7C7261}
 
-  /* 넓은 화면(컨테이너 ≥700px) — PC 가독성: 글씨 키우기 (KPI·표·그래프는 비율 유지, KPI는 2×2 그대로) */
-  @container (min-width:700px){
-    .sl-hero{padding:17px 18px 16px}
-    .sl-pill{height:32px;padding:0 14px;font-size:13px}
-    .sl-h{font-size:26px}
-    .sl-sub{font-size:14px}
-    .sl-sectitle{margin:15px 3px 9px}
-    .sl-sectitle h4{font-size:17px}
-    .sl-sectitle span{font-size:12.5px}
-    .sl-quad{gap:12px}
-    .sl-qhead{height:48px;gap:9px;padding:0 14px}
-    .sl-qhead .ic{width:29px;height:29px;border-radius:9px;font-size:14.5px}
-    .sl-qhead b{font-size:15px}
-    .sl-qbody{padding:12px 14px 14px}
-    .sl-qbody .ival{font-size:28px}
-    .sl-qbody .ival.em-sm em{font-size:15px}
-    .sl-qbody .idesc{font-size:13px;margin-top:4px}
+  /* 넓은 화면(≥760px) — ms-section과 같은 960px 폭에 맞춰 표·토글 여백만 살짝 키운다 (글씨는 ms와 같은 기준 유지) */
+  @media (min-width:760px){
     .sl-thead,.sl-row{grid-template-columns:66px repeat(4,minmax(0,1fr));column-gap:8px}
-    .sl-thead{padding:12px 14px 10px;font-size:12.5px}
-    .sl-row{padding:11px 14px}
-    .sl-row .c-date b{font-size:15px}
-    .sl-row .c-date small{font-size:11px;min-height:14px}
-    .sl-row .c-sale b,.sl-row .c-jeonse b,.sl-row .c-wolse b{font-size:15.5px}
-    .sl-row .c-total b{font-size:16px}
-    .sl-row small.dd{font-size:12px;min-height:14px}
-    .sl-more{height:48px;font-size:14.5px}
-    .sl-more span{font-size:12px}
-    .sl-seg button{height:46px;font-size:15.5px}
-    .sl-seg button i{font-size:12px}
-    .sl-seg.sl-range button{font-size:15px;letter-spacing:-.3px}
-    .sl-tip .t-sub{font-size:11.5px}
-    .sl-chart-leg{font-size:13px}
-    .sl-chart-leg small{font-size:12px}
-    .sl-chart-note{font-size:12px}
-    .sl-foot{font-size:12.5px}
+    .sl-thead{padding:11px 12px 9px;font-size:11.5px}
+    .sl-row{padding:9px 12px}
+    .sl-row .c-date b{font-size:13.5px}
+    .sl-row .c-date small{font-size:9.5px;min-height:12px}
+    .sl-row .c-sale b,.sl-row .c-jeonse b,.sl-row .c-wolse b{font-size:14px}
+    .sl-row .c-total b{font-size:14.5px}
+    .sl-row small.dd{font-size:10.5px;min-height:12px}
+    .sl-more{height:46px;font-size:13.5px}
+    .sl-more span{font-size:11.5px}
+    .sl-seg{margin-bottom:9px}
+    .sl-seg button{font-size:14px}
+    .sl-seg button i{font-size:11.5px}
+    .sl-seg.sl-unit button{height:42px}
+    .sl-seg.sl-range button{font-size:12.5px;letter-spacing:-.35px;height:42px}
+    .sl-chart-leg{font-size:12px}
+    .sl-chart-leg small{font-size:11px}
+    .sl-chart-note{font-size:11.5px}
+    .sl-foot{font-size:11.5px}
   }
-
   .toast{
     position:fixed;left:50%;bottom:24px;transform:translateX(-50%);
     background:rgba(27,54,93,.94);color:#FFFDF8;padding:9px 15px;border-radius:999px;
@@ -745,6 +697,65 @@
   <p class="ms-foot" id="msFoot">출처 · 아실 매물량 · 네이버 부동산 대장 단지 호가 · 국토부 실거래 신고 · 한국부동산원 R-ONE 주간 지수</p>
 </section>
 
+<!-- 📊 서울 일별 매물 건수 (매매 · 전세 · 월세) — data/seoul_listings_daily.json (2026-12-23 사용자 요청 #55030 · #55405 · #55417)
+     · 아실 일별 온라인집계(매매+전세+월세) 23일 2026-12-01~2026-12-23 (12/01~12/06 백필)
+     · 위치: 매물 · 호가 · 실거래가 동향(끝의 2006~현재 서울·수도권·대출금리 그래프) 바로 아래
+       — 비서실 '관심 아파트 → 주간 변동률' 순서(주간 변동률 지도 → 매물 동향 → 일별 매물)와 같은 흐름
+     · 디자인: 매물 · 호가 · 실거래가 동향과 같은 크림 카드(ms-card · h2 19px · KPI 18px · 소프트 핑크/스카이 배지)
+     · 표(최근 10일 + 전체 펼치기) · 핵심 지표 = daily 파일 / 추이 그래프 = history 파일(2023-01-01~) -->
+<section class="sl-section" id="seoulListings" aria-label="서울 일별 매물 건수 매매 전세 월세">
+  <div class="sl-head">
+    <h2>📊 서울 일별 매물 건수 <span class="sl-h-sub">(매매 · 전세 · 월세)</span></h2>
+    <p class="sl-sub"><span id="slBadge">기준일 26/12/23</span> · <span id="slSub">일별 온라인집계 매물건수 · 총매물수 = 매매 + 전세 + 월세</span></p>
+  </div>
+  <div class="sl-grid">
+    <div class="ms-card">
+      <div class="ms-ch"><b>📊 핵심 지표</b><span id="slQMeta">기준일 확인 중</span></div>
+      <div class="ms-kpis k4" id="slQuad" aria-label="서울 일별 매물 핵심 지표 4개">
+        <div class="ms-kpi"><span>🏠 매매 매물</span><b id="slSale">—</b><div class="sl-kdesc" id="slSaleDesc">불러오는 중…</div></div>
+        <div class="ms-kpi"><span>🔑 전세 매물</span><b id="slJeonse">—</b><div class="sl-kdesc" id="slJeonseDesc">불러오는 중…</div></div>
+        <div class="ms-kpi"><span>📅 월세 매물</span><b id="slWolse">—</b><div class="sl-kdesc" id="slWolseDesc">불러오는 중…</div></div>
+        <div class="ms-kpi"><span>📦 총 매물수</span><b id="slTotal">—</b><div class="sl-kdesc" id="slTotalDesc">불러오는 중…</div></div>
+      </div>
+    </div>
+    <div class="ms-card">
+      <div class="ms-ch"><b>📅 일별 매물 건수</b><span id="slTableMeta">최신일 위 · 단위 건</span></div>
+      <div class="sl-thead" id="slThead" aria-hidden="true">
+        <span class="c-date">일자</span><span class="c-sale">매매</span><span class="c-jeonse">전세</span><span class="c-wolse">월세</span><span class="c-total">총매물</span>
+      </div>
+      <div class="sl-list" id="slTable"><div class="sl-loading">불러오는 중…</div></div>
+      <button class="sl-more" id="slMore" type="button" aria-expanded="false" hidden>전체 기간 펼치기 ▾</button>
+    </div>
+    <div class="ms-card">
+      <div class="ms-ch"><b>📈 추이 그래프</b><span id="slChartMeta">2023년~ 불러오는 중…</span></div>
+      <div class="sl-seg sl-unit" id="slUnitSeg" role="tablist" aria-label="집계 단위">
+        <button type="button" role="tab" aria-selected="false" data-sl-unit="day">일별</button>
+        <button type="button" role="tab" class="on" aria-selected="true" data-sl-unit="week">주별</button>
+        <button type="button" role="tab" aria-selected="false" data-sl-unit="month">월별</button>
+      </div>
+      <div class="sl-seg sl-range" id="slRangeSeg" role="tablist" aria-label="그래프 기간">
+        <button type="button" role="tab" aria-selected="false" data-sl-range="dec">12월~</button>
+        <button type="button" role="tab" aria-selected="false" data-sl-range="6m">6개월</button>
+        <button type="button" role="tab" aria-selected="false" data-sl-range="1y">1년</button>
+        <button type="button" role="tab" class="on" aria-selected="true" data-sl-range="all">전체(23년~)</button>
+      </div>
+      <div class="sl-seg" id="slSeg" role="tablist" aria-label="그래프 보기">
+        <button type="button" role="tab" class="on" aria-selected="true" data-sl-chart="stack">총매물 <i>(매매·전세·월세)</i></button>
+        <button type="button" role="tab" aria-selected="false" data-sl-chart="sale">매매 추이 <i>(라인)</i></button>
+      </div>
+      <div class="sl-chart-card">
+        <div class="sl-chart-leg" id="slChartLeg"></div>
+        <div class="sl-chart-box" id="slChartBox">
+          <svg id="slChartSvg" role="img" aria-label="서울 일별 매물 건수 추이 그래프"></svg>
+          <div class="sl-tip" id="slTip" hidden></div>
+        </div>
+        <div class="sl-chart-note" id="slChartNote"></div>
+      </div>
+    </div>
+  </div>
+  <div class="sl-foot" id="slFoot"></div>
+</section>
+
 <!-- 🔥 급매탐색 (호가 하락순) TOP 20 — data/bargain_top20.json (2026-12-22, 서울 대장주 단일 기준)
      · 기본 = 84㎡ (33~34평): 서울 대장 단지 전용 84~85㎡ 34곳 중 낙폭 상위 20곳 (2026-12-22 사용자 요청: 34평 먼저, 25평은 선택)
      · 선택 = 59㎡ (25평): 서울 대장 단지 전용 58~60㎡ 14곳 전수 · 호가 하락순
@@ -785,70 +796,6 @@
     </div>
     <div class="bg-list" id="bgTable"><div class="bg-loading">불러오는 중…</div></div>
     <div class="bg-foot" id="bgFoot"></div>
-  </section>
-</div>
-
-<!-- 📊 서울 일별 매물 건수 (매매 · 전세 · 월세) — data/seoul_listings_daily.json (2026-12-23 사용자 요청 #55030)
-     · 아실 일별 온라인집계(매매+전세+월세) 23일 2026-12-01~2026-12-23 (12/01~12/06 백필)
-     · 2026-12-23 사용자 요청: 페이지 맨 아래(급매탐색 TOP20 아래)로 이동
-     · UI 16번 크림·딥네이비 파스텔 데이터보드: 2×2 파스텔 KPI · 화이트 프레임 표(최근 10일 + 전체 펼치기) · 반응형 SVG 그래프(총매물 스택 막대 / 매매 추이 라인) -->
-<div class="sl-section">
-  <section class="sl-wrap" id="seoulListings" aria-label="서울 일별 매물 건수 매매 전세 월세">
-    <div class="sl-hero">
-      <span class="sl-pill" id="slBadge">기준일 26/12/23</span>
-      <h3 class="sl-h">📊 서울 일별 매물 건수 <span class="sl-h-sub">(매매 · 전세 · 월세)</span></h3>
-      <p class="sl-sub" id="slSub">일별 온라인집계 매물건수 · 총매물수 = 매매 + 전세 + 월세</p>
-    </div>
-    <div class="sl-sectitle"><h4>핵심 지표</h4><span id="slQMeta">기준일 확인 중</span></div>
-    <div class="sl-quad" id="slQuad" aria-label="서울 일별 매물 핵심 지표 4개">
-      <article class="sl-qcard b">
-        <div class="sl-qhead b"><span class="ic" aria-hidden="true">🏠</span><b>매매 매물</b></div>
-        <div class="sl-qbody"><div class="ival em-sm" id="slSale">—</div><div class="idesc" id="slSaleDesc">불러오는 중…</div></div>
-      </article>
-      <article class="sl-qcard g">
-        <div class="sl-qhead g"><span class="ic" aria-hidden="true">🔑</span><b>전세 매물</b></div>
-        <div class="sl-qbody"><div class="ival em-sm" id="slJeonse">—</div><div class="idesc" id="slJeonseDesc">불러오는 중…</div></div>
-      </article>
-      <article class="sl-qcard p">
-        <div class="sl-qhead p"><span class="ic" aria-hidden="true">📅</span><b>월세 매물</b></div>
-        <div class="sl-qbody"><div class="ival em-sm" id="slWolse">—</div><div class="idesc" id="slWolseDesc">불러오는 중…</div></div>
-      </article>
-      <article class="sl-qcard o">
-        <div class="sl-qhead o"><span class="ic" aria-hidden="true">📦</span><b>총 매물수</b></div>
-        <div class="sl-qbody"><div class="ival dark em-sm" id="slTotal">—</div><div class="idesc" id="slTotalDesc">불러오는 중…</div></div>
-      </article>
-    </div>
-    <div class="sl-sectitle"><h4>일별 매물 건수</h4><span id="slTableMeta">최신일 위 · 단위 건</span></div>
-    <div class="sl-thead" id="slThead" aria-hidden="true">
-      <span class="c-date">일자</span><span class="c-sale">매매</span><span class="c-jeonse">전세</span><span class="c-wolse">월세</span><span class="c-total">총매물</span>
-    </div>
-    <div class="sl-list" id="slTable"><div class="sl-loading">불러오는 중…</div></div>
-    <button class="sl-more" id="slMore" type="button" aria-expanded="false" hidden>전체 기간 펼치기 ▾</button>
-    <div class="sl-sectitle"><h4>추이 그래프</h4><span id="slChartMeta">2023년~ 불러오는 중…</span></div>
-    <div class="sl-seg sl-unit" id="slUnitSeg" role="tablist" aria-label="집계 단위">
-      <button type="button" role="tab" aria-selected="false" data-sl-unit="day">일별</button>
-      <button type="button" role="tab" class="on" aria-selected="true" data-sl-unit="week">주별</button>
-      <button type="button" role="tab" aria-selected="false" data-sl-unit="month">월별</button>
-    </div>
-    <div class="sl-seg sl-range" id="slRangeSeg" role="tablist" aria-label="그래프 기간">
-      <button type="button" role="tab" aria-selected="false" data-sl-range="dec">12월~</button>
-      <button type="button" role="tab" aria-selected="false" data-sl-range="6m">6개월</button>
-      <button type="button" role="tab" aria-selected="false" data-sl-range="1y">1년</button>
-      <button type="button" role="tab" class="on" aria-selected="true" data-sl-range="all">전체(23년~)</button>
-    </div>
-    <div class="sl-seg" id="slSeg" role="tablist" aria-label="그래프 보기">
-      <button type="button" role="tab" class="on" aria-selected="true" data-sl-chart="stack">총매물 <i>(매매·전세·월세)</i></button>
-      <button type="button" role="tab" aria-selected="false" data-sl-chart="sale">매매 추이 <i>(라인)</i></button>
-    </div>
-    <div class="sl-chart-card">
-      <div class="sl-chart-leg" id="slChartLeg"></div>
-      <div class="sl-chart-box" id="slChartBox">
-        <svg id="slChartSvg" role="img" aria-label="서울 일별 매물 건수 추이 그래프"></svg>
-        <div class="sl-tip" id="slTip" hidden></div>
-      </div>
-      <div class="sl-chart-note" id="slChartNote"></div>
-    </div>
-    <div class="sl-foot" id="slFoot"></div>
   </section>
 </div>
 

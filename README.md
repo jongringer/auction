@@ -62,14 +62,14 @@ python scripts/update_auction.py --seoul 387 --gyeonggi 850 --incheon 321
 
 ## 📊 서울 일별 매물 건수 (`data/seoul_listings_daily.json`) — 매일 누적 지침
 
-- 섹션 `#seoulListings`(.sl-wrap)는 **UI 16번(크림·딥네이비 파스텔 데이터보드)**입니다 — 2×2 KPI · 일별 표(최근 10일 + 전체 기간 펼치기)는 `data/seoul_listings_daily.json`(2026-12-01~)을 그대로 쓰고, **추이 그래프만** `data/seoul_listings_history.json`(2023-01-01~ 실측 전수)을 씁니다.
+- 섹션 `#seoulListings`(.sl-section)는 **매물 · 호가 · 실거래가 동향(ms-section)과 같은 크림 카드 스타일**입니다(2026-12-23 사용자 요청 #55405) — h2 19px + ms-card 안에 핵심 지표 4개(ms-kpi · 모바일 2×2 / PC 4열) · 일별 표(최근 10일 + 전체 기간 펼치기) · 추이 그래프. 두꺼운 외곽 박스·파스텔 띠 헤더는 없습니다. 표·핵심 지표는 `data/seoul_listings_daily.json`(2026-12-01~)을 그대로 쓰고, **추이 그래프만** `data/seoul_listings_history.json`(2023-01-01~ 실측 전수)을 씁니다. 폭은 모바일 520px · PC(≥760px) 960px(ms-section과 같음).
 - 그래프 버튼 2줄: **집계 단위** `일별`·`주별`(ISO 주차별 주 평균·반올림)·`월별`(월 평균·반올림) / **기간** `12월~`·`6개월`·`1년`·`전체(23년~)`(기본: **주별 + 전체(23년~)**). 보기 전환 `총매물 (매매·전세·월세)` ↔ `매매 추이 (라인)`. 일별 ≤45일(12월~)은 스택 막대, 장기 일별·주별·월별은 부드러운 스택 영역(매매·전세·월세 + 총매물 외곽선) + 호버/탭 툴팁(해당 날/주/월의 4수치 + 전일/전주/전월 대비).
 - 원천은 **아실(asil.kr) 「APT 매물 추이」 일별 온라인집계**: `https://asil.kr/app/offer_sum_chart.jsp?area=11`가 호출하는
   `https://asil.kr/app/data/data_offer_sum.jsp?apt=&area=11&deal=123&mode=2&sY=&sM=&eY=&eM=` (서울=`area=11`, 매매+전세+월세=`deal=123`, 일별=`mode=2`, 응답의 `VM`=매매 · `VJ`=전세 · `VW`=월세).
   `houseprice-outlook.app/data/listings`의 서울 매매 매물(`listings.total`)과 값이 100% 같습니다(단, 그쪽은 매매만 제공).
 - 매일 누적: `python3 scripts/update_seoul_listings.py --days 30` → daily는 최근 30일 범위를 원천에서 받아 같은 날짜는 원천값으로 갱신·새 날짜는 추가하고 날짜 오름차순으로 저장합니다. `total = sale + jeonse + wolse` 검산에서 하나라도 어긋나면 저장하지 않고 종료(1). daily 누적 시작일은 **`2026-12-01` 고정**(`--since`로 변경)이라 `--days 30`처럼 넓게 잡아도 11월 날짜는 받지 않고 `days[]`에도 넣지 않습니다.
 - 같은 실행으로 `data/seoul_listings_history.json`도 **`2023-01-01`~오늘** 전수 갱신됩니다(2년 단위로 나눠 요청 — 아실 엔드포인트는 한 번에 최대 1,500행까지만 돌려줘 통짜 요청은 뒤가 잘림). daily와 겹치는 23일이 100% 일치하는지 검산해 출력하며, 아실 원천에 값이 없는 날은 지어내지 않고 `missingDates`로만 남깁니다. `--no-history`면 daily만, `--history-only`면 history만 갱신.
-- 페이지 배치는 맨 아래(급매탐색 TOP20 아래)입니다(2026-12-23 사용자 요청).
+- 페이지 배치는 **매물 · 호가 · 실거래가 동향 바로 아래**(끝의 `2006~현재 서울 · 수도권 · 대출금리` 그래프 아래, 급매탐색 TOP20 위)입니다 — 비서실 `관심 아파트 → 주간 변동률` 순서(주간 변동률 지도 → 매물 동향 → 일별 매물)와 같은 흐름(2026-12-23 사용자 요청 #55405 · #55417).
 - 값이 없는 날짜를 지어내지 않습니다. 이미 저장된 과거 날짜는 그대로 두며, 원천에 새 날짜가 생기면 그 날만 추가됩니다.
 - 갱신 후 `python3 -m json.tool data/seoul_listings_daily.json`·`data/seoul_listings_history.json` 확인 → `jongringer/auction` 먼저 커밋·푸시 → `assist/data/seoul_listings_daily.json`·`assist/data/seoul_listings_history.json`으로 복사(SHA-256 일치)해 비서실 `관심 아파트 → 주간 변동률`·`아파트 경매` 두 곳에도 반영합니다.
 - **공개 저장소**이므로 개인 일정·거주 단지 정보는 넣지 않습니다. `days[]`는 `{date, sale, jeonse, wolse, total}`만 둡니다.
