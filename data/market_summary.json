@@ -71,7 +71,7 @@
         "area": 85,
         "price": "45억",
         "pct": 4.7,
-        "listings": 1
+        "listings": 3
       },
       {
         "name": "광교중흥에스클래스",
@@ -80,7 +80,7 @@
         "area": 85,
         "price": "21.9억",
         "pct": 4.3,
-        "listings": 0
+        "listings": 2
       },
       {
         "name": "아크로리버파크",
@@ -102,7 +102,7 @@
         "area": 85,
         "price": "56억",
         "pct": -6.7,
-        "listings": 0
+        "listings": 1
       },
       {
         "name": "주공아파트 5단지",
@@ -111,7 +111,7 @@
         "area": 76,
         "price": "31.5억",
         "pct": -4.5,
-        "listings": -6
+        "listings": 20
       },
       {
         "name": "신현대12차",
@@ -120,7 +120,7 @@
         "area": 109,
         "price": "45억",
         "pct": -4.3,
-        "listings": -2
+        "listings": -11
       }
     ]
   },
