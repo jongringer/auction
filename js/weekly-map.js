@@ -23,7 +23,7 @@ function weeklyColor(v,scale){
    · 주간변동률: 그 해의 주 날짜 칩(11/23 · 11/30 · 12/7 …)  ← 연도 선택 시 그 해 주 날짜로 교체
    · 연간변동률: 연도 칩(2006년 … 2026년) — 연도 드롭다운과 양방향 동기화
    · 연간 변동률 = 그 해 보유 주차(2006.01~2012.04는 월간) 변화율의 복리 누적, 올해는 최신 주까지 */
-var WK = { data: null, year: null, mode: 'weekly', date: null, el: null, booted: false, loading: false };
+var WK = { data: null, year: null, mode: 'weekly', date: null, el: null, booted: false, loading: false, latest: null, at: 0 };
 
 function wkNormalize(d){
   if(!d) return null;
@@ -249,18 +249,34 @@ function wkRender(){
   }
 }
 
+/* 주간변동률 데이터 적용 — 새 주차가 나오면 '직전 최신 주'를 보고 있던 경우 새 최신 주로 자동 이동 (2026-12-24) */
+function wkApplyData(norm){
+  if(!norm || !norm.weeks.length) return;
+  var prevLatest = WK.latest, prevDate = WK.date;
+  var newLatest = norm.weeks[norm.weeks.length - 1].baseDate;
+  WK.data = norm; WK.booted = false;
+  if(newLatest && (!prevDate || !prevLatest || (newLatest > prevLatest && prevDate === prevLatest) || !wkEntry(prevDate))){
+    if(newLatest > (prevLatest || '')) WK.date = null;
+  }
+  WK.latest = newLatest;
+  wkRender();
+}
+
 window.mountWeeklyBlock = function(id, boot){
   var el = document.getElementById(id);
   if(!el) return;
   WK.el = el;
-  if(WK.data && !WK.booted){ wkRender(); return; }
-  /* 첫 화면은 market_summary.json의 최신 주(weeklyMap)로 바로 그리고, 이력(836시점)은 뒤에서 채운다 */
-  if(!WK.data && boot && boot.baseDate && boot.values){
+  if(WK.data){
+    wkRender();
+  } else if(boot && boot.baseDate && boot.values){
+    /* 첫 화면은 market_summary.json의 최신 주로 바로 그리고, 이력(836시점)은 뒤에서 weekly-apt.json 으로 채운다 */
     WK.data = wkNormalize({ source: boot.source, weeks: [{ baseDate: boot.baseDate, seoul: boot.seoul, capital: boot.capital, values: boot.values }] });
+    WK.latest = (WK.data && WK.data.weeks.length) ? WK.data.weeks[WK.data.weeks.length - 1].baseDate : null;
     WK.year = null; WK.date = null;
     if(WK.data){ WK.booted = true; wkRender(); }
   }
   if(WK.loading) return;
+  if(WK.at && Date.now() - WK.at < 5 * 60000) return;   /* 5분 안에 받은 데이터면 다시 받지 않는다 */
   WK.loading = true;
   if(!WK.data) el.innerHTML = '<p class="wk-empty">주간 변동률 데이터를 불러오는 중…</p>';
   fetch('data/weekly-apt.json?t=' + Date.now())
@@ -269,8 +285,8 @@ window.mountWeeklyBlock = function(id, boot){
       WK.loading = false;
       var norm = wkNormalize(d);
       if(!norm || !norm.weeks.length) throw new Error('empty');
-      WK.data = norm; WK.booted = false;
-      wkRender();
+      WK.at = Date.now();
+      wkApplyData(norm);
     })
     .catch(function(){
       WK.loading = false;
@@ -278,4 +294,5 @@ window.mountWeeklyBlock = function(id, boot){
       else if(WK.el) WK.el.innerHTML = '<p class="wk-empty">주간 변동률 데이터를 불러오지 못했어요.<br>잠시 후 새로고침해 주세요.</p>';
     });
 };
+
 })();

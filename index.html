@@ -747,7 +747,7 @@
 .sj-chart-note{margin:7px 4px 0;font-size:9.8px;font-weight:700;color:#8C8371;line-height:1.45;word-break:keep-all}
 .sj-chart-note b{color:#6B655B;font-weight:800}
 .sj-tip{
-  position:absolute;top:2px;left:0;z-index:5;min-width:132px;max-width:190px;padding:7px 9px 8px;border-radius:11px;
+  position:absolute;top:2px;left:0;z-index:5;min-width:150px;max-width:206px;padding:7px 9px 8px;border-radius:11px;
   background:rgba(27,54,93,.96);color:#FFFDF8;box-shadow:0 8px 20px rgba(27,54,93,.28);
   pointer-events:none;font-size:10.5px;font-weight:700;line-height:1.35;
 }
@@ -762,6 +762,17 @@
 .sj-tip .t-d{margin-top:4px;padding-top:4px;border-top:1px solid rgba(255,255,255,.18);font-size:9.8px;color:#CFE0F5;white-space:nowrap}
 .sj-tip .t-d em{font-style:normal;font-weight:900;color:#FFD9A0}
 .sj-tip .t-d em.dn{color:#9FD0FF}
+/* 좌우 이중축 통합 그래프 (2026-12-24) — 왼쪽 축 딥네이비(%) · 오른쪽 축 티얼(건) */
+.sj-chart-leg.dual{display:grid;grid-template-columns:1fr;gap:4px 10px;margin:0 4px 7px;font-size:11px;font-weight:800;color:#6B655B}
+@media (min-width:600px){ .sj-chart-leg.dual{grid-template-columns:1fr 1fr} }
+.sj-chart-leg.dual .lg{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;min-width:0}
+.sj-chart-leg.dual .lg.a{color:#1B365D}
+.sj-chart-leg.dual .lg.b{color:#2F8583}
+.sj-chart-leg.dual .lg b{font-weight:900}
+.sj-chart-leg.dual .lg.line i{width:16px;height:3.5px;border-radius:2px}
+.sj-chart-leg.dual small{grid-column:1/-1;margin-left:0;font-size:10px;font-weight:700;color:#8C8371;white-space:normal;line-height:1.4;word-break:keep-all}
+.sj-tip .t-r.t-list{margin-top:5px;padding-top:5px;border-top:1px solid rgba(255,255,255,.22)}
+.sj-tip .t-r.t-list + .t-d{margin-top:2px;padding-top:0;border-top:0}
 
 /* 최근 10주 요약 표 (최신주 위) */
 .sj-thead,.sj-row{display:grid;grid-template-columns:52px minmax(0,1fr) minmax(0,1fr) minmax(0,1.25fr);column-gap:2px;align-items:center}
@@ -975,15 +986,16 @@
 
 <!-- 📈 서울 주간 아파트 전세가격지수 변동률 + 🏠 서울 아파트 전세 매물 건수 추이 (2026-12-24 사용자 요청)
      · 위치: 서울 일별 매물 건수(#seoulListings) 바로 아래
-     · 위 그래프 = data/seoul_jeonse_weekly.json (한국부동산원 R-ONE 주간 전세가격지수 전기대비 변동률 2023-01-02~2026-12-21 · 206주)
-     · 아래 그래프 = data/seoul_listings_history.json 의 jeonse 일별 실측 → 주 평균(월~일·반올림)
-     · 기간 칩(2023년~ 기본 · 2025년~ · 2026년 · 6개월)은 두 그래프 공통 연동 · UI 16번 크림·딥네이비 파스텔 데이터보드 -->
+     · 통합 그래프(좌우 이중축, 2026-12-24 사용자 요청 "하나의 그래프에 2개의 선 움직임으로")
+       왼쪽 Y축(딥네이비 #1B365D) = data/seoul_jeonse_weekly.json (한국부동산원 R-ONE 주간 전세가격지수 전기대비 변동률 2023-01-02~2026-12-21 · 206주)
+       오른쪽 Y축(티얼 #2F8583) = data/seoul_listings_history.json 의 jeonse 일별 실측 → 주 평균(월~일·반올림)
+     · 기간 칩(2023년~ 기본 · 2025년~ · 2026년 · 6개월) 공통 연동 · UI 16번 크림·딥네이비 파스텔 데이터보드 -->
 <section class="sj-section" id="seoulJeonse" aria-label="서울 주간 아파트 전세가격지수 변동률과 전세 매물 건수">
   <div class="sj-wrap">
     <div class="sj-hero">
       <span class="sj-pill" id="sjBadge">기준 26/12/21</span>
-      <h3 class="sj-h">📈 서울 주간 아파트 전세가격지수 변동률 <span class="sj-h-sub">+ 전세 매물 건수</span></h3>
-      <p class="sj-sub" id="sjSub">한국부동산원 R-ONE 주간 전세가격지수 전주 대비 변동률 · 2023년~</p>
+      <h3 class="sj-h">📈 서울 주간 아파트 전세가격지수 변동률 <span class="sj-h-sub">× 전세 매물 건수</span></h3>
+      <p class="sj-sub" id="sjSub">한국부동산원 R-ONE 주간 전세가격지수 전주 대비 변동률(왼쪽 축) · 전세 매물 건수(오른쪽 축) · 2023년~</p>
     </div>
 
     <div class="sj-sectitle"><h4>기간 · 보기</h4><span id="sjRangeMeta" class="sj-r">불러오는 중…</span></div>
@@ -1018,16 +1030,6 @@
       </article>
     </div>
 
-    <div class="sj-sectitle"><h4>주간 전세가격지수 변동률</h4><span id="sjRateMeta">불러오는 중…</span></div>
-    <div class="sj-chart-card">
-      <div class="sj-chart-leg" id="sjRateLeg"></div>
-      <div class="sj-chart-box" id="sjRateBox">
-        <svg id="sjRateSvg" role="img" aria-label="서울 주간 아파트 전세가격지수 변동률 그래프"></svg>
-        <div class="sj-tip" id="sjRateTip" hidden></div>
-      </div>
-      <div class="sj-chart-note" id="sjRateNote"></div>
-    </div>
-
     <div class="sj-sectitle"><h4>전세 매물 건수 핵심 지표</h4><span id="sjLQMeta">주 평균 · 단위 건</span></div>
     <div class="sj-quad" id="sjLQuad" aria-label="전세 매물 건수 핵심 지표 4개">
       <article class="sj-qcard b">
@@ -1048,16 +1050,15 @@
       </article>
     </div>
 
-    <div class="sj-sectitle"><h4>전세 매물 건수 추이</h4><span id="sjListMeta">불러오는 중…</span></div>
+    <div class="sj-sectitle"><h4>통합 그래프 · 좌우 이중축</h4><span id="sjChartMeta">불러오는 중…</span></div>
     <div class="sj-chart-card">
-      <div class="sj-chart-leg" id="sjListLeg"></div>
-      <div class="sj-chart-box" id="sjListBox">
-        <svg id="sjListSvg" role="img" aria-label="서울 아파트 전세 매물 건수 추이 그래프"></svg>
-        <div class="sj-tip" id="sjListTip" hidden></div>
+      <div class="sj-chart-leg dual" id="sjLeg"></div>
+      <div class="sj-chart-box" id="sjBox">
+        <svg id="sjSvg" role="img" aria-label="서울 주간 아파트 전세가격지수 변동률과 전세 매물 건수 좌우 이중축 통합 그래프"></svg>
+        <div class="sj-tip" id="sjTip" hidden></div>
       </div>
-      <div class="sj-chart-note" id="sjListNote"></div>
+      <div class="sj-chart-note" id="sjNote"></div>
     </div>
-
     <div class="sj-sectitle"><h4>최근 10주 요약</h4><span id="sjTableMeta">최신주 위 · 단위 % · 건</span></div>
     <div class="sj-thead" id="sjThead" aria-hidden="true">
       <span class="c-date">주차</span><span class="c-seoul">서울</span><span class="c-diff">전주 대비</span><span class="c-list">전세 매물</span>
@@ -2445,8 +2446,8 @@
      ══════════════════════════════════════════════════════════════════════ */
   var SJ_PRICE_URLS = ['data/seoul_jeonse_weekly.json'];
   var SJ_HIST_URLS = ['data/seoul_listings_history.json'];
-  var SJ = { price: null, hist: null, loaded: false, loading: false, at: 0, all: false, range: 'y2023', cmp: 'seoul', hoverRate: -1, hoverList: -1 };
-  var SJ_C = { seoul: '#1B365D', capital: '#67A6A4', nation: '#C9A04A', list: '#67A6A4', gold: '#E6C27A' };
+  var SJ = { price: null, hist: null, loaded: false, loading: false, at: 0, all: false, range: 'y2023', cmp: 'seoul', hover: -1 };
+  var SJ_C = { seoul: '#1B365D', list: '#2F8583', listSoft: '#67A6A4', capital: '#6F9BC9', nation: '#C9A04A', gold: '#E6C27A' };
   var SJ_RANGE_TXT = { y2023: '2023년~', y2025: '2025년~', y2026: '2026년', '6m': '최근 6개월' };
 
   function sjValidPrice(j){ return !!(j && typeof j === 'object' && Array.isArray(j.weeks) && j.weeks.length); }
@@ -2553,227 +2554,240 @@
     return s;
   }
 
-  /* ── 위 그래프: 주간 전세가격지수 변동률(%) ── */
-  function sjRateLegend(){
-    var leg = $('#sjRateLeg'), meta = $('#sjRateMeta'); if (!leg) return;
-    var w = sjRangePrice(), n = w.length; if (!n) { leg.innerHTML = ''; return; }
-    if (meta) meta.textContent = slShortD(w[0].date) + '~' + slShortD(w[n - 1].date) + ' · ' + n + '주';
-    leg.innerHTML = '<span class="lg line"><i></i>서울</span>' +
-      (SJ.cmp === 'all' ? '<span class="lg line"><i style="background:' + SJ_C.capital + '"></i>수도권</span><span class="lg line"><i style="background:' + SJ_C.nation + '"></i>전국</span>' : '') +
-      '<small>전주 대비 변동률(%) · 주간(월요일 기준)</small>';
+  /* ── 통합 그래프: 좌축 = 전세가격지수 변동률(%), 우축 = 전세 매물 건수(건) ── */
+  function sjAllWeeks(){
+    var pw = sjPriceWeeks(), lw = sjListWeeks();
+    if (!pw.length) return [];
+    var pmap = {}, lmap = {};
+    pw.forEach(function (x) { pmap[x.date] = x; });
+    lw.forEach(function (x) { lmap[x.date] = x; });
+    var lo = pw[0].date, hi = pw[pw.length - 1].date;
+    var cut = sjCutoff(SJ.range, hi);
+    if (cut && cut > lo) lo = cut;
+    var dm = {};
+    Object.keys(pmap).forEach(function (d) { if (d >= lo && d <= hi) dm[d] = 1; });
+    Object.keys(lmap).forEach(function (d) { if (d >= lo && d <= hi) dm[d] = 1; });
+    return Object.keys(dm).sort().map(function (d) { return { date: d, price: pmap[d] || null, list: lmap[d] || null }; });
   }
-  function sjRateTipFill(i){
-    var tip = $('#sjRateTip'); if (!tip) return false;
-    var w = sjRangePrice(), d = w[i]; if (!d) { tip.hidden = true; return false; }
-    var prev = i > 0 ? w[i - 1] : null;
-    var h = '<div class="t-h"><b>' + esc(d.date.replace(/-/g, '.')) + '</b><span>월요일' + (i === w.length - 1 ? ' · 최신' : '') + '</span></div>';
-    h += '<div class="t-sub">' + slISOWeek(d.date) + ' 주차 · 전주 대비 변동률</div>';
-    h += '<div class="t-r"><i style="background:' + SJ_C.seoul + '"></i><span>서울</span><b>' + sjPct(d.seoul) + '</b></div>';
-    if (SJ.cmp === 'all') {
-      h += '<div class="t-r"><i style="background:' + SJ_C.capital + '"></i><span>수도권</span><b>' + sjPct(d.capital) + '</b></div>';
-      h += '<div class="t-r"><i style="background:' + SJ_C.nation + '"></i><span>전국</span><b>' + sjPct(d.nationwide) + '</b></div>';
+  function sjCountScale(minV, maxV){
+    if (!(minV > 0)) minV = 0;
+    var steps = [1000, 2000, 2500, 5000, 10000, 20000, 25000, 50000, 100000, 200000, 500000];
+    for (var k = 0; k < steps.length; k++) {
+      var st = steps[k];
+      var lo = Math.floor(minV / st) * st, hi = Math.ceil(maxV / st) * st;
+      if (hi === lo) hi = lo + st;
+      var cnt = Math.round((hi - lo) / st);
+      if (cnt >= 3 && cnt <= 5) return { lo: lo, hi: hi, st: st, cnt: cnt };
     }
-    if (prev) {
-      var df = d.seoul - prev.seoul;
-      h += '<div class="t-d">전주 ' + sjPct(prev.seoul) + ' → <em class="' + sjDir(df) + '">' + sjPp(df) + '</em></div>';
-    } else h += '<div class="t-d">전주 비교 없음</div>';
+    var st2 = 10000, lo2 = Math.floor(minV / st2) * st2, hi2 = Math.ceil(maxV / st2) * st2;
+    if (hi2 === lo2) hi2 = lo2 + st2;
+    return { lo: lo2, hi: hi2, st: st2, cnt: Math.round((hi2 - lo2) / st2) };
+  }
+  function sjDualLegend(){
+    var leg = $('#sjLeg'), meta = $('#sjChartMeta'); if (!leg) return;
+    var w = sjAllWeeks(), n = w.length; if (!n) { leg.innerHTML = ''; return; }
+    if (meta) meta.textContent = slShortD(w[0].date) + '~' + slShortD(w[n - 1].date) + ' · ' + n + '주';
+    var h = '<span class="lg line a"><i style="background:' + SJ_C.seoul + '"></i>왼쪽 축: 전세가격 변동률 <b>(%)</b></span>' +
+      '<span class="lg line b"><i style="background:' + SJ_C.list + '"></i>오른쪽 축: 전세 매물 건수 <b>(건)</b></span>';
+    if (SJ.cmp === 'all') {
+      h += '<span class="lg line"><i style="background:' + SJ_C.capital + '"></i>수도권 <b>(%)</b></span>' +
+        '<span class="lg line"><i style="background:' + SJ_C.nation + '"></i>전국 <b>(%)</b></span>' +
+        '<small>비교 모드에서는 전세 매물 선을 옅은 점선으로 유지합니다.</small>';
+    } else {
+      h += '<small>전세가격 = 한국부동산원 R-ONE 전주 대비 변동률 · 전세 매물 = 아실 주 평균(월~일)</small>';
+    }
+    leg.innerHTML = h;
+  }
+  function sjDualTipFill(i){
+    var tip = $('#sjTip'); if (!tip) return false;
+    var w = sjAllWeeks(), d = w[i]; if (!d) { tip.hidden = true; return false; }
+    var h = '<div class="t-h"><b>' + esc(d.date.replace(/-/g, '.')) + '</b><span>월요일' + (i === w.length - 1 ? ' · 최신' : '') + '</span></div>';
+    h += '<div class="t-sub">' + slISOWeek(d.date) + ' 주차 · 좌우 이중축</div>';
+    var pl = null; for (var k = i - 1; k >= 0; k--) { if (w[k].price) { pl = w[k].price; break; } }
+    if (d.price) {
+      h += '<div class="t-r"><i style="background:' + SJ_C.seoul + '"></i><span>서울 전세 변동률</span><b>' + sjPct(d.price.seoul) + '</b></div>';
+      if (SJ.cmp === 'all') {
+        h += '<div class="t-r"><i style="background:' + SJ_C.capital + '"></i><span>수도권</span><b>' + sjPct(d.price.capital) + '</b></div>';
+        h += '<div class="t-r"><i style="background:' + SJ_C.nation + '"></i><span>전국</span><b>' + sjPct(d.price.nationwide) + '</b></div>';
+      }
+      if (pl) {
+        var df = d.price.seoul - pl.seoul;
+        h += '<div class="t-d">전주 ' + sjPct(pl.seoul) + ' → <em class="' + sjDir(df) + '">' + sjPp(df) + '</em></div>';
+      } else h += '<div class="t-d">전주 비교 없음</div>';
+    } else {
+      h += '<div class="t-r"><i style="background:' + SJ_C.seoul + '"></i><span>서울 전세 변동률</span><b>공표값 없음</b></div>';
+    }
+    var ll = null; for (var j = i - 1; j >= 0; j--) { if (w[j].list) { ll = w[j].list; break; } }
+    if (d.list) {
+      h += '<div class="t-r t-list"><i style="background:' + SJ_C.list + '"></i><span>전세 매물</span><b>' + sjNum(d.list.avg) + '건</b></div>';
+      if (ll) {
+        var ld = d.list.avg - ll.avg, pc = ll.avg ? ld / ll.avg * 100 : 0;
+        h += '<div class="t-d">전주 ' + sjNum(ll.avg) + '건 → <em class="' + sjDir(ld) + '">' + (ld === 0 ? '보합' : (slArrow(ld) + ' ' + sjNum(Math.abs(ld)) + '건 (' + (pc > 0 ? '+' : (pc < 0 ? '−' : '')) + Math.abs(pc).toFixed(1) + '%)')) + '</em>' + (d.list.n < 7 ? ' · ' + d.list.n + '일 집계' : '') + '</div>';
+      } else h += '<div class="t-d">전주 비교 없음</div>';
+    } else {
+      h += '<div class="t-r t-list"><i style="background:' + SJ_C.list + '"></i><span>전세 매물</span><b>집계 없음</b></div>';
+    }
     tip.innerHTML = h; tip.hidden = false; return true;
   }
-  function sjDrawRate(){
-    var box = $('#sjRateBox'), svg = $('#sjRateSvg'); if (!box || !svg) return;
-    var w = sjRangePrice(), n = w.length; if (!n) { svg.innerHTML = ''; return; }
+  function sjDrawDual(){
+    var box = $('#sjBox'), svg = $('#sjSvg'); if (!box || !svg) return;
+    var w = sjAllWeeks(), n = w.length; if (!n) { svg.innerHTML = ''; return; }
     var W = Math.round(box.clientWidth || 0); if (W < 80) return;
-    var wide = W >= 600, H = wide ? 300 : 236;
+    var wide = W >= 600, H = wide ? 320 : 258;
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
     svg.setAttribute('width', W); svg.setAttribute('height', H);
-    svg.setAttribute('aria-label', '서울 주간 아파트 전세가격지수 변동률 ' + SJ_RANGE_TXT[SJ.range] + ' 그래프');
-    var L = wide ? 60 : 46, R = wide ? 16 : 10, T = wide ? 46 : 38, B = wide ? 30 : 22;
+    svg.setAttribute('aria-label', '서울 주간 아파트 전세가격지수 변동률과 전세 매물 건수 ' + SJ_RANGE_TXT[SJ.range] + ' 좌우 이중축 통합 그래프');
+    var L = wide ? 60 : 46, R = wide ? 66 : 54, T = wide ? 54 : 58, B = wide ? 30 : 22;
     var pL = L, pR = W - R, pT = T, pB = H - B, pW = pR - pL, pH = pB - pT;
-    var vals = w.map(function (x) { return x.seoul; });
-    var minV = Math.min.apply(null, vals), maxV = Math.max.apply(null, vals);
-    var minIdx = vals.indexOf(minV), maxIdx = vals.indexOf(maxV);
-    var sc = sjPctScale(minV, maxV);
-    var yv = function (v) { return pB - (v - sc.lo) / (sc.hi - sc.lo) * pH; };
+
+    var pv = [], lv = [];
+    w.forEach(function (x) {
+      if (x.price && x.price.seoul != null && isFinite(+x.price.seoul)) pv.push(+x.price.seoul);
+      if (x.list && x.list.avg != null && isFinite(+x.list.avg)) lv.push(+x.list.avg);
+    });
+    if (!pv.length) { svg.innerHTML = ''; return; }
+    var hasList = lv.length > 0;
+    var pMin = Math.min.apply(null, pv), pMax = Math.max.apply(null, pv);
+    var scP = sjPctScale(pMin, pMax);
+    var scL = hasList ? sjCountScale(Math.min.apply(null, lv), Math.max.apply(null, lv)) : null;
+    var yP = function (v) { return pB - (v - scP.lo) / (scP.hi - scP.lo) * pH; };
+    var yL = function (v) { return scL ? pB - (v - scL.lo) / (scL.hi - scL.lo) * pH : pB; };
     var a = slDN(w[0].date), b = slDN(w[n - 1].date), span = Math.max(1, b - a);
     var cx = function (i) { return pL + 1 + (slDN(w[i].date) - a) / span * (pR - pL - 2); };
-    var fsAx = wide ? 12 : 10, fsLab = wide ? 13.5 : 9.2, fsVal = wide ? 15.5 : 10.5;
-    var dec = sc.st < 0.1 ? 2 : (sc.st < 1 ? 1 : 0);
+    var fsAx = wide ? 12 : 10, fsSmall = wide ? 12 : 9.4, fsVal = wide ? 16 : 11.4;
+    var dec = scP.st < 0.1 ? 2 : (scP.st < 1 ? 1 : 0);
     var s = '', defs = '';
 
-    for (var k = 0; k <= sc.cnt; k++) {
-      var v = sc.lo + k * sc.st; if (Math.abs(v) < 1e-9) v = 0;
-      var yy = yv(v), zero = Math.abs(v) < 1e-9;
+    /* 왼쪽 축 (%) 눈금 + 가로 그리드 */
+    for (var k = 0; k <= scP.cnt; k++) {
+      var v = scP.lo + k * scP.st; if (Math.abs(v) < 1e-9) v = 0;
+      var yy = yP(v), zero = Math.abs(v) < 1e-9;
       if (zero) s += '<line x1="' + pL + '" y1="' + yy.toFixed(1) + '" x2="' + pR + '" y2="' + yy.toFixed(1) + '" stroke="#1B365D" stroke-width="1.3" stroke-dasharray="5 4" opacity=".45"/>';
-      else s += '<line x1="' + pL + '" y1="' + yy.toFixed(1) + '" x2="' + pR + '" y2="' + yy.toFixed(1) + '" stroke="' + (k === 0 ? '#D9D2C4' : '#EAE5DC') + '" stroke-width="1"/>';
-      s += '<text x="' + (pL - 5) + '" y="' + (yy + (wide ? 4.2 : 3.4)).toFixed(1) + '" text-anchor="end" font-size="' + fsAx + '" font-weight="' + (zero ? 900 : 700) + '" fill="' + (zero ? '#1B365D' : '#8C8371') + '">' + sjTick(v, dec) + '</text>';
+      else s += '<line x1="' + pL + '" y1="' + yy.toFixed(1) + '" x2="' + pR + '" y2="' + yy.toFixed(1) + '" stroke="' + (k === 0 ? '#DDD6C8' : '#ECE7DE') + '" stroke-width="1"/>';
+      s += '<text x="' + (pL - 5) + '" y="' + (yy + (wide ? 4.2 : 3.4)).toFixed(1) + '" text-anchor="end" font-size="' + fsAx + '" font-weight="' + (zero ? 900 : 800) + '" fill="#1B365D"' + (zero ? '' : ' fill-opacity=".86"') + '>' + sjTick(v, dec) + '</text>';
+    }
+    /* 좌·우 세로축 기준선 */
+    s += '<line x1="' + pL + '" y1="' + pT + '" x2="' + pL + '" y2="' + pB + '" stroke="#1B365D" stroke-width="1" opacity=".22"/>';
+    s += '<line x1="' + pR + '" y1="' + pT + '" x2="' + pR + '" y2="' + pB + '" stroke="#2F8583" stroke-width="1" opacity=".28"/>';
+    /* 오른쪽 축 (건) 눈금 — 색은 티얼 */
+    if (scL) {
+      for (var q = 0; q <= scL.cnt; q++) {
+        var lvq = scL.lo + q * scL.st, yq = yL(lvq);
+        s += '<line x1="' + pR + '" y1="' + yq.toFixed(1) + '" x2="' + (pR + 3.5) + '" y2="' + yq.toFixed(1) + '" stroke="#2F8583" stroke-width="1.3" opacity=".7"/>';
+        s += '<text x="' + (pR + 6) + '" y="' + (yq + (wide ? 4.2 : 3.4)).toFixed(1) + '" text-anchor="start" font-size="' + fsAx + '" font-weight="800" fill="#2F8583">' + sjNum(lvq) + '</text>';
+      }
     }
 
-    var line = '', x0 = cx(0), x1 = cx(n - 1);
-    for (var i = 0; i < n; i++) line += (i ? ' L' : 'M') + cx(i).toFixed(1) + ' ' + yv(w[i].seoul).toFixed(1);
-    var yZero = yv(0);
-    defs += '<linearGradient id="sjRateGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1B365D" stop-opacity="0.18"/><stop offset="100%" stop-color="#1B365D" stop-opacity="0.01"/></linearGradient>';
-    if (n > 1) s += '<path d="' + line + ' L' + x1.toFixed(1) + ' ' + yZero.toFixed(1) + ' L' + x0.toFixed(1) + ' ' + yZero.toFixed(1) + ' Z" fill="url(#sjRateGrad)"/>';
+    /* 선로 만들기 (값이 없는 주차는 건너뛰고 이어 그림) */
+    var buildPath = function (key) {
+      var d = '', started = false;
+      for (var i = 0; i < n; i++) {
+        var it = w[i], val = null;
+        if (key === 'price') val = (it.price && isFinite(+it.price.seoul)) ? +it.price.seoul : null;
+        else val = (it.list && isFinite(+it.list.avg)) ? +it.list.avg : null;
+        if (val == null) continue;
+        var yv = key === 'price' ? yP(val) : yL(val);
+        d += (started ? ' L' : 'M') + cx(i).toFixed(1) + ' ' + yv.toFixed(1);
+        started = true;
+      }
+      return d;
+    };
+    var dPrice = buildPath('price'), dList = hasList ? buildPath('list') : '';
+    var firstIdx = -1, lastIdx = -1, lfIdx = -1, llIdx = -1;
+    for (var i1 = 0; i1 < n; i1++) {
+      if (w[i1].price && isFinite(+w[i1].price.seoul)) { if (firstIdx < 0) firstIdx = i1; lastIdx = i1; }
+      if (w[i1].list && isFinite(+w[i1].list.avg)) { if (lfIdx < 0) lfIdx = i1; llIdx = i1; }
+    }
+    defs += '<linearGradient id="sjDualGradP" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1B365D" stop-opacity="0.09"/><stop offset="100%" stop-color="#1B365D" stop-opacity="0.01"/></linearGradient>';
+    defs += '<linearGradient id="sjDualGradL" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2F8583" stop-opacity="0.05"/><stop offset="100%" stop-color="#2F8583" stop-opacity="0"/></linearGradient>';
+
+    /* 아주 옅은 영역 채우기 */
+    var yZero = yP(0);
+    if (n > 1 && firstIdx >= 0 && lastIdx > firstIdx) {
+      s += '<path d="' + dPrice + ' L' + cx(lastIdx).toFixed(1) + ' ' + yZero.toFixed(1) + ' L' + cx(firstIdx).toFixed(1) + ' ' + yZero.toFixed(1) + ' Z" fill="url(#sjDualGradP)"/>';
+    }
+    if (hasList && n > 1 && lfIdx >= 0 && llIdx > lfIdx) {
+      s += '<path d="' + dList + ' L' + cx(llIdx).toFixed(1) + ' ' + pB.toFixed(1) + ' L' + cx(lfIdx).toFixed(1) + ' ' + pB.toFixed(1) + ' Z" fill="url(#sjDualGradL)"/>';
+    }
+
+    /* 비교 모드: 수도권·전국 (%) */
     if (SJ.cmp === 'all') {
       [['capital', SJ_C.capital], ['nationwide', SJ_C.nation]].forEach(function (kv) {
-        var key = kv[0], col = kv[1], d = '';
+        var key = kv[0], col = kv[1], dd = '', started = false;
         for (var j = 0; j < n; j++) {
-          var vv = w[j][key]; if (vv == null) { d = ''; continue; }
-          d += (d ? ' L' : 'M') + cx(j).toFixed(1) + ' ' + yv(vv).toFixed(1);
+          var vv = w[j].price ? w[j].price[key] : null;
+          if (vv == null || !isFinite(+vv)) continue;
+          dd += (started ? ' L' : 'M') + cx(j).toFixed(1) + ' ' + yP(+vv).toFixed(1);
+          started = true;
         }
-        if (d) s += '<path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="' + (wide ? 2.2 : 1.8) + '" stroke-linejoin="round" stroke-linecap="round"/>';
+        if (dd) s += '<path d="' + dd + '" fill="none" stroke="' + col + '" stroke-width="' + (wide ? 2.0 : 1.6) + '" stroke-linejoin="round" stroke-linecap="round"/>';
       });
     }
-    s += '<path d="' + line + '" fill="none" stroke="#1B365D" stroke-width="' + (wide ? 3 : 2.2) + '" stroke-linejoin="round" stroke-linecap="round"/>';
-    if (n <= 30) w.forEach(function (x, j) { s += '<circle cx="' + cx(j).toFixed(1) + '" cy="' + yv(x.seoul).toFixed(1) + '" r="' + (wide ? 3.6 : 2.7) + '" fill="#FFFFFF" stroke="#1B365D" stroke-width="1.6"/>'; });
 
-    if (SJ.hoverRate >= 0 && SJ.hoverRate < n) {
-      var hi = SJ.hoverRate, hx = cx(hi);
+    /* 오른쪽 축: 전세 매물 건수 — 티얼 실선 (비교 모드에서는 옅은 점선) */
+    if (hasList) {
+      if (SJ.cmp === 'all') s += '<path d="' + dList + '" fill="none" stroke="' + SJ_C.listSoft + '" stroke-width="' + (wide ? 2.0 : 1.8) + '" stroke-dasharray="5 4" stroke-linejoin="round" stroke-linecap="round" opacity=".9"/>';
+      else s += '<path d="' + dList + '" fill="none" stroke="' + SJ_C.list + '" stroke-width="' + (wide ? 2.5 : 2.1) + '" stroke-linejoin="round" stroke-linecap="round"/>';
+    }
+    /* 왼쪽 축: 전세가격지수 변동률 — 딥네이비 굵은 실선 */
+    s += '<path d="' + dPrice + '" fill="none" stroke="#1B365D" stroke-width="' + (wide ? 2.9 : 2.4) + '" stroke-linejoin="round" stroke-linecap="round"/>';
+
+    if (n <= 30) w.forEach(function (x, j) {
+      if (x.list && hasList) s += '<circle cx="' + cx(j).toFixed(1) + '" cy="' + yL(+x.list.avg).toFixed(1) + '" r="' + (wide ? 3.4 : 2.6) + '" fill="#FFFDF8" stroke="#2F8583" stroke-width="1.6"/>';
+      if (x.price) s += '<circle cx="' + cx(j).toFixed(1) + '" cy="' + yP(+x.price.seoul).toFixed(1) + '" r="' + (wide ? 3.6 : 2.7) + '" fill="#FFFDF8" stroke="#1B365D" stroke-width="1.6"/>';
+    });
+
+    /* 터치·호버: 세로 기준선 + 두 선의 점을 함께 강조 */
+    if (SJ.hover >= 0 && SJ.hover < n) {
+      var hi = SJ.hover, hx = cx(hi);
       s += '<line x1="' + hx.toFixed(1) + '" y1="' + pT + '" x2="' + hx.toFixed(1) + '" y2="' + pB + '" stroke="#1B365D" stroke-width="1.1" stroke-dasharray="3 3" opacity=".5"/>';
-      if (SJ.cmp === 'all') {
+      if (SJ.cmp === 'all' && w[hi].price) {
         [['capital', SJ_C.capital], ['nationwide', SJ_C.nation]].forEach(function (kv) {
-          var vv = w[hi][kv[0]]; if (vv == null) return;
-          s += '<circle cx="' + hx.toFixed(1) + '" cy="' + yv(vv).toFixed(1) + '" r="' + (wide ? 4.6 : 3.8) + '" fill="' + kv[1] + '" stroke="#FFFDF8" stroke-width="1.8"/>';
+          var vv = w[hi].price[kv[0]]; if (vv == null || !isFinite(+vv)) return;
+          s += '<circle cx="' + hx.toFixed(1) + '" cy="' + yP(+vv).toFixed(1) + '" r="' + (wide ? 4.4 : 3.6) + '" fill="' + kv[1] + '" stroke="#FFFDF8" stroke-width="1.8"/>';
         });
       }
-      s += '<circle cx="' + hx.toFixed(1) + '" cy="' + yv(w[hi].seoul).toFixed(1) + '" r="' + (wide ? 6 : 4.8) + '" fill="#1B365D" stroke="#FFFDF8" stroke-width="2"/>';
+      if (w[hi].list && hasList) s += '<circle cx="' + hx.toFixed(1) + '" cy="' + yL(+w[hi].list.avg).toFixed(1) + '" r="' + (wide ? 5.4 : 4.5) + '" fill="' + SJ_C.list + '" stroke="#FFFDF8" stroke-width="2"/>';
+      if (w[hi].price) s += '<circle cx="' + hx.toFixed(1) + '" cy="' + yP(+w[hi].price.seoul).toFixed(1) + '" r="' + (wide ? 5.8 : 4.9) + '" fill="#1B365D" stroke="#FFFDF8" stroke-width="2"/>';
     }
 
     var spanD = n > 1 ? (slDN(w[n - 1].date) - slDN(w[0].date)) : 0;
+    var labDate = function (ds) { return spanD > 200 ? slShortD(ds) : slShort(ds); };
     s += sjAxisLabels(w, cx, pL, pR, H, fsAx, wide, spanD);
 
-    var topY = wide ? 20 : 15;
-    var labTxt = function (ds) { return spanD > 200 ? slShortD(ds) : slShort(ds); };
-    if (n === 1) {
-      s += sjHalo(pR, topY, labTxt(w[0].date) + ' · ' + sjPct(w[0].seoul), 'end', fsVal, '#1B365D', 900, wide ? 5 : 3.2);
-    } else {
-      var sTag = minIdx === 0 ? '최저 ' : (maxIdx === 0 ? '최고 ' : '');
-      var eTag = maxIdx === n - 1 ? '최고 ' : (minIdx === n - 1 ? '최저 ' : '');
-      s += sjHalo(pL, topY, '시작 ' + labTxt(w[0].date) + ' · ' + sTag + sjPct(w[0].seoul), 'start', fsLab, '#6B655B', 800, wide ? 5 : 3.2);
-      s += sjHalo(pR, topY, '최신 ' + labTxt(w[n - 1].date) + ' · ' + eTag + sjPct(w[n - 1].seoul), 'end', fsVal, '#1B365D', 900, wide ? 5 : 3.2);
-      if (maxIdx > 0 && maxIdx < n - 1) {
-        var mx = cx(maxIdx), mw = wide ? 78 : 54, man = 'middle', mtx = mx;
-        if (mx > pR - mw) { man = 'end'; mtx = pR; } else if (mx < pL + mw) { man = 'start'; mtx = pL; }
-        s += sjHalo(mtx, Math.min(pB - 6, yv(maxV) + (wide ? 22 : 17)), '최고 ' + sjPct(maxV) + ' · ' + slShort(w[maxIdx].date), man, fsLab, '#1B365D', 800, wide ? 5 : 3.2);
-      }
-      if (minIdx > 0 && minIdx < n - 1) {
-        var nx = cx(minIdx), nw = wide ? 78 : 54, nan = 'middle', ntx = nx;
-        if (nx > pR - nw) { nan = 'end'; ntx = pR; } else if (nx < pL + nw) { nan = 'start'; ntx = pL; }
-        var ny = yv(minV) > pB - (wide ? 30 : 24) ? yv(minV) - 8 : yv(minV) + (wide ? 20 : 15);
-        s += sjHalo(ntx, Math.max(pT + 12, ny), '최저 ' + sjPct(minV) + ' · ' + slShort(w[minIdx].date), nan, fsLab, '#1565C0', 800, wide ? 5 : 3.2);
+    /* 상단 콜아웃: 왼쪽 = 시작 값(두 축), 오른쪽 = 최신 값(두 축) — 색으로 축 구분 */
+    var topY = wide ? 17 : 14, topY2 = wide ? 35 : 32;
+    if (firstIdx >= 0 && lastIdx >= 0) {
+      var subSize = wide ? 14 : 10.4;
+      var haloW = wide ? 4.5 : 3;
+      if (firstIdx === lastIdx) {
+        s += '<text x="' + pR + '" y="' + topY2 + '" text-anchor="end" font-size="' + fsVal + '" font-weight="900" stroke="#FFFDF8" stroke-width="' + haloW + '" stroke-linejoin="round" paint-order="stroke"><tspan fill="#1B365D">' + labDate(w[firstIdx].date) + ' · ' + sjPct(w[firstIdx].price.seoul) + '</tspan>' + (lfIdx >= 0 ? '<tspan fill="#2F8583" font-size="' + subSize + '"> · ' + sjNum(w[lfIdx].list.avg) + '건</tspan>' : '') + '</text>';
+      } else {
+        s += '<text x="' + pL + '" y="' + topY + '" text-anchor="start" font-size="' + fsSmall + '" font-weight="800" fill="#8C8371">시작 ' + labDate(w[firstIdx].date) + '</text>';
+        s += '<text x="' + pL + '" y="' + topY2 + '" text-anchor="start" font-size="' + fsVal + '" font-weight="900" stroke="#FFFDF8" stroke-width="' + haloW + '" stroke-linejoin="round" paint-order="stroke"><tspan fill="#1B365D">' + sjPct(w[firstIdx].price.seoul) + '</tspan>' + (lfIdx >= 0 ? '<tspan fill="#2F8583" font-size="' + subSize + '"> · ' + sjNum(w[lfIdx].list.avg) + '건</tspan>' : '') + '</text>';
+        s += '<text x="' + pR + '" y="' + topY + '" text-anchor="end" font-size="' + fsSmall + '" font-weight="800" fill="#8C8371">최신 ' + labDate(w[lastIdx].date) + '</text>';
+        s += '<text x="' + pR + '" y="' + topY2 + '" text-anchor="end" font-size="' + fsVal + '" font-weight="900" stroke="#FFFDF8" stroke-width="' + haloW + '" stroke-linejoin="round" paint-order="stroke"><tspan fill="#1B365D">' + sjPct(w[lastIdx].price.seoul) + '</tspan>' + (llIdx >= 0 ? '<tspan fill="#2F8583" font-size="' + subSize + '"> · ' + sjNum(w[llIdx].list.avg) + '건</tspan>' : '') + '</text>';
       }
     }
     svg.innerHTML = '<defs>' + defs + '</defs>' + s;
 
-    var note = $('#sjRateNote');
+    var note = $('#sjNote');
     if (note) {
-      var missInRange = (w[0].date <= '2025-10-06' && w[n - 1].date >= '2025-01-27');
-      note.innerHTML = '세로축 <b>' + sjPct(sc.lo) + '~' + sjPct(sc.hi) + '</b> · 점선 = <b>0.00% 기준선</b> · 라인을 누르거나 마우스를 올리면 그 주의 변동률을 보여 줍니다.' +
-        (missInRange ? ' · 2025년 설(01/27)·추석(10/06) 주차는 R-ONE 공표값이 없어 비어 있습니다.' : '');
+      var gaps = [];
+      w.forEach(function (x) { if (!x.price && x.list) gaps.push(slShort(x.date)); });
+      note.innerHTML = '<b style="color:#1B365D">왼쪽 축(딥네이비) = 전세가격지수 전주 대비 변동률</b> <b>' + sjPct(scP.lo) + '~' + sjPct(scP.hi) + '</b> · <b style="color:#2F8583">오른쪽 축(티얼) = 전세 매물 주 평균</b> <b>' + (scL ? sjNum(scL.lo) + '~' + sjNum(scL.hi) + '건' : '—') + '</b> · 점선 = <b>0.00% 기준선</b> · 라인을 누르거나 마우스를 올리면 두 값을 한 번에 보여 줍니다.' +
+        (SJ.cmp === 'all' ? ' · 비교 모드에서는 전세 매물 선을 옅은 점선으로 유지합니다.' : '') +
+        (gaps.length ? ' · R-ONE 공표값이 없는 주차(' + gaps.join(', ') + ')는 변동률만 비어 있습니다.' : '') +
+        ' · 전세 매물 주별 = 월~일 주 평균(반올림), 마지막 주는 아직 끝나지 않은 일수 평균입니다.';
     }
-    if (SJ.hoverRate >= 0 && SJ.hoverRate < n) {
-      if (sjRateTipFill(SJ.hoverRate)) {
-        var tip = $('#sjRateTip'), rect = svg.getBoundingClientRect();
-        var rw = rect.width || W, px = (cx(SJ.hoverRate) / W) * rw, tw = tip.offsetWidth || 140;
+    if (SJ.hover >= 0 && SJ.hover < n) {
+      if (sjDualTipFill(SJ.hover)) {
+        var tip = $('#sjTip'), rect = svg.getBoundingClientRect();
+        var rw = rect.width || W, px = (cx(SJ.hover) / W) * rw, tw = tip.offsetWidth || 150;
         var left = (px + 12 + tw > rw - 2) ? Math.max(2, px - 12 - tw) : px + 12;
         tip.style.left = Math.round(left) + 'px'; tip.style.top = '2px';
       }
-    } else { var tip0 = $('#sjRateTip'); if (tip0) tip0.hidden = true; }
-  }
-
-  /* ── 아래 그래프: 서울 아파트 전세 매물 건수(주 평균) ── */
-  function sjListLegend(){
-    var leg = $('#sjListLeg'), meta = $('#sjListMeta'); if (!leg) return;
-    var w = sjRangeList(), n = w.length; if (!n) { leg.innerHTML = ''; return; }
-    if (meta) meta.textContent = slShortD(w[0].date) + '~' + slShortD(w[n - 1].date) + ' · ' + n + '주';
-    leg.innerHTML = '<span class="lg line"><i style="background:' + SJ_C.list + '"></i>전세 매물</span><small>주 평균(월~일·반올림) · 아실 일별 실측</small>';
-  }
-  function sjListTipFill(i){
-    var tip = $('#sjListTip'); if (!tip) return false;
-    var w = sjRangeList(), d = w[i]; if (!d) { tip.hidden = true; return false; }
-    var prev = i > 0 ? w[i - 1] : null;
-    var h = '<div class="t-h"><b>' + esc(d.date.replace(/-/g, '.')) + '</b><span>월요일' + (i === w.length - 1 ? ' · 최신' : '') + '</span></div>';
-    h += '<div class="t-sub">' + slISOWeek(d.date) + ' 주차 · 주 평균(' + d.n + '일)</div>';
-    h += '<div class="t-r"><i style="background:' + SJ_C.list + '"></i><span>전세 매물</span><b>' + sjNum(d.avg) + '건</b></div>';
-    if (prev) {
-      var df = d.avg - prev.avg, pc = prev.avg ? df / prev.avg * 100 : 0;
-      h += '<div class="t-d">전주 ' + sjNum(prev.avg) + '건 → <em class="' + sjDir(df) + '">' + (df === 0 ? '보합' : (slArrow(df) + ' ' + sjNum(Math.abs(df)) + '건 (' + (pc > 0 ? '+' : (pc < 0 ? '−' : '')) + Math.abs(pc).toFixed(1) + '%)')) + '</em></div>';
-    } else h += '<div class="t-d">전주 비교 없음</div>';
-    tip.innerHTML = h; tip.hidden = false; return true;
-  }
-  function sjDrawList(){
-    var box = $('#sjListBox'), svg = $('#sjListSvg'); if (!box || !svg) return;
-    var w = sjRangeList(), n = w.length; if (!n) { svg.innerHTML = ''; return; }
-    var W = Math.round(box.clientWidth || 0); if (W < 80) return;
-    var wide = W >= 600, H = wide ? 300 : 236;
-    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-    svg.setAttribute('width', W); svg.setAttribute('height', H);
-    svg.setAttribute('aria-label', '서울 아파트 전세 매물 건수 ' + SJ_RANGE_TXT[SJ.range] + ' 주 평균 그래프');
-    var L = wide ? 68 : 50, R = wide ? 16 : 10, T = wide ? 46 : 38, B = wide ? 30 : 22;
-    var pL = L, pR = W - R, pT = T, pB = H - B, pW = pR - pL, pH = pB - pT;
-    var vals = w.map(function (x) { return x.avg; });
-    var minV = Math.min.apply(null, vals), maxV = Math.max.apply(null, vals);
-    var minIdx = vals.indexOf(minV), maxIdx = vals.indexOf(maxV);
-    var sc = slScale(minV, maxV);
-    var cnt = Math.max(1, Math.round((sc.hi - sc.lo) / sc.st));
-    var yv = function (v) { return pB - (v - sc.lo) / (sc.hi - sc.lo) * pH; };
-    var a = slDN(w[0].date), b = slDN(w[n - 1].date), span = Math.max(1, b - a);
-    var cx = function (i) { return pL + 1 + (slDN(w[i].date) - a) / span * (pR - pL - 2); };
-    var fsAx = wide ? 12 : 10, fsLab = wide ? 13.5 : 8.8, fsVal = wide ? 15.5 : 10.5;
-    var s = '', defs = '';
-    for (var k = 0; k <= cnt; k++) {
-      var v = sc.lo + k * sc.st, yy = yv(v);
-      s += '<line x1="' + pL + '" y1="' + yy.toFixed(1) + '" x2="' + pR + '" y2="' + yy.toFixed(1) + '" stroke="' + (k === 0 ? '#D9D2C4' : '#EAE5DC') + '" stroke-width="1"/>';
-      s += '<text x="' + (pL - 5) + '" y="' + (yy + (wide ? 4.2 : 3.4)).toFixed(1) + '" text-anchor="end" font-size="' + fsAx + '" font-weight="700" fill="#8C8371">' + sjNum(v) + '</text>';
-    }
-    var line = '', x0 = cx(0), x1 = cx(n - 1);
-    for (var i = 0; i < n; i++) line += (i ? ' L' : 'M') + cx(i).toFixed(1) + ' ' + yv(w[i].avg).toFixed(1);
-    defs += '<linearGradient id="sjListGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#67A6A4" stop-opacity="0.30"/><stop offset="100%" stop-color="#67A6A4" stop-opacity="0.02"/></linearGradient>';
-    if (n > 1) s += '<path d="' + line + ' L' + x1.toFixed(1) + ' ' + pB.toFixed(1) + ' L' + x0.toFixed(1) + ' ' + pB.toFixed(1) + ' Z" fill="url(#sjListGrad)"/>';
-    s += '<path d="' + line + '" fill="none" stroke="#67A6A4" stroke-width="' + (wide ? 3 : 2.2) + '" stroke-linejoin="round" stroke-linecap="round"/>';
-    if (n <= 30) w.forEach(function (x, j) { s += '<circle cx="' + cx(j).toFixed(1) + '" cy="' + yv(x.avg).toFixed(1) + '" r="' + (wide ? 3.6 : 2.7) + '" fill="#FFFFFF" stroke="#67A6A4" stroke-width="1.6"/>'; });
-
-    if (SJ.hoverList >= 0 && SJ.hoverList < n) {
-      var hi = SJ.hoverList, hx = cx(hi);
-      s += '<line x1="' + hx.toFixed(1) + '" y1="' + pT + '" x2="' + hx.toFixed(1) + '" y2="' + pB + '" stroke="#1B365D" stroke-width="1.1" stroke-dasharray="3 3" opacity=".5"/>';
-      s += '<circle cx="' + hx.toFixed(1) + '" cy="' + yv(w[hi].avg).toFixed(1) + '" r="' + (wide ? 6 : 4.8) + '" fill="#1B365D" stroke="#FFFDF8" stroke-width="2"/>';
-    }
-
-    var spanD = n > 1 ? (slDN(w[n - 1].date) - slDN(w[0].date)) : 0;
-    s += sjAxisLabels(w, cx, pL, pR, H, fsAx, wide, spanD);
-
-    var topY = wide ? 20 : 15;
-    var labTxt = function (ds) { return spanD > 200 ? slShortD(ds) : slShort(ds); };
-    if (n === 1) {
-      s += sjHalo(pR, topY, labTxt(w[0].date) + ' · ' + sjNum(w[0].avg) + '건', 'end', fsVal, '#1B365D', 900, wide ? 5 : 3.2);
-    } else {
-      var sTag = minIdx === 0 ? '최저 ' : (maxIdx === 0 ? '최고 ' : '');
-      var eTag = maxIdx === n - 1 ? '최고 ' : (minIdx === n - 1 ? '최저 ' : '');
-      s += sjHalo(pL, topY, '시작 ' + labTxt(w[0].date) + ' · ' + sTag + sjNum(w[0].avg) + '건', 'start', fsLab, '#6B655B', 800, wide ? 5 : 3.2);
-      s += sjHalo(pR, topY, '최신 ' + labTxt(w[n - 1].date) + ' · ' + eTag + sjNum(w[n - 1].avg) + '건', 'end', fsVal, '#1B365D', 900, wide ? 5 : 3.2);
-      if (maxIdx > 0 && maxIdx < n - 1) {
-        var mx = cx(maxIdx), mw = wide ? 100 : 70, man = 'middle', mtx = mx;
-        if (mx > pR - mw) { man = 'end'; mtx = pR; } else if (mx < pL + mw) { man = 'start'; mtx = pL; }
-        s += sjHalo(mtx, Math.min(pB - 6, yv(maxV) + (wide ? 22 : 17)), '최고 ' + sjNum(maxV) + '건 · ' + slShort(w[maxIdx].date), man, fsLab, '#1B365D', 800, wide ? 5 : 3.2);
-      }
-      if (minIdx > 0 && minIdx < n - 1) {
-        var nx = cx(minIdx), nw = wide ? 100 : 70, nan = 'middle', ntx = nx;
-        if (nx > pR - nw) { nan = 'end'; ntx = pR; } else if (nx < pL + nw) { nan = 'start'; ntx = pL; }
-        var ny = yv(minV) > pB - (wide ? 30 : 28) ? yv(minV) - 8 : yv(minV) + (wide ? 20 : 17);
-        s += sjHalo(ntx, Math.max(pT + 12, ny), '최저 ' + sjNum(minV) + '건 · ' + slShort(w[minIdx].date), nan, fsLab, '#1565C0', 800, wide ? 5 : 3.2);
-      }
-    }
-    svg.innerHTML = '<defs>' + defs + '</defs>' + s;
-
-    var note = $('#sjListNote');
-    if (note) note.innerHTML = '세로축 <b>' + sjNum(sc.lo) + '~' + sjNum(sc.hi) + '건</b> · 주별 = 월~일 <b>주 평균</b>(반올림 정수) · 아실 원천에 값이 없는 날은 제외 · 마지막 주(12/21~12/24)는 아직 끝나지 않은 4일 평균입니다. 라인을 누르거나 마우스를 올리면 그 주의 건수를 보여 줍니다.';
-    if (SJ.hoverList >= 0 && SJ.hoverList < n) {
-      if (sjListTipFill(SJ.hoverList)) {
-        var tip = $('#sjListTip'), rect = svg.getBoundingClientRect();
-        var rw = rect.width || W, px = (cx(SJ.hoverList) / W) * rw, tw = tip.offsetWidth || 140;
-        var left = (px + 12 + tw > rw - 2) ? Math.max(2, px - 12 - tw) : px + 12;
-        tip.style.left = Math.round(left) + 'px'; tip.style.top = '2px';
-      }
-    } else { var tip0 = $('#sjListTip'); if (tip0) tip0.hidden = true; }
+    } else { var tip0 = $('#sjTip'); if (tip0) tip0.hidden = true; }
   }
 
   /* ── 최근 10주 요약 표 ── */
@@ -2864,10 +2878,9 @@
     }
 
     sjSyncSegs();
-    sjRateLegend(); sjListLegend();
+    sjDualLegend();
     sjTableRender();
-    requestAnimationFrame(sjDrawRate);
-    requestAnimationFrame(sjDrawList);
+    requestAnimationFrame(sjDrawDual);
 
     var foot = $('#sjFoot');
     if (foot) {
@@ -2891,8 +2904,8 @@
       x.classList.toggle('on', on); x.setAttribute('aria-selected', on ? 'true' : 'false');
     });
   }
-  function sjSetRange(r){ if (SJ.range === r) return; SJ.range = r; SJ.all = false; SJ.hoverRate = -1; SJ.hoverList = -1; sjRender(); }
-  function sjSetCmp(c){ if (SJ.cmp === c) return; SJ.cmp = c; SJ.hoverRate = -1; sjRender(); }
+  function sjSetRange(r){ if (SJ.range === r) return; SJ.range = r; SJ.all = false; SJ.hover = -1; sjRender(); }
+  function sjSetCmp(c){ if (SJ.cmp === c) return; SJ.cmp = c; SJ.hover = -1; sjRender(); }
 
   document.querySelectorAll('#sjRangeSeg [data-sj-range]').forEach(function (b) {
     b.addEventListener('click', function () { sjSetRange(b.getAttribute('data-sj-range')); });
@@ -2953,8 +2966,7 @@
       }).observe(box);
     }
   }
-  sjBindChart('#sjRateBox', 'hoverRate', sjRangePrice, sjDrawRate, { L: 46, R: 10, wideL: 60, wideR: 16 });
-  sjBindChart('#sjListBox', 'hoverList', sjRangeList, sjDrawList, { L: 50, R: 10, wideL: 68, wideR: 16 });
+  sjBindChart('#sjBox', 'hover', sjAllWeeks, sjDrawDual, { L: 46, R: 54, wideL: 60, wideR: 66 });
 
   function sjFetchFirst(urls, valid){
     var p = Promise.reject(new Error('none'));
