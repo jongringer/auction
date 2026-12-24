@@ -290,7 +290,7 @@
   .ms-empty{margin:0;padding:16px 10px;text-align:center;font-size:13px;font-weight:700;line-height:1.6;color:#7C7261;word-break:keep-all;font-family:inherit}
 
   /* ── 📊 주간 · 연간 아파트 매매가격 변동률 (2026-12-23 사용자 요청 #55120)
-     · 비서실 #weeklyMap과 같은 데이터(data/weekly-apt.json 835시점)·계산 로직, auction 크림·딥네이비·골드 톤
+     · 비서실 #weeklyMap과 같은 데이터(data/weekly-apt.json 836시점)·계산 로직, auction 크림·딥네이비·골드 톤
      · 연도 드롭다운 + [주간변동률 | 연간변동률] 토글 + 아래 칩 줄(주간=주 날짜 / 연간=연도 칩) + KPI + 지도 */
   .wk-block{max-width:780px;margin:0 auto;border-top:1px solid #EFE3CB;margin-top:12px;padding-top:2px}
   .wk-head{display:flex;flex-direction:column;gap:3px;margin:12px 2px 9px}
@@ -1414,7 +1414,7 @@
     }
     grid.innerHTML = out.length ? out.join('') : '<div class="ms-card ms-span2"><p class="ms-empty">표시할 동향 데이터가 없습니다.</p></div>';
     if (window.mountWeeklyBlock) {
-      /* 첫 화면은 market_summary.json의 최신 주로 바로 그리고(빠른 표시), 이력 835시점은 weekly-map.js가 뒤에서 채운다 */
+      /* 첫 화면은 market_summary.json의 최신 주로 바로 그리고(빠른 표시), 이력 836시점은 weekly-map.js가 뒤에서 채운다 */
       const wm = ms.weeklyMap || null, wi = (ms.weeklyIndex && ms.weeklyIndex.items) || [];
       const pickItem = n => { const it = wi.find(x => x && x.name === n); return it && it.pct != null ? it.pct : null; };
       window.mountWeeklyBlock('weeklyMap', wm && wm.baseDate && wm.values

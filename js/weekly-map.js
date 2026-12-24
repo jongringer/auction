@@ -17,7 +17,7 @@ function weeklyColor(v,scale){
 }
 
 /* ── 주간 · 연간 아파트 매매가격 변동률 (2026-12-23 사용자 요청 #55120)
-   비서실(assist) #weeklyMap과 같은 데이터(data/weekly-apt.json 835시점)·같은 계산 로직을
+   비서실(assist) #weeklyMap과 같은 데이터(data/weekly-apt.json 836시점)·같은 계산 로직을
    auction의 크림·딥네이비·골드 톤으로 옮긴 인터랙티브 블록.
    · 연도 드롭다운 + [주간변동률 | 연간변동률] 토글 + 아래 칩 줄
    · 주간변동률: 그 해의 주 날짜 칩(11/23 · 11/30 · 12/7 …)  ← 연도 선택 시 그 해 주 날짜로 교체
@@ -254,7 +254,7 @@ window.mountWeeklyBlock = function(id, boot){
   if(!el) return;
   WK.el = el;
   if(WK.data && !WK.booted){ wkRender(); return; }
-  /* 첫 화면은 market_summary.json의 최신 주(weeklyMap)로 바로 그리고, 이력(835시점)은 뒤에서 채운다 */
+  /* 첫 화면은 market_summary.json의 최신 주(weeklyMap)로 바로 그리고, 이력(836시점)은 뒤에서 채운다 */
   if(!WK.data && boot && boot.baseDate && boot.values){
     WK.data = wkNormalize({ source: boot.source, weeks: [{ baseDate: boot.baseDate, seoul: boot.seoul, capital: boot.capital, values: boot.values }] });
     WK.year = null; WK.date = null;
