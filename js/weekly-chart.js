@@ -43,7 +43,7 @@
     if (!host) return;
     ensureStyle();
 
-    var WKC = { rng: 'all', mode: 'rate', hoverIdx: -1, z0: 0, z1: 1, weeks: [], loanMap: {} };
+    var WKC = { rng: '1y', mode: 'rate', hoverIdx: -1, z0: 0, z1: 1, weeks: [], loanMap: {} };
 
     function buildLoanMap(auc) {
       var map = {};
@@ -270,10 +270,10 @@
         + '<div class="wk-chart-leg"><span class="s"><i></i>서울</span><span class="c"><i></i>수도권</span><span class="l"><i></i>대출금리</span></div></div>'
         + '<div class="wk-chart-ctrl">'
         + '<div class="wk-chart-rng">'
-        + '<button type="button" data-wkrng="all" class="on">전체</button>'
+        + '<button type="button" data-wkrng="all">전체</button>'
         + '<button type="button" data-wkrng="10y">10년</button>'
         + '<button type="button" data-wkrng="5y">5년</button>'
-        + '<button type="button" data-wkrng="1y">1년</button>'
+        + '<button type="button" data-wkrng="1y" class="on">1년</button>'
         + '</div>'
         + '<div class="wk-chart-mod">'
         + '<button type="button" data-wkcmode="rate" class="on">변동률 %</button>'
