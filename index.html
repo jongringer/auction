@@ -989,21 +989,21 @@
      · 통합 그래프(좌우 이중축, 2026-12-24 사용자 요청 "하나의 그래프에 2개의 선 움직임으로")
        왼쪽 Y축(딥네이비 #1B365D) = data/seoul_jeonse_weekly.json (한국부동산원 R-ONE 주간 전세가격지수 전기대비 변동률 2023-01-02~2026-12-21 · 206주)
        오른쪽 Y축(티얼 #2F8583) = data/seoul_listings_history.json 의 jeonse 일별 실측 → 주 평균(월~일·반올림)
-     · 기간 칩(2023년~ 기본 · 2025년~ · 2026년 · 6개월) 공통 연동 · UI 16번 크림·딥네이비 파스텔 데이터보드 -->
+     · 기간 칩(6개월 기본 · 2023년~ · 2025년~ · 2026년) 공통 연동 · UI 16번 크림·딥네이비 파스텔 데이터보드 -->
 <section class="sj-section" id="seoulJeonse" aria-label="서울 주간 아파트 전세가격지수 변동률과 전세 매물 건수">
   <div class="sj-wrap">
     <div class="sj-hero">
       <span class="sj-pill" id="sjBadge">기준 26/12/21</span>
       <h3 class="sj-h">📈 서울 주간 아파트 전세가격지수 변동률 <span class="sj-h-sub">× 전세 매물 건수</span></h3>
-      <p class="sj-sub" id="sjSub">한국부동산원 R-ONE 주간 전세가격지수 전주 대비 변동률(왼쪽 축) · 전세 매물 건수(오른쪽 축) · 2023년~</p>
+      <p class="sj-sub" id="sjSub">한국부동산원 R-ONE 주간 전세가격지수 전주 대비 변동률(왼쪽 축) · 전세 매물 건수(오른쪽 축) · 최근 6개월</p>
     </div>
 
     <div class="sj-sectitle"><h4>기간 · 보기</h4><span id="sjRangeMeta" class="sj-r">불러오는 중…</span></div>
     <div class="sj-seg sj-range" id="sjRangeSeg" role="tablist" aria-label="두 그래프 공통 기간">
-      <button type="button" role="tab" class="on" aria-selected="true" data-sj-range="y2023">2023년~</button>
+      <button type="button" role="tab" aria-selected="false" data-sj-range="y2023">2023년~</button>
       <button type="button" role="tab" aria-selected="false" data-sj-range="y2025">2025년~</button>
       <button type="button" role="tab" aria-selected="false" data-sj-range="y2026">2026년</button>
-      <button type="button" role="tab" aria-selected="false" data-sj-range="6m">6개월</button>
+      <button type="button" role="tab" class="on" aria-selected="true" data-sj-range="6m">6개월</button>
     </div>
     <div class="sj-seg sj-cmp" id="sjCmpSeg" role="tablist" aria-label="변동률 비교 지역">
       <button type="button" role="tab" class="on" aria-selected="true" data-sj-cmp="seoul">서울만</button>
@@ -2442,11 +2442,11 @@
      · 위 그래프 = data/seoul_jeonse_weekly.json
           한국부동산원 R-ONE 주간 아파트가격 동향조사 · 전세가격지수 전기대비 변동률(%) · 2023-01-02~2026-12-21 (206주)
      · 아래 그래프 = data/seoul_listings_history.json 의 jeonse 일별 실측 → 월~일(ISO 주차) 주 평균(반올림)
-     · 기간 칩(2023년~ 기본 · 2025년~ · 2026년 · 6개월)은 두 그래프 공통 연동 · 비교 토글(서울만 / 서울·수도권·전국)
+     · 기간 칩(6개월 기본 · 2023년~ · 2025년~ · 2026년)은 두 그래프 공통 연동 · 비교 토글(서울만 기본 / 서울·수도권·전국)
      ══════════════════════════════════════════════════════════════════════ */
   var SJ_PRICE_URLS = ['data/seoul_jeonse_weekly.json'];
   var SJ_HIST_URLS = ['data/seoul_listings_history.json'];
-  var SJ = { price: null, hist: null, loaded: false, loading: false, at: 0, all: false, range: 'y2023', cmp: 'seoul', hover: -1 };
+  var SJ = { price: null, hist: null, loaded: false, loading: false, at: 0, all: false, range: '6m', cmp: 'seoul', hover: -1 };
   var SJ_C = { seoul: '#1B365D', list: '#2F8583', listSoft: '#67A6A4', capital: '#6F9BC9', nation: '#C9A04A', gold: '#E6C27A' };
   var SJ_RANGE_TXT = { y2023: '2023년~', y2025: '2025년~', y2026: '2026년', '6m': '최근 6개월' };
 
