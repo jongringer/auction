@@ -442,6 +442,7 @@
   .bg-row .c-name small{font-size:9.5px;font-weight:700;letter-spacing:-.25px;line-height:1.32;color:#6B655B;word-break:keep-all}
   /* 준공 10년 이내(신축급) 연도 — 약한 크림색 실크 배지 (2026-12-22 사용자 요청 #54399) */
   .bg-row .c-name small .bg-yr{white-space:nowrap}
+  .bg-row .c-name .bg-cur{font-size:10px;font-weight:900;letter-spacing:-.3px;color:#EA580C}
   .bg-yr-new{
     display:inline-block;
     padding:0 5px;
@@ -2260,7 +2261,7 @@
      · 피클비서(assist) #aptBargain과 같은 데이터·같은 디자인(UI 스타일 9번 크림·단계형 + 낙폭 블루 램프)
      · 데이터 JSON만 바꾸면 표가 바로 바뀐다 */
   /* 기본 면적 = 전용 84㎡ (33~34평) — 2026-12-22 사용자 요청 "34평이 먼저, 25평은 선택" */
-  const BG = { data: null, loaded: false, loading: false, area: '84' };
+  const BG = { data: null, apts: null, loaded: false, loading: false, area: '84' };
 
   /* 만원(정수) → 통째 문자열: 239000 → '23억 9,000만', 320000 → '32억' */
   function bgWon(man) {
@@ -2315,10 +2316,12 @@
     if (BG.loaded) { bgRender(); return; }
     if (BG.loading) return;
     BG.loading = true;
-    fetch('data/bargain_top20.json?t=' + Date.now(), { cache: 'no-store' })
-      .then(r => { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
-      .then(j => {
-        BG.data = j; BG.loaded = true; BG.loading = false;
+    Promise.all([
+      fetch('data/bargain_top20.json?t=' + Date.now(), { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error('http ' + r.status); return r.json(); }),
+      fetch('data/apartments.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null)
+    ])
+      .then(([j, ap]) => {
+        BG.data = j; BG.apts = ap; BG.loaded = true; BG.loading = false;
         bgRender();
       })
       .catch(() => {
@@ -2326,6 +2329,17 @@
         const el = $('#bgTable');
         if (el) el.innerHTML = '<div class="bg-empty">급매탐색 데이터를 불러오지 못했어요.<br>잠시 후 새로고침해 주세요.</div>';
       });
+  }
+  /* 관심아파트(data/apartments.json 105단지) 현재 호가 — 비서실 주간변동률 복사본과 같은 표시 (2026-12-26 동기화) */
+  const BG_ALIAS = { '은마아파트':'은마', '이편한세상금호파크힐스':'e편한세상금호파크힐스', '극동2':'광장극동2차', '마포래미안푸르지오4단지':'마포래미안푸르지오', '래미안트리베라1단지':'래미안트리베라1차', '흑석리버파크자이':'흑석리버파크자이' };
+  function bgCurrentLow(name) {
+    const apts = (BG.apts && BG.apts.apts) || [];
+    const apt = apts.find(x => x.name === name || x.name === BG_ALIAS[name]);
+    if (!apt) return '';
+    const lo = BG.area === '59' ? 58 : 84, hi = BG.area === '59' ? 61 : 86;
+    let t = (apt.types || []).find(x => { const a = parseFloat(x.a); return a >= lo && a < hi && x.low; });
+    if (!t && name === '은마아파트') t = (apt.types || []).find(x => parseFloat(x.a) >= 76 && parseFloat(x.a) < 77 && x.low);
+    return t ? ('관심아파트 현재 호가 ' + bgWon(t.low) + (t.date ? ' · ' + t.date : '')) : '';
   }
   function bgRender() {
     const d = BG.data || {};
@@ -2383,7 +2397,7 @@
           if (r.lastTrade != null) tip += ' · 최근 실거래 ' + bgWon(r.lastTrade) + (r.lastTradeYm ? ' (' + r.lastTradeYm + ')' : '');
           html += '<div class="bg-row lv' + lv + (rank <= 3 ? ' top3' : '') + '" title="' + tip + '">' +
             '<span class="c-rank"><i class="bg-rank' + rc + '">' + rank + '</i></span>' +
-            '<span class="c-name"><b>' + esc(r.name || '') + '</b><small>' + metaHtml + '</small></span>' +
+            '<span class="c-name"><b>' + esc(r.name || '') + '</b><small>' + metaHtml + '</small>' + (bgCurrentLow(r.name) ? '<span class="bg-cur">' + esc(bgCurrentLow(r.name)) + '</span>' : '') + '</span>' +
             '<span class="c-low">' + bgPriceHtml(r.low) + '</span>' +
             '<span class="c-trade">' + bgPriceHtml(r.trade) + '</span>' +
             '<span class="c-drop"><b>' + esc(bgPct(r.dropPct)) + '</b>' + (peak ? '<small>' + esc(peak) + '</small>' : '') + '</span>' +
