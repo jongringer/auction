@@ -1,10 +1,11 @@
 <!DOCTYPE html>
+<!-- auction page v6 · 2026-12-27 · 상단 도구 버튼에 「🎯 다트 지도」(asset-monitor/seoul-apt-dart.html · 새 창) 추가 -->
 <!-- auction page v5 · 2026-12-23 · 「📊 서울 일별 매물 건수 (매매 · 전세 · 월세)」 — 매물 · 호가 · 실거래가 동향 바로 아래(ms 카드 스타일)로 이동 — 표/핵심 지표는 data/seoul_listings_daily.json(2026-12-01~), 추이 그래프는 data/seoul_listings_history.json(2023-01-01~ 실측 전수) · 집계 단위(일별/주별/월별) × 기간(12월~/6개월/1년/전체 23년~) -->
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🏢 수도권 아파트 경매 통계</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🏢%3C/text%3E%3C/svg%3E"><script src="js/weekly-map.js?v=20261227a"></script><script src="js/weekly-chart.js?v=20261224a"></script>
+<title>🏢 수도권 아파트 경매 통계</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🏢%3C/text%3E%3C/svg%3E"><script src="js/weekly-map.js?v=20261227b"></script><script src="js/weekly-chart.js?v=20261224a"></script>
 <style>
   @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
   :root{
@@ -73,18 +74,20 @@
   .apa-ds-td .dd.eq{background:#EFECE4;color:#6E685C}
   .apa-ds-td .dd.na{background:transparent;color:#9A917F}
 
-  .auc-tools{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0 2px}
+  .auc-tools{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:10px 0 2px}
   .auc-tool{
     height:46px;border-radius:13px;border:1px solid #E1D4B6;background:#FFFDF8;
     color:#8A6A22;font:inherit;font-size:12.5px;font-weight:900;cursor:pointer;
     letter-spacing:-0.3px;-webkit-tap-highlight-color:transparent;
     transition:background-color .15s ease,border-color .15s ease,color .15s ease,transform .1s ease;
   }
+  a.auc-tool{display:flex;align-items:center;justify-content:center;gap:3px;padding:0 4px;text-decoration:none;white-space:nowrap}
   .auc-tool:hover{background:#F5EAD0;border-color:#D2BD8E;color:#5E4511}
   .auc-tool:active{background:#1B365D;border-color:#16304F;color:#FFF8E6;transform:scale(.985)}
   .auc-tool.main{background:#1B365D;border-color:#16304F;color:#FFF8E6}
   .auc-tool.main:hover{background:#244778;border-color:#1B365D;color:#FFF8E6}
   .auc-tool.main:active{background:#122744;border-color:#0E1E36;color:#FFF8E6;transform:scale(.985)}
+  .auc-tool-dart{color:#1B365D;border-color:#D5C294;background:linear-gradient(180deg,#FFFDF8,#FCF4DF)}
 
   .apt-chart{
     margin:10px 0 2px;background:#FAF7EE;border:1px solid #EFE4CC;border-radius:18px;
@@ -877,6 +880,7 @@
   <div class="auc-tools">
     <button class="auc-tool" id="apcTable" type="button">📊 월간변동</button>
     <button class="auc-tool" id="apcDaily" type="button">📈 일간변동</button>
+    <a class="auc-tool auc-tool-dart" id="aucDartMap" href="https://jongringer.github.io/asset-monitor/seoul-apt-dart.html" target="_blank" rel="noopener" aria-label="서울 25구 아파트 다트 지도 새 창으로 열기">🎯 다트 지도</a>
   </div>
 
   <section class="apt-chart" id="aptChartCard" aria-label="수도권 아파트 경매 진행건수와 금리 추이">
