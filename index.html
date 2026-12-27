@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- auction page v6 · 2026-12-27 · 상단 도구 버튼에 「🎯 다트 지도」(asset-monitor/seoul-apt-dart.html · 새 창) 추가 -->
+<!-- auction page v7 · 2026-12-27 · 「🎯 다트 지도」를 상단 도구에서 주간·연간 변동률 토글 옆(연간변동률 옆, 매매가 변동률 지도 위)으로 이동 -->
 <!-- auction page v5 · 2026-12-23 · 「📊 서울 일별 매물 건수 (매매 · 전세 · 월세)」 — 매물 · 호가 · 실거래가 동향 바로 아래(ms 카드 스타일)로 이동 — 표/핵심 지표는 data/seoul_listings_daily.json(2026-12-01~), 추이 그래프는 data/seoul_listings_history.json(2023-01-01~ 실측 전수) · 집계 단위(일별/주별/월별) × 기간(12월~/6개월/1년/전체 23년~) -->
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🏢 수도권 아파트 경매 통계</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🏢%3C/text%3E%3C/svg%3E"><script src="js/weekly-map.js?v=20261227b"></script><script src="js/weekly-chart.js?v=20261224a"></script>
+<title>🏢 수도권 아파트 경매 통계</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🏢%3C/text%3E%3C/svg%3E"><script src="js/weekly-map.js?v=20261227c"></script><script src="js/weekly-chart.js?v=20261224a"></script>
 <style>
   @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
   :root{
@@ -74,7 +74,7 @@
   .apa-ds-td .dd.eq{background:#EFECE4;color:#6E685C}
   .apa-ds-td .dd.na{background:transparent;color:#9A917F}
 
-  .auc-tools{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:10px 0 2px}
+  .auc-tools{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin:10px 0 2px}
   .auc-tool{
     height:46px;border-radius:13px;border:1px solid #E1D4B6;background:#FFFDF8;
     color:#8A6A22;font:inherit;font-size:12.5px;font-weight:900;cursor:pointer;
@@ -87,7 +87,6 @@
   .auc-tool.main{background:#1B365D;border-color:#16304F;color:#FFF8E6}
   .auc-tool.main:hover{background:#244778;border-color:#1B365D;color:#FFF8E6}
   .auc-tool.main:active{background:#122744;border-color:#0E1E36;color:#FFF8E6;transform:scale(.985)}
-  .auc-tool-dart{color:#1B365D;border-color:#D5C294;background:linear-gradient(180deg,#FFFDF8,#FCF4DF)}
 
   .apt-chart{
     margin:10px 0 2px;background:#FAF7EE;border:1px solid #EFE4CC;border-radius:18px;
@@ -307,6 +306,10 @@
   .wk-seg button{border:0;background:transparent;color:#7C7362;font-family:inherit;font-size:13.5px;font-weight:800;padding:7px 12px;border-radius:9px;cursor:pointer;white-space:nowrap}
   .wk-seg button.on{background:linear-gradient(180deg,#F8E9C6,#F2DCAC);color:#1B365D;font-weight:900;box-shadow:0 2px 8px rgba(160,128,70,.22),inset 0 0 0 1px #D8BC7E}
   .wk-seg button:disabled{opacity:.45;cursor:default}
+  .wk-dart{display:inline-flex;align-items:center;gap:3px;height:38px;padding:0 13px;border-radius:12px;border:1px solid #D5C294;background:linear-gradient(180deg,#FFFDF8,#FCF4DF);color:#1B365D;font-size:13.5px;font-weight:900;text-decoration:none;white-space:nowrap;box-shadow:0 3px 8px rgba(150,130,95,.14);-webkit-tap-highlight-color:transparent}
+  .wk-dart:hover{background:#F5EAD0;border-color:#D2BD8E}
+  .wk-dart:active{background:#1B365D;color:#FFF8E6;transform:scale(.985)}
+  @media (max-width:480px){.wk-controls{flex-wrap:nowrap;gap:6px}.wk-year{font-size:13px;padding:8px 24px 8px 10px;background-position:right 8px center}.wk-seg button{font-size:12.5px;padding:7px 7px}.wk-dart{height:36px;padding:0 9px;font-size:12.5px}}
   .wk-chips{display:flex;gap:7px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom;overscroll-behavior:contain}
   .wk-chips::-webkit-scrollbar{display:none}
   .wk-chip{flex:0 0 auto;border:1px solid #E6DAC2;background:#FFFDF9;color:#6B6557;font-family:inherit;font-size:13.5px;font-weight:800;padding:7px 13px;border-radius:999px;cursor:pointer;box-shadow:0 2px 5px rgba(150,130,95,.08);font-variant-numeric:tabular-nums}
@@ -880,7 +883,6 @@
   <div class="auc-tools">
     <button class="auc-tool" id="apcTable" type="button">📊 월간변동</button>
     <button class="auc-tool" id="apcDaily" type="button">📈 일간변동</button>
-    <a class="auc-tool auc-tool-dart" id="aucDartMap" href="https://jongringer.github.io/asset-monitor/seoul-apt-dart.html" target="_blank" rel="noopener" aria-label="서울 25구 아파트 다트 지도 새 창으로 열기">🎯 다트 지도</a>
   </div>
 
   <section class="apt-chart" id="aptChartCard" aria-label="수도권 아파트 경매 진행건수와 금리 추이">

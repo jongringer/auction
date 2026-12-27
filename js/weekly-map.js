@@ -198,7 +198,9 @@ function wkRender(){
     + '<div class="wk-seg" role="tablist" aria-label="변동률 구간">'
     + '<button type="button" role="tab" data-wkmode="weekly" aria-selected="' + (!isAnnual) + '" class="' + (!isAnnual ? 'on' : '') + '">주간변동률</button>'
     + '<button type="button" role="tab" data-wkmode="annual" aria-selected="' + isAnnual + '" class="' + (isAnnual ? 'on' : '') + '"' + (WK.booted ? ' disabled title="불러오는 중"' : '') + '>연간변동률</button>'
-    + '</div></div>'
+    + '</div>'
+    + '<a class="wk-dart" id="aucDartMap" href="https://jongringer.github.io/asset-monitor/seoul-apt-dart.html" target="_blank" rel="noopener" aria-label="서울 25구 아파트 다트 지도 새 창으로 열기">🎯 다트 지도</a>'
+    + '</div>'
     + '<div class="wk-chips" id="wkChips" role="tablist" aria-label="' + (isAnnual ? '연도 선택' : '기준 주 선택') + '">' + chips + '</div>'
     + (entry
       ? '<div class="wk-cards">'
