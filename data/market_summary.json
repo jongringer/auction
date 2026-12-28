@@ -108,9 +108,9 @@
         "district": "서초구",
         "dong": "반포동",
         "area": 85,
-        "price": "47.35억",
-        "pct": -15.4,
-        "listings": 274
+        "price": "47억",
+        "pct": -16.1,
+        "listings": 271
       },
       {
         "name": "아크로리버파크",
@@ -128,7 +128,7 @@
         "area": 85,
         "price": "21.2억",
         "pct": -5.8,
-        "listings": 31
+        "listings": 34
       }
     ]
   },
