@@ -42,6 +42,32 @@ def parse_count_from_text(text: str) -> int | None:
     return None
 
 
+def _fetch_region_count(page, key: str, url: str, retries: int = 2) -> int:
+    """단일 지역 페이지에서 진행 건수를 수집합니다. 렌더링 대기 후 실패 시 재시도합니다."""
+    last_err = None
+    for attempt in range(retries + 1):
+        try:
+            page.goto(url, wait_until="domcontentloaded", timeout=30000)
+            try:
+                page.wait_for_function(
+                    "() => /(총|검색결과|진행\\s*물건|아파트\\s*경매)\\s*[0-9,]+\\s*건/.test(document.body?.innerText || '')",
+                    timeout=10000,
+                )
+            except Exception:
+                # 특정 접두어가 없는 경우 일반 패턴 파싱을 위해 짧게 추가 대기
+                page.wait_for_timeout(2000)
+            body_text = page.inner_text("body")
+            val = parse_count_from_text(body_text)
+            if val is not None:
+                return val
+            last_err = RuntimeError(f"{key} 페이지에서 건수를 찾지 못했습니다.")
+        except Exception as exc:
+            last_err = exc
+        if attempt < retries:
+            page.wait_for_timeout(1500)
+    raise RuntimeError(f"{key} 수집 실패: {last_err}") from last_err
+
+
 def fetch_counts_playwright() -> dict[str, int]:
     """Playwright(실제 Chromium)를 이용해 Cloudflare를 통과해 AUCT 건수를 수집합니다."""
     try:
@@ -54,21 +80,18 @@ def fetch_counts_playwright() -> dict[str, int]:
     counts = {}
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
-        context = browser.new_context(
-            user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            locale="ko-KR",
-        )
-        page = context.new_page()
-        for key, url in REGIONS.items():
-            page.goto(url, wait_until="domcontentloaded", timeout=30000)
-            page.wait_for_timeout(2000)
-            body_text = page.inner_text("body")
-            val = parse_count_from_text(body_text)
-            if val is None:
-                raise RuntimeError(f"{key} 페이지에서 건수를 찾지 못했습니다.")
-            counts[key] = val
-            print(f"[AUCT] {key}: {val:,}건")
-        browser.close()
+        try:
+            context = browser.new_context(
+                user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+                locale="ko-KR",
+            )
+            page = context.new_page()
+            for key, url in REGIONS.items():
+                val = _fetch_region_count(page, key, url)
+                counts[key] = val
+                print(f"[AUCT] {key}: {val:,}건")
+        finally:
+            browser.close()
     return counts
 
 
@@ -84,9 +107,30 @@ def idx_to_ym(start_ym: str, idx: int) -> str:
     return f"{total_m // 12:04d}-{(total_m % 12) + 1:02d}"
 
 
+def _sync_monthly_series(series: dict, current_ym: str, month_avg: int, base_rate: float, loan_rate: float) -> tuple[str, list[int], list[float], list[float]]:
+    """monthlyHistory / history 블록을 당월 평균 및 금리로 동기화합니다."""
+    start_ym = series.get("from", "2006-01")
+    counts = series["counts"]
+    bases = series["baseRates"]
+    loans = series["loanRates"]
+
+    target_idx = months_between(start_ym, current_ym)
+    while len(counts) <= target_idx:
+        counts.append(month_avg)
+        bases.append(base_rate if base_rate is not None else (bases[-1] if bases else 3.25))
+        loans.append(loan_rate if loan_rate is not None else (loans[-1] if loans else 4.80))
+
+    counts[target_idx] = month_avg
+    bases[target_idx] = base_rate if base_rate is not None else bases[target_idx]
+    loans[target_idx] = loan_rate if loan_rate is not None else loans[target_idx]
+    series["to"] = current_ym
+    return start_ym, counts, bases, loans
+
+
 def update_data(seoul: int, gyeonggi: int, incheon: int, base_rate: float | None = None, loan_rate: float | None = None):
     kst = datetime.timezone(datetime.timedelta(hours=9))
-    today_str = datetime.datetime.now(kst).strftime("%Y-%m-%d")
+    now_kst = datetime.datetime.now(kst)
+    today_str = now_kst.strftime("%Y-%m-%d")
     current_ym = today_str[:7]
     total = seoul + gyeonggi + incheon
 
@@ -108,6 +152,9 @@ def update_data(seoul: int, gyeonggi: int, incheon: int, base_rate: float | None
     if loan_rate is not None:
         data["loanRate"] = loan_rate
 
+    cur_base = data.get("baseRate", 3.25)
+    cur_loan = data.get("loanRate", 4.80)
+
     # 일별 샘플 누적 (같은 날짜면 덮어쓰기)
     samples = data.get("dailySamples", [])
     samples = [s for s in samples if s.get("date") != today_str]
@@ -121,27 +168,28 @@ def update_data(seoul: int, gyeonggi: int, incheon: int, base_rate: float | None
     samples.sort(key=lambda x: x["date"])
     data["dailySamples"] = samples
 
+    # weeklyHistory 일별 누적 (같은 날짜면 덮어쓰기)
+    weekly = [w for w in data.get("weeklyHistory", []) if w.get("date") != today_str]
+    weekly.append({
+        "date": today_str,
+        "label": f"{now_kst.month}.{now_kst.day:02d}",
+        "total": total,
+        "baseRate": cur_base,
+        "loanRate": cur_loan,
+    })
+    weekly.sort(key=lambda x: x["date"])
+    data["weeklyHistory"] = weekly
+
     # 당월 일별 샘플 평균 계산
     month_samples = [s["total"] for s in samples if s["date"].startswith(current_ym)]
     month_avg = round(sum(month_samples) / len(month_samples)) if month_samples else total
 
-    # monthlyHistory 갱신
-    mh = data["monthlyHistory"]
-    start_ym = mh.get("from", "2006-01")
-    counts = mh["counts"]
-    bases = mh["baseRates"]
-    loans = mh["loanRates"]
-
-    target_idx = months_between(start_ym, current_ym)
-    while len(counts) <= target_idx:
-        counts.append(month_avg)
-        bases.append(data.get("baseRate", bases[-1] if bases else 3.25))
-        loans.append(data.get("loanRate", loans[-1] if loans else 4.80))
-
-    counts[target_idx] = month_avg
-    bases[target_idx] = data.get("baseRate", bases[target_idx])
-    loans[target_idx] = data.get("loanRate", loans[target_idx])
-    mh["to"] = current_ym
+    # monthlyHistory 및 history 동시 갱신
+    start_ym, counts, bases, loans = _sync_monthly_series(
+        data["monthlyHistory"], current_ym, month_avg, cur_base, cur_loan
+    )
+    if "history" in data and isinstance(data["history"], dict):
+        _sync_monthly_series(data["history"], current_ym, month_avg, cur_base, cur_loan)
 
     # JSON 저장
     DATA_JSON.parent.mkdir(parents=True, exist_ok=True)

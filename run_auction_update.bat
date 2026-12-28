@@ -1,5 +1,9 @@
 @echo off
 chcp 65001 >nul
 cd /d "%~dp0"
-python scripts\update_auction.py %*
+if exist ".venv\Scripts\python.exe" (
+    ".venv\Scripts\python.exe" scripts\update_auction.py %*
+) else (
+    python scripts\update_auction.py %*
+)
 pause
