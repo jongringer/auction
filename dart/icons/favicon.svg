@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#FAF6EE"/>
+  <circle cx="32" cy="32" r="23" fill="#142642"/>
+  <circle cx="32" cy="32" r="19" fill="#FAF6EE"/>
+  <circle cx="32" cy="32" r="15.5" fill="#B8934A"/>
+  <circle cx="32" cy="32" r="11.5" fill="#142642"/>
+  <circle cx="32" cy="32" r="8" fill="#FAF6EE"/>
+  <circle cx="32" cy="32" r="5.2" fill="#E7B84B"/>
+  <circle cx="32" cy="32" r="2.4" fill="#C8402F"/>
+  <g transform="rotate(-45 32 32)">
+    <rect x="31" y="4" width="2" height="12" fill="#1B365D"/>
+    <rect x="30.2" y="14" width="3.6" height="9" fill="#E7B84B" stroke="#7A5A12" stroke-width=".5"/>
+    <polygon points="32,23 29.6,29 34.4,29" fill="#C9D2DE" stroke="#6E7887" stroke-width=".4"/>
+    <polygon points="32,0 36,7 32,10 28,7" fill="#1B365D" stroke="#142642" stroke-width=".4"/>
+    <line x1="32" y1="1.5" x2="32" y2="9" stroke="#F6D77A" stroke-width=".9"/>
+  </g>
+</svg>

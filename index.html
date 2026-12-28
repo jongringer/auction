@@ -860,14 +860,15 @@
   }
 .cat-img{margin:16px 0 0}.cat-img img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid #EFE6D3}
   /* 🎯 다트로 본 서울 상승·하락 지도 — 맨 아래 별도 한 줄 배너 (2026-12-27) */
-  .dart-banner{display:flex;align-items:center;gap:14px;max-width:780px;margin:18px auto 6px;padding:16px 18px;border-radius:18px;text-decoration:none;color:#FFF8E6;background:linear-gradient(120deg,#142642 0%,#1B365D 58%,#274B7A 100%);border:1px solid #B8934A;box-shadow:0 10px 26px rgba(20,38,66,.28);-webkit-tap-highlight-color:transparent}
+  .dart-banner{display:flex;align-items:center;gap:12px;max-width:780px;margin:18px auto 6px;padding:14px 16px;border-radius:18px;text-decoration:none;color:#1B365D;background:linear-gradient(135deg,#FFFDF8 0%,#F8F3E8 100%);border:1px solid #D8C6A2;box-shadow:0 8px 22px rgba(120,90,30,.12),inset 0 1px 0 #fff;-webkit-tap-highlight-color:transparent}
   .dart-banner:active{transform:scale(.99)}
-  .dart-banner .db-ic{flex:0 0 auto;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:24px;background:radial-gradient(circle at 35% 32%,#FFF2C2,#E7B84B 58%,#B8934A);box-shadow:inset 0 0 0 2px rgba(122,90,18,.55),0 4px 12px rgba(0,0,0,.35)}
+  .dart-banner .db-ic{flex:0 0 auto;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:22px;background:radial-gradient(circle at 35% 32%,#FFFDF6,#F6E7BE 60%,#E7CF9A);box-shadow:inset 0 0 0 2px rgba(184,147,74,.5),0 3px 10px rgba(120,90,30,.14)}
   .dart-banner .db-tx{flex:1 1 auto;min-width:0;display:grid;gap:2px}
-  .dart-banner .db-tx b{font-size:clamp(17px,4.6vw,21px);font-weight:900;letter-spacing:-.02em;line-height:1.25}
-  .dart-banner .db-tx b em{font-style:normal;color:#F6D77A}
-  .dart-banner .db-tx span{font-size:12.5px;font-weight:700;color:#C9D6EA;line-height:1.4}
-  .dart-banner .db-go{flex:0 0 auto;font-size:13px;font-weight:900;color:#142642;background:linear-gradient(180deg,#F6D77A,#D9A93A);border-radius:999px;padding:8px 13px;white-space:nowrap}
+  .dart-banner .db-tx b{font-size:clamp(14px,3.6vw,17px);font-weight:900;letter-spacing:-.02em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#1B365D}
+  .dart-banner .db-tx b em{font-style:normal;color:#B57F1E}
+  .dart-banner .db-tx span{font-size:clamp(10.5px,2.9vw,12.5px);font-weight:700;color:#6F6047;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dart-banner .db-go{flex:0 0 auto;font-size:12px;font-weight:900;color:#1B365D;background:linear-gradient(180deg,#F6E3B4,#E8C97E);border:1px solid #D8C6A2;border-radius:999px;padding:7px 11px;white-space:nowrap}
+  @media(max-width:480px){.dart-banner{gap:9px;padding:11px 12px}.dart-banner .db-ic{width:34px;height:34px;font-size:18px}.dart-banner .db-go{padding:6px 9px;font-size:11px}}
 </style>
 </head>
 <body>
@@ -1127,9 +1128,9 @@
     <div class="bg-list" id="bgTable"><div class="bg-loading">불러오는 중…</div></div>
     <div class="bg-foot" id="bgFoot"></div>
   </section>
-  <a class="dart-banner" id="dartBanner" href="https://jongringer.github.io/asset-monitor/seoul-apt-dart.html" target="_blank" rel="noopener" aria-label="다트로 본 서울 상승 하락 지도 새 창으로 열기">
+  <a class="dart-banner" id="dartBanner" href="https://jongringer.github.io/auction/dart/" target="_blank" rel="noopener" aria-label="서울 25구 아파트 다트 지도 새 창으로 열기">
     <span class="db-ic" aria-hidden="true">🎯</span>
-    <span class="db-tx"><b>다트로 본 서울 <em>상승·하락</em> 지도</b><span>25개 구 실거래 TOP 10 · 금·은·동 다트가 꽂히며 보여줘요</span></span>
+    <span class="db-tx"><b>다트로 본 서울 <em>상승·하락</em> 지도</b><span>서울 TOP 20 · 25구 실거래 다트</span></span>
     <span class="db-go">보기 ›</span>
   </a>
 </div>

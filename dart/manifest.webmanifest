@@ -1,0 +1,17 @@
+{
+  "name": "서울 25구 아파트 다트 지도",
+  "short_name": "다트 지도",
+  "description": "서울 25개 구 아파트 실거래 하락·상승 TOP을 실물 다트로 꽂아 보는 지도",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#FAF6EE",
+  "background_color": "#FAF6EE",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
