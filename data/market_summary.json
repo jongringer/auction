@@ -97,7 +97,7 @@
         "area": 76,
         "price": "32.5억",
         "pct": 3.2,
-        "listings": -43
+        "listings": -42
       }
     ],
     "downTitle": "많이 내린 곳",
@@ -110,7 +110,7 @@
         "area": 85,
         "price": "47억",
         "pct": -16.1,
-        "listings": 263
+        "listings": 267
       },
       {
         "name": "아크로리버파크",
@@ -119,16 +119,16 @@
         "area": 85,
         "price": "42.88억",
         "pct": -14.2,
-        "listings": 115
+        "listings": 118
       },
       {
-        "name": "산성역포레스티아",
-        "district": "성남 수정구",
-        "dong": "신흥동",
-        "area": 75,
-        "price": "14.5억",
-        "pct": -5.2,
-        "listings": 61
+        "name": "고덕아르테온",
+        "district": "강동구",
+        "dong": "상일동",
+        "area": 85,
+        "price": "21억",
+        "pct": -6.7,
+        "listings": 38
       }
     ]
   },
