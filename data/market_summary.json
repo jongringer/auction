@@ -68,7 +68,7 @@
     "asOf": "12/30",
     "asOfText": "대장 단지 77곳 · 12월 30일 기준",
     "overallLabel": "토허제 지역 전체 · 고점 대비",
-    "overallPct": -4.6,
+    "overallPct": -4.7,
     "upTitle": "많이 오른 곳",
     "upPeriod": "1주",
     "up": [
@@ -108,7 +108,7 @@
         "district": "서초구",
         "dong": "반포동",
         "area": 85,
-        "price": "47억",
+        "price": "46.96억",
         "pct": -16.1,
         "listings": 268
       },
@@ -117,8 +117,8 @@
         "district": "서초구",
         "dong": "반포동",
         "area": 85,
-        "price": "42.88억",
-        "pct": -14.2,
+        "price": "42.8억",
+        "pct": -14.4,
         "listings": 121
       },
       {
@@ -128,7 +128,7 @@
         "area": 85,
         "price": "21억",
         "pct": -6.7,
-        "listings": 39
+        "listings": 40
       }
     ]
   },
