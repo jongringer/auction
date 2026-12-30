@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-29",
-  "label": "2026년 12월 29일 기준",
+  "updatedAt": "2026-12-30",
+  "label": "2026년 12월 30일 기준",
   "listings": {
     "title": "매물 증감",
     "source": "아실",
@@ -65,21 +65,21 @@
     "title": "호가 상승 · 하락",
     "source": "네이버 부동산",
     "sourceUrl": "https://www.houseprice-outlook.app/data/asking",
-    "asOf": "12/29",
-    "asOfText": "대장 단지 77곳 · 12월 29일 기준",
+    "asOf": "12/30",
+    "asOfText": "대장 단지 77곳 · 12월 30일 기준",
     "overallLabel": "토허제 지역 전체 · 고점 대비",
     "overallPct": -4.6,
     "upTitle": "많이 오른 곳",
     "upPeriod": "1주",
     "up": [
       {
-        "name": "광교중흥에스클래스",
-        "district": "수원 영통구",
-        "dong": "원천동",
-        "area": 85,
-        "price": "21.9억",
-        "pct": 4.3,
-        "listings": 3
+        "name": "철산역롯데캐슬&SKVIEW클래스티지",
+        "district": "광명시",
+        "dong": "철산동",
+        "area": 60,
+        "price": "14.5억",
+        "pct": 6.6,
+        "listings": -14
       },
       {
         "name": "래미안트리베라1단지",
@@ -97,7 +97,7 @@
         "area": 76,
         "price": "32.5억",
         "pct": 3.2,
-        "listings": -42
+        "listings": -40
       }
     ],
     "downTitle": "많이 내린 곳",
@@ -110,7 +110,7 @@
         "area": 85,
         "price": "47억",
         "pct": -16.1,
-        "listings": 267
+        "listings": 268
       },
       {
         "name": "아크로리버파크",
@@ -119,7 +119,7 @@
         "area": 85,
         "price": "42.88억",
         "pct": -14.2,
-        "listings": 118
+        "listings": 121
       },
       {
         "name": "고덕아르테온",
@@ -128,7 +128,7 @@
         "area": 85,
         "price": "21억",
         "pct": -6.7,
-        "listings": 38
+        "listings": 39
       }
     ]
   },
@@ -137,15 +137,15 @@
     "source": "국토부 실거래",
     "sourceUrl": "https://www.houseprice-outlook.app/data/newhigh",
     "asOf": "11월",
-    "asOfText": "2026년 11월 계약 · 국토부 실거래 신고 · 12/29 집계 중 갱신",
+    "asOfText": "2026년 11월 계약 · 국토부 실거래 신고 · 12/30 집계 중 갱신",
     "scope": "서울 25개 구 + 경기 토허제 12곳 아파트 매매",
-    "totalDeals": 5706,
+    "totalDeals": 5719,
     "newHigh": {
-      "count": 1858,
+      "count": 1861,
       "pct": 33
     },
     "downDeals": {
-      "count": 125,
+      "count": 126,
       "pct": 2
     },
     "newHighTitle": "신고가 많은 곳",
@@ -276,7 +276,7 @@
     }
   },
   "notes": [
-    "실거래가는 계약 후 30일 신고 시차가 있어 직전 달(2026년 11월) 누적 거래와 주간 지수 기준으로 표시합니다. 11월 거래는 12/29 현재까지 신고분이 반영된 집계 중 수치이고, 12월 거래도 집계 중(12/29 현재 2,081건 · 신고가 510건 · 하락 42건)입니다.",
+    "실거래가는 계약 후 30일 신고 시차가 있어 직전 달(2026년 11월) 누적 거래와 주간 지수 기준으로 표시합니다. 11월 거래는 12/30 현재까지 신고분이 반영된 집계 중 수치이고, 12월 거래도 집계 중(12/30 현재 2,249건 · 신고가 549건 · 하락 51건)입니다.",
     "호가·매물 수치는 네이버 부동산·아실 공개 자료를 매일 오전 갱신합니다."
   ],
   "sources": [
