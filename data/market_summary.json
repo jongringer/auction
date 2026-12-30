@@ -5,59 +5,59 @@
     "title": "매물 증감",
     "source": "아실",
     "sourceUrl": "https://www.houseprice-outlook.app/data/listings",
-    "asOf": "12/29",
-    "asOfText": "12월 29일 기준 · 아실 매물",
+    "asOf": "12/30",
+    "asOfText": "12월 30일 기준 · 아실 매물",
     "region": "서울",
     "metric": "매매 매물",
-    "total": 86278,
-    "totalText": "86,278건",
-    "wow": 0.1,
-    "w4": 4.2,
-    "yoy": 51.4,
+    "total": 87076,
+    "totalText": "87,076건",
+    "wow": -0.3,
+    "w4": 3.5,
+    "yoy": 51.1,
     "upTitle": "늘어난 곳 상위 5",
     "up": [
       {
-        "name": "용인 수지구",
+        "name": "수원 장안구",
         "pct": 2.6
       },
       {
-        "name": "수원 장안구",
-        "pct": 2.4
-      },
-      {
-        "name": "강동구",
-        "pct": 2.3
-      },
-      {
-        "name": "중랑구",
-        "pct": 2.2
+        "name": "용인 수지구",
+        "pct": 2.1
       },
       {
         "name": "하남시",
-        "pct": 2.0
+        "pct": 1.9
+      },
+      {
+        "name": "성남 분당구",
+        "pct": 1.8
+      },
+      {
+        "name": "중랑구",
+        "pct": 1.7
       }
     ],
     "downTitle": "줄어든 곳 상위 5",
     "down": [
       {
-        "name": "과천시",
-        "pct": -2.8
+        "name": "강남구",
+        "pct": -4.0
       },
       {
-        "name": "용산구",
-        "pct": -1.3
+        "name": "과천시",
+        "pct": -3.3
+      },
+      {
+        "name": "강북구",
+        "pct": -2.4
       },
       {
         "name": "구로구",
-        "pct": -1.2
+        "pct": -1.3
       },
       {
-        "name": "강남구",
-        "pct": -1.0
-      },
-      {
-        "name": "서초구",
-        "pct": -0.7
+        "name": "용산구",
+        "pct": -1.1
       }
     ]
   },
