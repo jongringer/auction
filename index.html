@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- auction page v10 · 2026-12-31 · 상단 경매 진행건수 그래프 '매수우위 겹쳐보기' 토글 기본값 OFF (2026-12-31 사용자 요청 · localStorage 키 auction_buy_overlay_v2 · 사용자가 켜면 유지) -->
 <!-- auction page v9 · 2026-12-31 · 맨 아래에 「📉 서울 수급지수 (주간 · R-ONE + KB)」 이중축 카드 추가 — R-ONE 매매수급(왼쪽 축·100 균형선·95 경계선) + KB 매수우위(오른쪽 축·20 관심·30 경계) · 토글 · 저점 선행성 마커(22.11.28→22.12.26) · 그래프 안 핀치 줌 1x~6x·좌우 패닝·휠 줌·−/+/전체 → data/rone_supply_index.json + data/kb_buy_index.json (사용자 요청) -->
 <!-- auction page v8 · 2026-12-30 · 경매 진행건수 그래프 하나에 KB 서울 매수우위지수 오른쪽 이중축(0~120 · 20 관심선 · 100선 · 최저점 마커)을 겹쳐보기(기본 ON · 토글 · data/kb_buy_index.json)로 추가 (#64095·#64107·#64138) -->
 <!-- auction page v7 · 2026-12-27 · 「🎯 다트 지도」를 상단 도구에서 주간·연간 변동률 토글 옆(연간변동률 옆, 매매가 변동률 지도 위)으로 이동 -->
@@ -1020,7 +1021,7 @@
       <span class="apc-buystat">
         <span>KB 서울 매수우위</span><b id="apcBuyVal">—</b><small id="apcBuyDate"></small><i class="apc-badge neutral" id="apcBuyBadge">—</i><span class="d" id="apcBuyDelta"></span>
       </span>
-      <button class="apc-tog on" id="apcBuyTog" type="button" role="switch" aria-checked="true" aria-label="KB 서울 매수우위지수 겹쳐보기"><i></i>매수우위 겹쳐보기</button>
+      <button class="apc-tog" id="apcBuyTog" type="button" role="switch" aria-checked="false" aria-label="KB 서울 매수우위지수 겹쳐보기"><i></i>매수우위 겹쳐보기</button>
     </div>
     <div class="apc-body">
       <div class="apc-scroll" id="apcScroll">
@@ -1362,8 +1363,9 @@
   }
 
   let aptAuction = null;
-  const APC = { mode: 'fit', pts: [], geo: null, avg: null, buy: null, buyMap: null, buyOn: true };
-  try { if (localStorage.getItem('auction_buy_overlay') === '0') APC.buyOn = false; } catch (e) {}
+  /* 2026-12-31 사용자 요청: 상단 경매 그래프 매수우위 겹쳐보기 기본 OFF. 키를 v2로 올려 이전 ON 저장값은 무시, 사용자가 켜면 유지 */
+  const APC = { mode: 'fit', pts: [], geo: null, avg: null, buy: null, buyMap: null, buyOn: false };
+  try { if (localStorage.getItem('auction_buy_overlay_v2') === '1') APC.buyOn = true; } catch (e) {}
 
   /* ── KB 서울 매수우위지수 (data/kb_buy_index.json · 2026-12-30 #64095·#64107·#64138) ──
      경매건수 그래프 하나 안에 오른쪽 Y축(0~120) 이중축으로 겹쳐 그린다.
@@ -1765,7 +1767,7 @@
   });
   $('#apcBuyTog').addEventListener('click', () => {
     APC.buyOn = !APC.buyOn;
-    try { localStorage.setItem('auction_buy_overlay', APC.buyOn ? '1' : '0'); } catch (e) {}
+    try { localStorage.setItem('auction_buy_overlay_v2', APC.buyOn ? '1' : '0'); localStorage.removeItem('auction_buy_overlay'); } catch (e) {}
     apcBuySync();
     apcRender();
     apcHide();
