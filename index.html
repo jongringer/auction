@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- auction page v9 · 2026-12-31 · 맨 아래에 「📉 서울 수급지수 (주간 · R-ONE + KB)」 이중축 카드 추가 — R-ONE 매매수급(왼쪽 축·100 균형선·95 경계선) + KB 매수우위(오른쪽 축·20 관심·30 경계) · 토글 · 저점 선행성 마커(22.11.28→22.12.26) · 그래프 안 핀치 줌 1x~6x·좌우 패닝·휠 줌·−/+/전체 → data/rone_supply_index.json + data/kb_buy_index.json (사용자 요청) -->
 <!-- auction page v8 · 2026-12-30 · 경매 진행건수 그래프 하나에 KB 서울 매수우위지수 오른쪽 이중축(0~120 · 20 관심선 · 100선 · 최저점 마커)을 겹쳐보기(기본 ON · 토글 · data/kb_buy_index.json)로 추가 (#64095·#64107·#64138) -->
 <!-- auction page v7 · 2026-12-27 · 「🎯 다트 지도」를 상단 도구에서 주간·연간 변동률 토글 옆(연간변동률 옆, 매매가 변동률 지도 위)으로 이동 -->
 <!-- auction page v5 · 2026-12-23 · 「📊 서울 일별 매물 건수 (매매 · 전세 · 월세)」 — 매물 · 호가 · 실거래가 동향 바로 아래(ms 카드 스타일)로 이동 — 표/핵심 지표는 data/seoul_listings_daily.json(2026-12-01~), 추이 그래프는 data/seoul_listings_history.json(2023-01-01~ 실측 전수) · 집계 단위(일별/주별/월별) × 기간(12월~/6개월/1년/전체 23년~) -->
@@ -881,6 +882,87 @@
   .sj-more span{font-size:12px}
   .sj-foot{font-size:12.5px}
 }
+/* ══ 📉 서울 수급지수 (주간 · R-ONE + KB) — auction 맨 아래 카드 (2026-12-31 사용자 요청)
+   · 왼쪽 Y축 = R-ONE 서울 아파트 매매수급지수(주간 · 딥네이비) · 100 균형선 빨간 점선 · 95 경계선
+   · 오른쪽 Y축 = KB 서울 매수우위지수(주간 · 앰버) · KB 20 관심 · KB 30 경계
+   · 그래프 안 핀치 줌 1x~6x · 확대 후 한 손가락 좌우 패닝 · 휠 줌 · − / + / 전체 버튼 */
+.ss-section{max-width:520px;margin:16px auto 0}
+@media (min-width:760px){ .ss-section{max-width:960px} }
+.ss-wrap{margin:0;padding:14px 10px 13px;border-radius:20px;background:#FBF9F4;border:1px solid #E6E0D4;box-shadow:0 10px 24px rgba(27,54,93,.06);container-type:inline-size}
+.ss-hero{position:relative;overflow:hidden;margin:0 0 10px;padding:13px 13px 12px;border-radius:16px;background:linear-gradient(135deg,#FFFDF8 0%,#F7F3EB 100%);border:1px solid #E6E0D4}
+.ss-hero::after{content:'';position:absolute;right:-26px;top:-26px;width:112px;height:112px;border-radius:50%;background:radial-gradient(circle, rgba(230,194,122,.16) 0%, rgba(230,194,122,0) 70%);pointer-events:none}
+.ss-pill{position:relative;z-index:1;display:inline-flex;align-items:center;height:26px;padding:0 11px;border-radius:999px;background:#EEF2F6;color:#1B365D;border:1px solid #D8E0EA;font-size:11px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.ss-h{margin:8px 2px 6px;font-size:clamp(15px,5cqw,24px);line-height:1.25;font-weight:900;letter-spacing:-.05em;color:#1B365D;position:relative;z-index:1;word-break:keep-all}
+.ss-h .ss-h-sub{font-size:.72em;font-weight:800;color:#4A6285;letter-spacing:-.03em;white-space:nowrap}
+.ss-chip{position:relative;z-index:1;display:block;margin:0 0 7px;padding:7px 10px;border-radius:11px;background:#FCF6E6;border:1px solid #EBD9B4;font-size:11.5px;line-height:1.5;font-weight:800;color:#7A5B17;letter-spacing:-.2px;word-break:keep-all;font-variant-numeric:tabular-nums}
+.ss-chip b{font-weight:900;color:#1B365D}
+.ss-chip .st{display:inline-block;padding:1px 7px;border-radius:999px;background:#6E685C;color:#FFFDF8;font-size:10.5px;font-weight:900;letter-spacing:-.2px;vertical-align:1px}
+.ss-chip .st.watch{background:#D97706}
+.ss-chip .st.drop{background:#C62828}
+.ss-chip .st.buy{background:#2F8583}
+.ss-chip .st.near{background:#B98236}
+.ss-sub{position:relative;z-index:1;margin:0 2px;font-size:11.5px;line-height:1.55;font-weight:700;color:#6B655B;letter-spacing:-.2px;word-break:keep-all}
+
+.ss-ctl{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 1px 8px}
+.ss-togs{display:flex;gap:5px;min-width:0}
+.ss-tog{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 10px;border-radius:10px;border:1px solid #E6E0D4;background:#FFFDF8;color:#8C8371;font:inherit;font-size:12px;font-weight:800;letter-spacing:-.2px;cursor:pointer;-webkit-tap-highlight-color:transparent;white-space:nowrap;transition:background .15s ease,color .15s ease}
+.ss-tog i{display:block;width:9px;height:9px;border-radius:3px;background:#CFC6B3}
+.ss-tog#ssTogRone.on{background:#1B365D;border-color:#1B365D;color:#FFFDF8;box-shadow:0 6px 14px rgba(27,54,93,.22)}
+.ss-tog#ssTogKb.on{background:#D97706;border-color:#D97706;color:#FFFDF8;box-shadow:0 6px 14px rgba(217,119,6,.22)}
+.ss-tog.on i{background:#FFFDF8}
+.ss-tog:active{transform:scale(.985)}
+.ss-zoom{display:flex;align-items:center;gap:4px;flex:none}
+.ss-zoom button{height:34px;min-width:34px;padding:0 9px;border-radius:10px;border:1px solid #E6E0D4;background:#FFFDF8;color:#1B365D;font:inherit;font-size:13.5px;font-weight:900;cursor:pointer;-webkit-tap-highlight-color:transparent;line-height:1;letter-spacing:-.2px}
+.ss-zoom button:disabled{opacity:.35;cursor:default}
+.ss-zoom span{min-width:32px;text-align:center;font-size:11.5px;font-weight:900;color:#1B365D;font-variant-numeric:tabular-nums}
+
+.ss-chart-card{background:#FFFFFF;border:1px solid #EAE5DC;border-radius:14px;padding:10px 8px 8px;box-shadow:0 4px 12px rgba(27,54,93,.04)}
+.ss-chart-leg{display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px;margin:0 4px 7px;font-size:10.5px;font-weight:800;color:#6B655B}
+.ss-chart-leg .lg{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.ss-chart-leg .lg i{display:block;width:14px;height:3px;border-radius:2px}
+.ss-chart-leg .lg.a{color:#1B365D}
+.ss-chart-leg .lg.b{color:#B45309}
+.ss-chart-leg .lg.a i{background:#1B365D}
+.ss-chart-leg .lg.b i{background:#D97706}
+.ss-chart-leg .lg.lead{flex-basis:100%;display:block;padding:4px 8px;border-radius:8px;background:#FCF6E6;border:1px solid #EBD9B4;color:#8A6A22;font-size:10px;font-weight:800;line-height:1.45;white-space:normal;word-break:keep-all}
+.ss-chart-box{position:relative;width:100%;min-height:120px;touch-action:pan-y;-webkit-user-select:none;user-select:none;cursor:crosshair}
+/* svg 는 터치 대상을 항상 #ssBox 로 고정(pointer-events:none) — 핀치 도중 innerHTML 을 다시 그려도 터치 이벤트가 끊기지 않게 */
+.ss-chart-box svg{display:block;width:100%;height:auto;-webkit-user-select:none;user-select:none;pointer-events:none;touch-action:pan-y}
+.ss-chart-note{margin:7px 4px 0;font-size:9.8px;font-weight:700;color:#8C8371;line-height:1.45;word-break:keep-all}
+.ss-chart-note b{color:#6B655B;font-weight:800}
+.ss-tip{position:absolute;top:2px;left:0;z-index:5;min-width:150px;max-width:210px;padding:7px 9px 8px;border-radius:11px;background:rgba(27,54,93,.96);color:#FFFDF8;box-shadow:0 8px 20px rgba(27,54,93,.28);pointer-events:none;font-size:10.5px;font-weight:700;line-height:1.35}
+.ss-tip[hidden]{display:none}
+.ss-tip .t-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:3px}
+.ss-tip .t-h b{font-size:12px;font-weight:900;letter-spacing:-.2px;font-variant-numeric:tabular-nums}
+.ss-tip .t-h span{font-size:9.5px;font-weight:800;color:#E6C27A;white-space:nowrap}
+.ss-tip .t-r{display:flex;align-items:center;gap:5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ss-tip .t-r i{flex:none;width:7px;height:7px;border-radius:2px}
+.ss-tip .t-r b{margin-left:auto;font-weight:900;font-size:11.5px}
+.ss-tip .t-r.off{opacity:.45}
+.ss-tip .t-r.t-kb{margin-top:4px;padding-top:4px;border-top:1px solid rgba(255,255,255,.2)}
+.ss-tip .t-d{margin-top:1px;font-size:9.8px;color:#CFE0F5;white-space:nowrap}
+.ss-desc{margin:9px 3px 0;font-size:11px;line-height:1.55;font-weight:800;color:#5A5343;letter-spacing:-.1px;word-break:keep-all}
+.ss-desc b{color:#1B365D;font-weight:900}
+.ss-foot{margin:9px 3px 0;font-size:10.5px;line-height:1.6;font-weight:700;color:#9A917F;word-break:keep-all}
+.ss-foot .ss-src{color:#8A6A22;font-weight:800}
+.ss-foot .ss-src.kb{color:#B45309}
+
+@container (min-width:700px){
+  .ss-hero{padding:17px 18px 16px}
+  .ss-pill{height:31px;padding:0 14px;font-size:12.5px}
+  .ss-h{font-size:26px}
+  .ss-chip{font-size:14px;padding:9px 13px}
+  .ss-chip .st{font-size:12.5px;padding:2px 9px}
+  .ss-sub{font-size:13.5px}
+  .ss-tog{height:40px;font-size:14px;padding:0 14px}
+  .ss-zoom button{height:40px;min-width:40px;font-size:16px}
+  .ss-zoom span{font-size:13.5px;min-width:40px}
+  .ss-chart-leg{font-size:12.5px}
+  .ss-chart-leg .lg.lead{font-size:12px}
+  .ss-chart-note{font-size:11.5px}
+  .ss-desc{font-size:13px}
+  .ss-foot{font-size:12px}
+}
   .toast{
     position:fixed;left:50%;bottom:24px;transform:translateX(-50%);
     background:rgba(27,54,93,.94);color:#FFFDF8;padding:9px 15px;border-radius:999px;
@@ -1171,6 +1253,52 @@
     <span class="db-go">보기 ›</span>
   </a>
 </div>
+
+<!-- 📉 서울 수급지수 (주간 · R-ONE + KB) — auction 페이지 맨 아래 카드 (2026-12-31 사용자 요청)
+     "주간변동률에 KB부동산 서울매수우위 그래프도 중첩시켜줘. 그게 더 선행하잖아. 그리고 그래프 내에서 핀치줌인아웃 가능하게 해주고." + "auction 맨아래에 추가해주고"
+     · 왼쪽 Y축 = data/rone_supply_index.json — 한국부동산원 R-ONE 서울 아파트 주간 매매수급지수 (2020-12-28~2026-12-21 · 주 311)
+     · 오른쪽 Y축 = data/kb_buy_index.json weekly — KB부동산 서울 주간 매수우위지수 (2021-12-27~2026-12-21 · 주 252)
+     · 토글 R-ONE · KB (둘 다 기본 ON) · 저점 선행성 마커 KB 22.11.28 15.8 → R-ONE 22.12.26 63.1 (약 1개월 선행)
+     · 그래프 안 핀치 줌 1x~6x · 확대 후 한 손가락 좌우 패닝 · 마우스 휠 줌 · − / + / 전체 버튼 -->
+<section class="ss-section" id="seoulSupply" aria-label="서울 수급지수 주간 R-ONE 매매수급·KB 매수우위 이중축 그래프">
+  <div class="ss-wrap">
+    <div class="ss-hero">
+      <span class="ss-pill" id="ssBadge">기준 확인 중</span>
+      <h3 class="ss-h">📉 서울 수급지수 <span class="ss-h-sub">(주간 · R-ONE + KB)</span></h3>
+      <div class="ss-chip" id="ssChip" role="status">R-ONE <b>—</b> · KB <b>—</b> · 불러오는 중…</div>
+      <p class="ss-sub">한국부동산원 R-ONE 서울 아파트 매매수급지수(왼쪽 축) · KB부동산 서울 매수우위지수(오른쪽 축) · 주간</p>
+    </div>
+
+    <div class="ss-ctl">
+      <div class="ss-togs" role="group" aria-label="그래프 선 표시">
+        <button class="ss-tog on" id="ssTogRone" type="button" role="switch" aria-checked="true" aria-label="R-ONE 매매수급지수 표시"><i></i>R-ONE</button>
+        <button class="ss-tog on" id="ssTogKb" type="button" role="switch" aria-checked="true" aria-label="KB 서울 매수우위지수 표시"><i></i>KB</button>
+      </div>
+      <div class="ss-zoom" role="group" aria-label="그래프 확대 축소">
+        <button id="ssZoomOut" type="button" aria-label="축소" disabled>−</button>
+        <span id="ssZoomTxt" aria-live="polite">1x</span>
+        <button id="ssZoomIn" type="button" aria-label="확대">+</button>
+        <button id="ssZoomAll" type="button" aria-label="전체 기간 보기">전체</button>
+      </div>
+    </div>
+
+    <div class="ss-chart-card">
+      <div class="ss-chart-leg" id="ssLeg">
+        <span class="lg a"><i></i>왼쪽 축 · R-ONE 매매수급</span>
+        <span class="lg b"><i></i>오른쪽 축 · KB 매수우위</span>
+        <span class="lg lead" id="ssLead">◆ 저점 선행성 마커 · KB 22.11.28 15.8 → R-ONE 22.12.26 63.1 (약 1개월 선행)</span>
+      </div>
+      <div class="ss-chart-box" id="ssBox">
+        <svg id="ssSvg" role="img" aria-label="서울 수급지수 주간 R-ONE 매매수급과 KB 매수우위 이중축 그래프"></svg>
+        <div class="ss-tip" id="ssTip" hidden></div>
+      </div>
+      <div class="ss-chart-note" id="ssNote">불러오는 중…</div>
+    </div>
+
+    <p class="ss-desc" id="ssDesc"><b>R-ONE ≤ 95 &amp; KB ≤ 30</b> = ‘본격 하락’ · <b>KB ≤ 20</b> = ‘관심’ · 바닥 반등 시 ‘매수 시그널’ (KB가 R-ONE보다 통상 약 1개월 선행)</p>
+    <div class="ss-foot" id="ssFoot"></div>
+  </div>
+</section>
 
 <div class="ov" id="apcTbl">
   <div class="mask" id="apcMask"></div>
@@ -3183,6 +3311,509 @@
     });
   }
   sjEnsure();
+
+  /* ══════════════════════════════════════════════════════════════════════
+     📉 서울 수급지수 (주간 · R-ONE + KB) — auction 맨 아래 카드 (2026-12-31 사용자 요청)
+       "주간변동률에 KB부동산 서울매수우위 그래프도 중첩시켜줘. 그게 더 선행하잖아.
+        그리고 그래프 내에서 핀치줌인아웃 가능하게 해주고." / "auction 맨아래에 추가해주고"
+     · 왼쪽 Y축 = data/rone_supply_index.json — 한국부동산원 R-ONE 서울 아파트 주간 매매수급지수
+          (2020-12-28 ~ 2026-12-21 · 주 311 · 100 균형선 빨간 점선 · 95 경계선)
+     · 오른쪽 Y축 = data/kb_buy_index.json weekly — KB부동산 서울 주간 매수우위지수
+          (2021-12-27 ~ 2026-12-21 · 주 252 · KB 20 관심선 · KB 30 경계선)
+     · 판정: 매수 시그널(KB 20 이하 저점 뒤 반등) > 관심(KB ≤ 20) > 본격 하락(R-ONE ≤ 95 AND KB ≤ 30)
+             > 접근(KB ≤ 35) > 중립
+     · 저점 선행성 마커: KB 2022-11-28 15.8 → R-ONE 2022-12-26 63.1 (약 1개월 선행)
+     · 그래프 안 두 손가락 핀치 줌 1x~6x · 확대 후 한 손가락 좌우 패닝 · 마우스 휠 줌 · − / + / 전체 버튼
+     ══════════════════════════════════════════════════════════════════════ */
+  var SS = { rone: null, kb: null, weeks: [], loaded: false, loading: false, at: 0,
+             on: { rone: true, kb: true }, z: 1, start: 0, hover: -1 };
+  var SS_MARK = { kbDate: '2022-11-28', kbVal: 15.8, roneDate: '2022-12-26', roneVal: 63.1 };
+  var SS_R_LO = 60, SS_R_HI = 120, SS_K_LO = 0, SS_K_HI = 120;
+  var SS_BAL = 100, SS_DROP_R = 95, SS_WATCH_K = 20, SS_DROP_K = 30;
+  var SS_G = null, SS_RAF = 0, SS_BOUND = false;
+  var SS_ZOOMS = [1, 1.5, 2, 2.5, 3, 4, 5, 6];
+
+  function ssBuildWeeks(){
+    var rmap = {}, kmap = {}, seen = {}, keys = [];
+    var rs = (SS.rone && Array.isArray(SS.rone.series)) ? SS.rone.series : [];
+    rs.forEach(function (x) {
+      if (!x || !x.d || !isFinite(+x.v) || +x.v <= 0) return;
+      rmap[String(x.d)] = Math.round(+x.v * 10) / 10;
+    });
+    var kw = (SS.kb && SS.kb.weekly) || null;
+    if (kw && Array.isArray(kw.dates) && Array.isArray(kw.values)) {
+      for (var i = 0; i < kw.dates.length; i++) {
+        var kv = +kw.values[i];
+        if (isFinite(kv) && kv > 0) kmap[String(kw.dates[i])] = Math.round(kv * 100) / 100;
+      }
+    }
+    Object.keys(rmap).forEach(function (d) { if (!seen[d]) { seen[d] = 1; keys.push(d); } });
+    Object.keys(kmap).forEach(function (d) { if (!seen[d]) { seen[d] = 1; keys.push(d); } });
+    keys.sort();
+    SS.weeks = keys.map(function (d) {
+      return { date: d, dn: slDN(d), rone: (rmap[d] != null ? rmap[d] : null), kb: (kmap[d] != null ? kmap[d] : null) };
+    });
+  }
+  function ssPrevVal(key, idx){
+    for (var i = idx - 1; i >= 0; i--) if (SS.weeks[i][key] != null) return SS.weeks[i][key];
+    return null;
+  }
+  function ssLastOf(key){
+    for (var i = SS.weeks.length - 1; i >= 0; i--) {
+      if (SS.weeks[i][key] != null) return { i: i, v: SS.weeks[i][key], date: SS.weeks[i].date };
+    }
+    return null;
+  }
+  function ssState(){
+    var r = ssLastOf('rone'), k = ssLastOf('kb');
+    if (!r || !k) return null;
+    var n = SS.weeks.length, low = k.v, lowI = k.i;
+    for (var i = Math.max(0, n - 53); i < n; i++) {
+      var kv = SS.weeks[i].kb;
+      if (kv != null && kv < low) { low = kv; lowI = i; }
+    }
+    var kprev = ssPrevVal('kb', k.i);
+    var state = 'neutral', label = '중립', cond = '';
+    if (low <= SS_WATCH_K && (k.v - low) >= 2 && kprev != null && k.v >= kprev + 0.5) { state = 'buy'; label = '매수 시그널'; }
+    else if (k.v <= SS_WATCH_K) { state = 'watch'; label = '관심'; }
+    else if (r.v <= SS_DROP_R && k.v <= SS_DROP_K) { state = 'drop'; label = '본격 하락'; }
+    else if (k.v <= 35) { state = 'near'; label = '접근'; }
+    if (state === 'drop') cond = '본격 하락 조건 충족';
+    else if (state === 'buy') cond = 'KB 바닥 반등';
+    else if (state === 'watch') cond = 'KB 20 이하 관심 구간';
+    else if (r.v > SS_DROP_R && k.v > SS_DROP_K) cond = '본격 하락 조건 미충족';
+    else if (r.v > SS_DROP_R) cond = 'R-ONE 95 초과';
+    else cond = 'KB 30 초과';
+    return { r: r, k: k, kprev: kprev, low: low, lowDate: SS.weeks[lowI].date, state: state, label: label, cond: cond };
+  }
+  function ssHead(){
+    var st = ssState(); if (!st) return;
+    var bd = $('#ssBadge'); if (bd) bd.textContent = '기준 ' + st.r.date.replace(/-/g, '.');
+    var chip = $('#ssChip');
+    if (chip) chip.innerHTML = 'R-ONE <b>' + st.r.v.toFixed(1) + '</b> · KB <b>' + st.k.v.toFixed(1) + '</b> · <span class="st ' + st.state + '">' + esc(st.label) + '</span> / ' + esc(st.cond);
+  }
+  function ssZoomText(){
+    var z = Math.round(SS.z * 10) / 10;
+    return (Math.abs(z - Math.round(z)) < 0.05 ? String(Math.round(z)) : z.toFixed(1)) + 'x';
+  }
+  function ssSyncCtl(){
+    var o = $('#ssZoomOut'), i = $('#ssZoomIn'), t = $('#ssZoomTxt');
+    if (o) o.disabled = SS.z <= 1.001;
+    if (i) i.disabled = SS.z >= 5.999;
+    if (t) t.textContent = ssZoomText();
+    var a = $('#ssTogRone'), b = $('#ssTogKb');
+    if (a) { a.classList.toggle('on', SS.on.rone); a.setAttribute('aria-checked', SS.on.rone ? 'true' : 'false'); }
+    if (b) { b.classList.toggle('on', SS.on.kb); b.setAttribute('aria-checked', SS.on.kb ? 'true' : 'false'); }
+  }
+  function ssMeta(){
+    var w = SS.weeks, n = w.length; if (!n) return;
+    var RN = 0, KN = 0, r0 = null, r1 = null, k0 = null, k1 = null;
+    w.forEach(function (x) {
+      if (x.rone != null) { RN++; if (!r0) r0 = x; r1 = x; }
+      if (x.kb != null) { KN++; if (!k0) k0 = x; k1 = x; }
+    });
+    var note = $('#ssNote');
+    if (note) note.innerHTML = '<b style="color:#1B365D">왼쪽 축(딥네이비) = R-ONE 매매수급</b> ' + SS_R_LO + '~' + SS_R_HI + ' · <b style="color:#B45309">오른쪽 축(앰버) = KB 매수우위</b> ' + SS_K_LO + '~' + SS_K_HI + ' · 두 손가락·휠로 확대, 확대 후 좌우로 밀어 이동';
+    var foot = $('#ssFoot');
+    if (foot) {
+      var ro = SS.rone || {}, kb = SS.kb || {}, kw = kb.weekly || {};
+      foot.innerHTML =
+        '<div class="ss-src">R-ONE ' + esc(ro.title || '한국부동산원 R-ONE 서울 아파트 주간 매매수급지수') + ' · ' + RN + '주 (' + esc(r0 ? r0.date : '') + '~' + esc(r1 ? r1.date : '') + ')' + (ro.updated ? ' · 기준 ' + esc(ro.updated) : '') + '</div>' +
+        '<div class="ss-src kb">KB ' + esc(kb.title || 'KB부동산 서울 아파트 매수우위지수') + ' · ' + KN + '주 (' + esc(k0 ? k0.date : '') + '~' + esc(k1 ? k1.date : '') + ')' + (kw.updatedAt ? ' · 기준 ' + esc(kw.updatedAt) : '') + '</div>' +
+        (ro.note ? '<div>' + esc(ro.note) + '</div>' : '');
+    }
+  }
+
+  function ssDraw(){
+    SS_RAF = 0;
+    var box = $('#ssBox'), svg = $('#ssSvg');
+    if (!box || !svg) return;
+    var ws = SS.weeks, N = ws.length;
+    if (N < 12) return;
+    var W = Math.round(box.clientWidth || 0);
+    if (W < 80) return;
+    var wide = W >= 600, H = wide ? 340 : 296;
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    svg.setAttribute('width', W); svg.setAttribute('height', H);
+    svg.setAttribute('aria-label', '서울 수급지수 주간 R-ONE 매매수급과 KB 매수우위 이중축 그래프 · ' + ssZoomText());
+    var L = wide ? 58 : 44, R = wide ? 58 : 44, T = wide ? 16 : 12, B = wide ? 28 : 22;
+    var pL = L, pR = W - R, pT = T, pB = H - B, pw = pR - pL, ph = pB - pT;
+    var D0 = ws[0].dn, D1 = ws[N - 1].dn, Dspan = Math.max(1, D1 - D0);
+    var z = Math.max(1, Math.min(6, SS.z));
+    var vspan = Dspan / z;
+    SS.start = Math.max(0, Math.min(Dspan - vspan, SS.start));
+    var view0 = D0 + SS.start, view1 = view0 + vspan;
+    var xOf = function (dn) { return pL + (dn - view0) / vspan * pw; };
+    var yR = function (v) { return pB - (Math.max(SS_R_LO, Math.min(SS_R_HI, v)) - SS_R_LO) / (SS_R_HI - SS_R_LO) * ph; };
+    var yK = function (v) { return pB - (Math.max(SS_K_LO, Math.min(SS_K_HI, v)) - SS_K_LO) / (SS_K_HI - SS_K_LO) * ph; };
+    var fsAx = wide ? 12 : 9.6, fsTh = wide ? 11.5 : 8.8, fsVal = wide ? 13 : 10;
+    var a = 0, b = N - 1, i;
+    while (a < N && ws[a].dn < view0) a++;
+    while (b >= 0 && ws[b].dn > view1) b--;
+    if (a > b) { a = Math.max(0, Math.min(N - 1, a)); b = a; }
+    var va = Math.max(0, a - 1), vb = Math.min(N - 1, b + 1);
+
+    var s = '', defs = '';
+    defs += '<clipPath id="ssClip"><rect x="' + pL + '" y="' + pT + '" width="' + pw + '" height="' + ph + '"/></clipPath>';
+
+    s += '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#FFFDF8"/>';
+    s += '<rect x="' + pL + '" y="' + pT + '" width="' + pw + '" height="' + ph + '" fill="#FFFDF8"/>';
+
+    /* 왼쪽 축 (R-ONE 60~120) 눈금 + 가로 그리드 */
+    [60, 80, 100, 120].forEach(function (v) {
+      var y = yR(v);
+      s += '<line x1="' + pL + '" y1="' + y.toFixed(1) + '" x2="' + pR + '" y2="' + y.toFixed(1) + '" stroke="#ECE7DE" stroke-width="1"/>';
+      s += '<text x="' + (pL - 5) + '" y="' + (y + (wide ? 4.2 : 3.4)).toFixed(1) + '" text-anchor="end" font-size="' + fsAx + '" font-weight="800" fill="#1B365D"' + (SS.on.rone ? ' fill-opacity=".86"' : ' fill-opacity=".28"') + '>' + v + '</text>';
+    });
+    /* 오른쪽 축 (KB 0~120) 눈금 */
+    [0, 30, 60, 90, 120].forEach(function (v) {
+      var y = yK(v);
+      s += '<line x1="' + pR + '" y1="' + y.toFixed(1) + '" x2="' + (pR + 3.5) + '" y2="' + y.toFixed(1) + '" stroke="#D97706" stroke-width="1.2" opacity="' + (SS.on.kb ? '.7' : '.25') + '"/>';
+      s += '<text x="' + (pR + 5.5) + '" y="' + (y + (wide ? 4.2 : 3.4)).toFixed(1) + '" text-anchor="start" font-size="' + fsAx + '" font-weight="800" fill="#B45309"' + (SS.on.kb ? '' : ' fill-opacity=".3"') + '>' + v + '</text>';
+    });
+    /* 좌·우 세로축 기준선 */
+    s += '<line x1="' + pL + '" y1="' + pT + '" x2="' + pL + '" y2="' + pB + '" stroke="#1B365D" stroke-width="1" opacity=".22"/>';
+    s += '<line x1="' + pR + '" y1="' + pT + '" x2="' + pR + '" y2="' + pB + '" stroke="#D97706" stroke-width="1" opacity=".3"/>';
+
+    var halo = ' stroke="#FFFDF8" stroke-width="' + (wide ? 4.2 : 3) + '" stroke-linejoin="round" paint-order="stroke"';
+
+    /* R-ONE 기준선: 100 균형선(빨간 점선) · 95 경계선(점선) */
+    if (SS.on.rone) {
+      var y100 = yR(SS_BAL), y95 = yR(SS_DROP_R);
+      s += '<line x1="' + pL + '" y1="' + y100.toFixed(1) + '" x2="' + pR + '" y2="' + y100.toFixed(1) + '" stroke="#D32F2F" stroke-width="1.3" stroke-dasharray="6 4" opacity=".9"/>';
+      s += '<text x="' + (pL + 5) + '" y="' + (y100 - 3.6).toFixed(1) + '" font-size="' + fsTh + '" font-weight="900" fill="#C62828"' + halo + '>100 균형선</text>';
+      s += '<line x1="' + pL + '" y1="' + y95.toFixed(1) + '" x2="' + pR + '" y2="' + y95.toFixed(1) + '" stroke="#D9776F" stroke-width="1.1" stroke-dasharray="3 3" opacity=".85"/>';
+      s += '<text x="' + (pL + 5) + '" y="' + (y95 - 3.2).toFixed(1) + '" font-size="' + fsTh + '" font-weight="800" fill="#B6524C"' + halo + '>95 경계선</text>';
+    }
+    /* KB 보조선: 20 관심 · 30 경계 */
+    if (SS.on.kb) {
+      var yk20 = yK(SS_WATCH_K), yk30 = yK(SS_DROP_K);
+      s += '<line x1="' + pL + '" y1="' + yk30.toFixed(1) + '" x2="' + pR + '" y2="' + yk30.toFixed(1) + '" stroke="#C98A3A" stroke-width="1.1" stroke-dasharray="3 3" opacity=".8"/>';
+      s += '<line x1="' + pL + '" y1="' + yk20.toFixed(1) + '" x2="' + pR + '" y2="' + yk20.toFixed(1) + '" stroke="#E0A100" stroke-width="1.2" stroke-dasharray="4 3" opacity=".95"/>';
+      s += '<text x="' + (pR - 4) + '" y="' + (yk30 - 3.4).toFixed(1) + '" text-anchor="end" font-size="' + fsTh + '" font-weight="800" fill="#A8702B"' + halo + '>KB 30 경계</text>';
+      s += '<text x="' + (pR - 4) + '" y="' + (yk20 - 3.4).toFixed(1) + '" text-anchor="end" font-size="' + fsTh + '" font-weight="900" fill="#A86400"' + halo + '>KB 20 관심</text>';
+    }
+
+    /* 선로: R-ONE (딥네이비) · KB (앰버) */
+    function ssPath(key, yFn){
+      var d = '', started = false;
+      for (var k = va; k <= vb; k++) {
+        var v = ws[k][key]; if (v == null) continue;
+        d += (started ? ' L' : 'M') + xOf(ws[k].dn).toFixed(1) + ' ' + yFn(v).toFixed(1);
+        started = true;
+      }
+      return d;
+    }
+    s += '<g clip-path="url(#ssClip)">';
+    if (SS.on.kb) {
+      var dkb = ssPath('kb', yK);
+      if (dkb) {
+        s += '<path d="' + dkb + '" fill="none" stroke="#FFC56E" stroke-width="' + (wide ? 7 : 5) + '" stroke-linejoin="round" stroke-linecap="round" opacity=".28"/>';
+        s += '<path d="' + dkb + '" fill="none" stroke="#D97706" stroke-width="' + (wide ? 3 : 2.3) + '" stroke-linejoin="round" stroke-linecap="round"/>';
+      }
+    }
+    if (SS.on.rone) {
+      var dr = ssPath('rone', yR);
+      if (dr) s += '<path d="' + dr + '" fill="none" stroke="#1B365D" stroke-width="' + (wide ? 3.2 : 2.5) + '" stroke-linejoin="round" stroke-linecap="round"/>';
+    }
+    /* 저점 선행성 마커: KB 22.11.28 15.8 ● → R-ONE 22.12.26 63.1 ● */
+    if (SS.on.kb && SS.on.rone) {
+      var mkK = -1, mkR = -1;
+      for (var m1 = 0; m1 < N; m1++) { if (ws[m1].date === SS_MARK.kbDate) mkK = m1; if (ws[m1].date === SS_MARK.roneDate) mkR = m1; }
+      if (mkK >= 0 && mkR >= 0) {
+        var kbV = (ws[mkK].kb != null ? ws[mkK].kb : SS_MARK.kbVal);
+        var roV = (ws[mkR].rone != null ? ws[mkR].rone : SS_MARK.roneVal);
+        var kx = xOf(ws[mkK].dn), ky = yK(kbV);
+        var rx = xOf(ws[mkR].dn), ry = yR(roV);
+        if (kx >= pL - 4 && kx <= pR + 4) s += '<circle cx="' + kx.toFixed(1) + '" cy="' + ky.toFixed(1) + '" r="' + (wide ? 5.2 : 4.2) + '" fill="#D97706" stroke="#FFFDF8" stroke-width="1.8"/>';
+        if (rx >= pL - 4 && rx <= pR + 4) s += '<circle cx="' + rx.toFixed(1) + '" cy="' + ry.toFixed(1) + '" r="' + (wide ? 5.2 : 4.2) + '" fill="#1B365D" stroke="#FFFDF8" stroke-width="1.8"/>';
+        if (kx >= pL && kx <= pR && rx >= pL && rx <= pR) s += '<line x1="' + kx.toFixed(1) + '" y1="' + ky.toFixed(1) + '" x2="' + rx.toFixed(1) + '" y2="' + ry.toFixed(1) + '" stroke="#B08A45" stroke-width="1.2" stroke-dasharray="2 2"/>';
+      }
+    }
+    /* 최신값 점 */
+    var lastR = ssLastOf('rone'), lastK = ssLastOf('kb');
+    var showLastR = SS.on.rone && lastR && ws[lastR.i].dn >= view0 - 0.5 && ws[lastR.i].dn <= view1 + 0.5;
+    var showLastK = SS.on.kb && lastK && ws[lastK.i].dn >= view0 - 0.5 && ws[lastK.i].dn <= view1 + 0.5;
+    if (showLastR) s += '<circle cx="' + xOf(ws[lastR.i].dn).toFixed(1) + '" cy="' + yR(lastR.v).toFixed(1) + '" r="' + (wide ? 4.2 : 3.2) + '" fill="#1B365D" stroke="#FFFDF8" stroke-width="1.4"/>';
+    if (showLastK) s += '<circle cx="' + xOf(ws[lastK.i].dn).toFixed(1) + '" cy="' + yK(lastK.v).toFixed(1) + '" r="' + (wide ? 4.2 : 3.2) + '" fill="#D97706" stroke="#FFFDF8" stroke-width="1.4"/>';
+    /* 호버 기준선 + 두 선의 점 */
+    if (SS.hover >= 0 && SS.hover < N && ws[SS.hover].dn >= view0 - 1 && ws[SS.hover].dn <= view1 + 1) {
+      var hw = ws[SS.hover], hx = xOf(hw.dn);
+      s += '<line x1="' + hx.toFixed(1) + '" y1="' + pT + '" x2="' + hx.toFixed(1) + '" y2="' + pB + '" stroke="#1B365D" stroke-width="1.1" stroke-dasharray="3 3" opacity=".5"/>';
+      if (SS.on.rone && hw.rone != null) s += '<circle cx="' + hx.toFixed(1) + '" cy="' + yR(hw.rone).toFixed(1) + '" r="' + (wide ? 5.4 : 4.4) + '" fill="#1B365D" stroke="#FFFDF8" stroke-width="2"/>';
+      if (SS.on.kb && hw.kb != null) s += '<circle cx="' + hx.toFixed(1) + '" cy="' + yK(hw.kb).toFixed(1) + '" r="' + (wide ? 5.4 : 4.4) + '" fill="#D97706" stroke="#FFFDF8" stroke-width="2"/>';
+    }
+    s += '</g>';
+
+    /* 최신값 라벨 (플롯 안 오른쪽) */
+    if (showLastR) s += '<text x="' + (pR - 5) + '" y="' + (yR(lastR.v) - 5).toFixed(1) + '" text-anchor="end" font-size="' + fsVal + '" font-weight="900" fill="#1B365D"' + halo + '>R-ONE ' + lastR.v.toFixed(1) + '</text>';
+    if (showLastK) s += '<text x="' + (pR - 5) + '" y="' + (yK(lastK.v) - 5).toFixed(1) + '" text-anchor="end" font-size="' + fsVal + '" font-weight="900" fill="#B45309"' + halo + '>KB ' + lastK.v.toFixed(1) + '</text>';
+
+    /* X축 날짜 (보이는 구간 시작·중간…·끝) */
+    var vis = b - a + 1;
+    var ticks = [];
+    if (vis <= 2) { ticks = [a]; }
+    else {
+      var tc = wide ? 7 : 4;
+      for (var q = 0; q <= tc; q++) {
+        var ii = Math.round(a + q * (b - a) / tc);
+        if (ticks.indexOf(ii) < 0) ticks.push(ii);
+      }
+    }
+    var useYM = (ws[b].dn - ws[a].dn) > 240;
+    ticks.forEach(function (ii, q) {
+      var xx = xOf(ws[ii].dn);
+      var first = q === 0, last = q === ticks.length - 1;
+      var anc = first ? 'start' : (last ? 'end' : 'middle');
+      var tx = Math.max(pL, Math.min(pR, xx));
+      s += '<text x="' + tx.toFixed(1) + '" y="' + (H - 5) + '" text-anchor="' + anc + '" font-size="' + fsAx + '" font-weight="800" fill="' + (last ? '#1B365D' : '#8C8371') + '">' + (useYM ? slYM(ws[ii].date) : slShortD(ws[ii].date)) + '</text>';
+    });
+
+    svg.innerHTML = '<defs>' + defs + '</defs>' + s;
+    SS_G = { W: W, H: H, pL: pL, pR: pR, pT: pT, pB: pB, pw: pw, ph: ph, view0: view0, vspan: vspan, wide: wide };
+    ssTipRender();
+  }
+
+  /* 터치·마우스 호버 툴팁 — 해당 주차 날짜 + R-ONE + KB 동시 표시 */
+  function ssTipRender(){
+    var tip = $('#ssTip'), svg = $('#ssSvg');
+    if (!tip) return;
+    if (!(SS.hover >= 0 && SS.hover < SS.weeks.length) || !SS_G) { tip.hidden = true; return; }
+    var w = SS.weeks, d = w[SS.hover];
+    if (!d || d.dn < SS_G.view0 - 0.5 || d.dn > SS_G.view0 + SS_G.vspan + 0.5) { tip.hidden = true; return; }
+    var rprev = null, kprev = null, k;
+    for (k = SS.hover - 1; k >= 0; k--) { if (w[k].rone != null) { rprev = w[k].rone; break; } }
+    for (k = SS.hover - 1; k >= 0; k--) { if (w[k].kb != null) { kprev = w[k].kb; break; } }
+    function dd(v, p) {
+      if (v == null) return '공표값 없음';
+      if (p == null) return '전주 비교 없음';
+      var x = v - p;
+      return '전주 ' + p.toFixed(1) + ' → ' + (x > 0 ? '▲ ' : (x < 0 ? '▼ ' : '– ')) + Math.abs(x).toFixed(1) + 'p';
+    }
+    tip.innerHTML =
+      '<div class="t-h"><b>' + esc(d.date.replace(/-/g, '.')) + '</b><span>' + slISOWeek(d.date) + (SS.hover === w.length - 1 ? ' · 최신' : '') + '</span></div>' +
+      '<div class="t-r' + (SS.on.rone ? '' : ' off') + '"><i style="background:#1B365D"></i><span>R-ONE 매매수급</span><b>' + (d.rone != null ? d.rone.toFixed(1) : '—') + '</b></div>' +
+      '<div class="t-d">' + dd(d.rone, rprev) + '</div>' +
+      '<div class="t-r t-kb' + (SS.on.kb ? '' : ' off') + '"><i style="background:#D97706"></i><span>KB 매수우위</span><b>' + (d.kb != null ? d.kb.toFixed(1) : '—') + '</b></div>' +
+      '<div class="t-d">' + dd(d.kb, kprev) + '</div>';
+    tip.hidden = false;
+    var rect = svg.getBoundingClientRect(), rw = rect.width || SS_G.W;
+    var px = ((SS_G.pL + (d.dn - SS_G.view0) / SS_G.vspan * SS_G.pw) / SS_G.W) * rw;
+    var tw = tip.offsetWidth || 160;
+    var left = (px + 12 + tw > rw - 2) ? Math.max(2, px - 12 - tw) : px + 12;
+    tip.style.left = Math.round(left) + 'px';
+    tip.style.top = '2px';
+  }
+
+  function ssQueueDraw(){ if (SS_RAF) return; SS_RAF = requestAnimationFrame(ssDraw); }
+  function ssRender(){ ssHead(); ssSyncCtl(); ssMeta(); ssQueueDraw(); }
+
+  function ssFetch(url){
+    return fetch(url + (url.indexOf('?') < 0 ? '?t=' : '&t=') + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); });
+  }
+  function ssEnsure(){
+    if (SS.loading) return;
+    if (SS.loaded && SS.at && Date.now() - SS.at < 5 * 60000) { ssRender(); return; }
+    SS.loading = true;
+    Promise.all([
+      ssFetch('data/rone_supply_index.json').catch(function () { return null; }),
+      ssFetch('data/kb_buy_index.json').catch(function () { return null; })
+    ]).then(function (res) {
+      SS.loading = false; SS.at = Date.now();
+      if (res[0]) SS.rone = res[0];
+      if (res[1]) SS.kb = res[1];
+      ssBuildWeeks();
+      if (SS.weeks.length >= 12) { SS.loaded = true; ssRender(); }
+      else { var nt = $('#ssNote'); if (nt) nt.textContent = '서울 수급지수 데이터를 불러오지 못했어요. 잠시 후 새로고침해 주세요.'; }
+    });
+  }
+
+  /* ── 그래프 안 핀치 줌(1x~6x) · 한 손가락 좌우 패닝 · 휠 줌 · − / + / 전체 · 호버 툴팁 ── */
+  function ssBind(){
+    if (SS_BOUND) return;
+    var box = $('#ssBox'), svg = $('#ssSvg');
+    if (!box || !svg) return;
+    SS_BOUND = true;
+
+    function fracAt(clientX){
+      var r = svg.getBoundingClientRect();
+      if (!r.width || !SS_G) return 0.5;
+      var x = (clientX - r.left) / r.width * SS_G.W;
+      return Math.max(0, Math.min(1, (x - SS_G.pL) / SS_G.pw));
+    }
+    function idxAt(clientX){
+      if (!SS.loaded || !SS_G || !SS.weeks.length) return -1;
+      var r = svg.getBoundingClientRect();
+      if (!r.width) return -1;
+      var x = (clientX - r.left) / r.width * SS_G.W;
+      if (x < SS_G.pL - 12 || x > SS_G.pR + 12) return -1;
+      var dn = SS_G.view0 + Math.max(0, Math.min(SS_G.pw, x - SS_G.pL)) / SS_G.pw * SS_G.vspan;
+      var w = SS.weeks, lo = 0, hi = w.length - 1;
+      while (hi - lo > 1) { var m = (lo + hi) >> 1; if (w[m].dn <= dn) lo = m; else hi = m; }
+      return Math.abs(w[lo].dn - dn) <= Math.abs(w[hi].dn - dn) ? lo : hi;
+    }
+    function dspan(){ var w = SS.weeks; return w.length > 1 ? (w[w.length - 1].dn - w[0].dn) : 1; }
+    function setView(z, start){
+      var Dspan = dspan();
+      z = Math.max(1, Math.min(6, z));
+      var vspan = Dspan / z;
+      SS.z = z;
+      SS.start = Math.max(0, Math.min(Dspan - vspan, start));
+      ssSyncCtl();
+      ssQueueDraw();
+    }
+    function zoomAt(zNew, frac){
+      var Dspan = dspan(), oldSpan = Dspan / SS.z;
+      zNew = Math.max(1, Math.min(6, zNew));
+      var anchor = SS.start + frac * oldSpan;
+      var newSpan = Dspan / zNew;
+      setView(zNew, anchor - frac * newSpan);
+    }
+
+    /* − · + · 전체 */
+    var zo = $('#ssZoomOut'), zi = $('#ssZoomIn'), za = $('#ssZoomAll');
+    if (zi) zi.addEventListener('click', function () {
+      var t = 6; for (var k = 0; k < SS_ZOOMS.length; k++) if (SS_ZOOMS[k] > SS.z + 0.01) { t = SS_ZOOMS[k]; break; }
+      zoomAt(t, 0.5);
+    });
+    if (zo) zo.addEventListener('click', function () {
+      var t = 1; for (var k = SS_ZOOMS.length - 1; k >= 0; k--) if (SS_ZOOMS[k] < SS.z - 0.01) { t = SS_ZOOMS[k]; break; }
+      zoomAt(t, 0.5);
+    });
+    if (za) za.addEventListener('click', function () { SS.hover = -1; setView(1, 0); });
+
+    /* R-ONE · KB 토글 */
+    var tr = $('#ssTogRone'), tk = $('#ssTogKb');
+    if (tr) tr.addEventListener('click', function () { SS.on.rone = !SS.on.rone; ssSyncCtl(); ssQueueDraw(); });
+    if (tk) tk.addEventListener('click', function () { SS.on.kb = !SS.on.kb; ssSyncCtl(); ssQueueDraw(); });
+
+    /* 마우스 휠 = 커서 위치 기준 줌 (트랙패드 핀치 포함) */
+    box.addEventListener('wheel', function (e) {
+      if (!SS.loaded) return;
+      e.preventDefault();
+      var f = e.deltaY < 0 ? 1.18 : (1 / 1.18);
+      zoomAt(SS.z * f, fracAt(e.clientX));
+    }, { passive: false });
+
+    /* 마우스: 호버 툴팁 + (확대 상태) 잡고 좌우 패닝 */
+    var M = { down: false, x0: 0, start0: 0, moved: false };
+    box.addEventListener('mousedown', function (e) {
+      if (e.button !== 0 || !SS.loaded) return;
+      M.down = true; M.x0 = e.clientX; M.start0 = SS.start; M.moved = false;
+      e.preventDefault();
+    });
+    window.addEventListener('mouseup', function () { M.down = false; });
+    box.addEventListener('mousemove', function (e) {
+      if (!SS.loaded) return;
+      if (M.down && SS.z > 1) {
+        var dx = e.clientX - M.x0;
+        if (!M.moved && Math.abs(dx) < 4) return;
+        M.moved = true;
+        var r = svg.getBoundingClientRect(); if (!r.width || !SS_G) return;
+        var Dspan = dspan(), vspan = Dspan / SS.z;
+        var days = -(dx * (SS_G.W / r.width)) * (vspan / SS_G.pw);
+        SS.start = Math.max(0, Math.min(Dspan - vspan, M.start0 + days));
+        if (SS.hover >= 0) SS.hover = -1;
+        ssQueueDraw();
+        return;
+      }
+      var i = idxAt(e.clientX);
+      if (i >= 0) { if (i !== SS.hover) { SS.hover = i; ssQueueDraw(); } }
+      else if (SS.hover >= 0) { SS.hover = -1; ssQueueDraw(); }
+    });
+    box.addEventListener('mouseleave', function () { if (!M.down && SS.hover >= 0) { SS.hover = -1; ssQueueDraw(); } });
+
+    /* 터치: 두 손가락 핀치 줌(1x~6x) · 확대 후 한 손가락 좌우 패닝 · 탭 = 툴팁
+       1x 에서는 touch-action:pan-y 로 세로 스크롤을 막지 않고, 핀치·가로 패닝만 가로챈다. */
+    var T = { mode: 0, x0: 0, y0: 0, start0: 0, t0: 0, moved: false, scroll: false, xlast: 0,
+              d0: 1, z0: 1, anchor: 0, frac0: 0 };
+    function pinchStart(e){
+      var a = e.touches[0], b = e.touches[1];
+      T.mode = 2; T.moved = true;
+      T.d0 = Math.max(1, Math.sqrt(Math.pow(a.clientX - b.clientX, 2) + Math.pow(a.clientY - b.clientY, 2)));
+      T.z0 = SS.z;
+      T.frac0 = fracAt((a.clientX + b.clientX) / 2);
+      T.anchor = SS.start + T.frac0 * (dspan() / SS.z);
+    }
+    box.addEventListener('touchstart', function (e) {
+      if (!SS.loaded) return;
+      if (e.touches.length >= 2) {
+        e.preventDefault();
+        pinchStart(e);
+        if (SS.hover >= 0) { SS.hover = -1; ssQueueDraw(); }
+      } else if (e.touches.length === 1) {
+        var t = e.touches[0];
+        T.mode = 1; T.x0 = t.clientX; T.y0 = t.clientY; T.xlast = t.clientX;
+        T.start0 = SS.start; T.t0 = Date.now(); T.moved = false; T.scroll = false;
+      }
+    }, { passive: false });
+    box.addEventListener('touchmove', function (e) {
+      if (!SS.loaded) return;
+      if (e.touches.length >= 2) {
+        e.preventDefault();
+        if (T.mode !== 2) pinchStart(e);
+        var a = e.touches[0], b = e.touches[1];
+        var d = Math.max(1, Math.sqrt(Math.pow(a.clientX - b.clientX, 2) + Math.pow(a.clientY - b.clientY, 2)));
+        var zNew = Math.max(1, Math.min(6, T.z0 * d / T.d0));
+        var Dspan = dspan(), vspanNew = Dspan / zNew;
+        var fracNow = fracAt((a.clientX + b.clientX) / 2);
+        SS.z = zNew;
+        SS.start = Math.max(0, Math.min(Dspan - vspanNew, T.anchor - fracNow * vspanNew));
+        ssSyncCtl(); ssQueueDraw();
+        return;
+      }
+      if (e.touches.length === 1 && T.mode === 1) {
+        var t = e.touches[0];
+        var dx = t.clientX - T.x0, dy = t.clientY - T.y0;
+        T.xlast = t.clientX;
+        if (!T.moved && Math.abs(dx) + Math.abs(dy) > 6) T.moved = true;
+        if (T.scroll) return;
+        if (SS.z > 1) {
+          if (Math.abs(dx) > Math.abs(dy) * 1.15 && Math.abs(dx) > 4) {
+            e.preventDefault();
+            var r = svg.getBoundingClientRect(); if (!r.width || !SS_G) return;
+            var Dspan2 = dspan(), vspan = Dspan2 / SS.z;
+            var days = -(dx * (SS_G.W / r.width)) * (vspan / SS_G.pw);
+            SS.start = Math.max(0, Math.min(Dspan2 - vspan, T.start0 + days));
+            if (SS.hover >= 0) SS.hover = -1;
+            ssQueueDraw();
+          } else if (Math.abs(dy) > Math.abs(dx) * 1.15 && Math.abs(dy) > 6) {
+            T.scroll = true;
+          }
+        }
+      }
+    }, { passive: false });
+    box.addEventListener('touchend', function (e) {
+      if (e.touches.length === 0) {
+        if (T.mode === 1 && !T.moved && !T.scroll && Date.now() - T.t0 < 400) {
+          var i = idxAt(T.xlast);
+          if (i >= 0) { SS.hover = (SS.hover === i) ? -1 : i; ssQueueDraw(); }
+          else if (SS.hover >= 0) { SS.hover = -1; ssQueueDraw(); }
+        }
+        T.mode = 0;
+      } else if (e.touches.length === 1 && T.mode === 2) {
+        var t = e.touches[0];
+        T.mode = 1; T.x0 = t.clientX; T.y0 = t.clientY; T.xlast = t.clientX;
+        T.start0 = SS.start; T.t0 = Date.now(); T.moved = true; T.scroll = false;
+      }
+    }, { passive: false });
+    box.addEventListener('touchcancel', function () { T.mode = 0; }, { passive: false });
+  }
+  function ssResize(){
+    if (typeof ResizeObserver === 'undefined') return;
+    var box = $('#ssBox'); if (!box) return;
+    var lastW = 0;
+    new ResizeObserver(function () {
+      var ww = Math.round(box.clientWidth || 0);
+      if (!ww || ww === lastW) return;
+      lastW = ww;
+      if (SS.loaded) ssQueueDraw();
+    }).observe(box);
+  }
+  ssBind();
+  ssResize();
+  ssEnsure();
 
   bgEnsure();
 })();
