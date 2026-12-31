@@ -65,10 +65,10 @@
     "title": "호가 상승 · 하락",
     "source": "네이버 부동산",
     "sourceUrl": "https://www.houseprice-outlook.app/data/asking",
-    "asOf": "12/30",
-    "asOfText": "대장 단지 77곳 · 12월 30일 기준",
+    "asOf": "12/31",
+    "asOfText": "대장 단지 77곳 · 12월 31일 기준",
     "overallLabel": "토허제 지역 전체 · 고점 대비",
-    "overallPct": -4.7,
+    "overallPct": -4.8,
     "upTitle": "많이 오른 곳",
     "upPeriod": "1주",
     "up": [
@@ -97,7 +97,7 @@
         "area": 76,
         "price": "32.5억",
         "pct": 3.2,
-        "listings": -40
+        "listings": -39
       }
     ],
     "downTitle": "많이 내린 곳",
@@ -119,7 +119,7 @@
         "area": 85,
         "price": "42.8억",
         "pct": -14.4,
-        "listings": 121
+        "listings": 119
       },
       {
         "name": "고덕아르테온",
@@ -128,7 +128,7 @@
         "area": 85,
         "price": "21억",
         "pct": -6.7,
-        "listings": 40
+        "listings": 39
       }
     ]
   },
