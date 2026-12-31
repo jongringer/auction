@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- auction page v11 · 2026-12-31 · 상단 경매 카드 '경매건수 월평균' 표기 + 겹쳐보기 지표를 KB 매수우위 → R-ONE 서울 매매수급지수로 교체(주간 실측 2020-12-28~ · 우축 60~120 · 100 균형선 · 95 경계선 · data/rone_supply_index.json) · 토글 '매매수급 겹쳐보기' 기본 OFF(localStorage 키 auction_supply_overlay_v1 · 사용자가 켜면 유지) -->
 <!-- auction page v10 · 2026-12-31 · 상단 경매 진행건수 그래프 '매수우위 겹쳐보기' 토글 기본값 OFF (2026-12-31 사용자 요청 · localStorage 키 auction_buy_overlay_v2 · 사용자가 켜면 유지) -->
 <!-- auction page v9 · 2026-12-31 · 맨 아래에 「📉 서울 수급지수 (주간 · R-ONE + KB)」 이중축 카드 추가 — R-ONE 매매수급(왼쪽 축·100 균형선·95 경계선) + KB 매수우위(오른쪽 축·20 관심·30 경계) · 토글 · 저점 선행성 마커(22.11.28→22.12.26) · 그래프 안 핀치 줌 1x~6x·좌우 패닝·휠 줌·−/+/전체 → data/rone_supply_index.json + data/kb_buy_index.json (사용자 요청) -->
 <!-- auction page v8 · 2026-12-30 · 경매 진행건수 그래프 하나에 KB 서울 매수우위지수 오른쪽 이중축(0~120 · 20 관심선 · 100선 · 최저점 마커)을 겹쳐보기(기본 ON · 토글 · data/kb_buy_index.json)로 추가 (#64095·#64107·#64138) -->
@@ -143,11 +144,11 @@
   .apc-foot{margin:7px 3px 0;font-size:9.5px;line-height:1.6;color:#9A917F;word-break:keep-all}
   .apc-foot b{color:#7C7261}
   /* 2026-12-30 · KB 서울 매수우위지수 이중축 겹쳐보기 (#64095·#64107·#64138) */
-  .apc-tip .t-buy{color:#FFC86B}
+  .apc-tip .t-buy{color:#8FE0DD}
   .apc-buyrow{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;margin:0 1px 7px}
   .apc-buyrow[hidden],.apc-legend .lg[hidden],.apc-buynote[hidden]{display:none}
   .apc-buystat{display:inline-flex;align-items:center;gap:2px;min-width:0;font-size:10px;font-weight:800;color:#7C7261;white-space:nowrap}
-  .apc-buystat b{font-size:13.5px;font-weight:900;color:#A8630A;letter-spacing:-.4px;font-variant-numeric:tabular-nums}
+  .apc-buystat b{font-size:13.5px;font-weight:900;color:#0B7377;letter-spacing:-.4px;font-variant-numeric:tabular-nums}
   .apc-buystat small{font-size:9px;font-weight:800;color:#9A917F;font-variant-numeric:tabular-nums}
   .apc-buystat .d{font-size:9px;font-weight:900}
   .apc-buystat .d.up{color:#C0553C}
@@ -157,18 +158,19 @@
   .apc-badge.near{background:#E7EDF6;color:#3C5A7A}
   .apc-badge.watch{background:#FFE39A;color:#7A5200}
   .apc-badge.buy{background:#1E8E5A;color:#FFFDF8}
-  .apc-tog{margin-left:auto;flex:none;height:25px;padding:0 7px 0 5px;border-radius:999px;border:1px solid #E3D5B4;background:#FFFDF8;color:#8A6A22;font:inherit;font-size:9.5px;font-weight:900;display:inline-flex;align-items:center;gap:3px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .apc-badge.drop{background:#F6DCD6;color:#A0362C}
+  .apc-tog{margin-left:auto;flex:none;height:25px;padding:0 7px 0 5px;border-radius:999px;border:1px solid #CFE0DF;background:#FFFDF8;color:#0B6E75;font:inherit;font-size:9.5px;font-weight:900;display:inline-flex;align-items:center;gap:3px;cursor:pointer;-webkit-tap-highlight-color:transparent}
   .apc-tog i{position:relative;display:block;width:18px;height:10px;border-radius:999px;background:#D8CCB2;transition:background-color .15s ease}
   .apc-tog i::after{content:'';position:absolute;top:1.5px;left:1.5px;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.18);transition:left .15s ease}
-  .apc-tog.on{background:#FFF4D6;border-color:#E0B24A;color:#7A4E00}
-  .apc-tog.on i{background:#E0A100}
+  .apc-tog.on{background:#E2F2F1;border-color:#0E8C8C;color:#0B5F63}
+  .apc-tog.on i{background:#0E8C8C}
   .apc-tog.on i::after{left:9.5px}
   .apc-tog:active{transform:scale(.97)}
-  .apc-buynote{margin:5px 2px 0;font-size:10px;font-weight:800;color:#8A6A22;line-height:1.5;word-break:keep-all}
-  .apc-buynote b{color:#A8630A;font-weight:900}
-  .apc-legend .lg.buy i{background:#D97706;height:3px}
-  .apc-legend .lg.l20 i{background:none;border-top:2px dashed #E0A100;height:0}
-  .apc-legend .lg.l100 i{background:none;border-top:1.5px dashed #8E99A6;height:0}
+  .apc-buynote{margin:5px 2px 0;font-size:10px;font-weight:800;color:#0B6E75;line-height:1.5;word-break:keep-all}
+  .apc-buynote b{color:#0B7377;font-weight:900}
+  .apc-legend .lg.buy i{background:#0E8C8C;height:2px}
+  .apc-legend .lg.l20 i{background:none;border-top:1.5px dashed #1B365D;height:0}
+  .apc-legend .lg.l100 i{background:none;border-top:1.5px dotted #7FB3B5;height:0}
 
   .sub-links{display:flex;gap:8px;margin-top:10px}
   .sub-link{
@@ -1019,9 +1021,9 @@
     <div class="apc-kpis" id="apcKpis"></div>
     <div class="apc-buyrow" id="apcBuyRow" hidden>
       <span class="apc-buystat">
-        <span>KB 서울 매수우위</span><b id="apcBuyVal">—</b><small id="apcBuyDate"></small><i class="apc-badge neutral" id="apcBuyBadge">—</i><span class="d" id="apcBuyDelta"></span>
+        <span>R-ONE 서울 매매수급</span><b id="apcBuyVal">—</b><small id="apcBuyDate"></small><i class="apc-badge neutral" id="apcBuyBadge">—</i><span class="d" id="apcBuyDelta"></span>
       </span>
-      <button class="apc-tog" id="apcBuyTog" type="button" role="switch" aria-checked="false" aria-label="KB 서울 매수우위지수 겹쳐보기"><i></i>매수우위 겹쳐보기</button>
+      <button class="apc-tog" id="apcBuyTog" type="button" role="switch" aria-checked="false" aria-label="R-ONE 서울 매매수급지수 겹쳐보기"><i></i>매매수급 겹쳐보기</button>
     </div>
     <div class="apc-body">
       <div class="apc-scroll" id="apcScroll">
@@ -1034,12 +1036,12 @@
       <span class="lg avg"><i></i>장기 평균</span>
       <span class="lg loan"><i></i>예상대출금리</span>
       <span class="lg base"><i></i>기준금리</span>
-      <span class="lg buy" id="apcLgBuy" hidden><i></i>KB 서울 매수우위(우축)</span>
-      <span class="lg l20" id="apcLg20" hidden><i></i>관심선 20</span>
-      <span class="lg l100" id="apcLg100" hidden><i></i>매수우위선 100</span>
+      <span class="lg buy" id="apcLgBuy" hidden><i></i>R-ONE 매매수급(우축)</span>
+      <span class="lg l20" id="apcLg20" hidden><i></i>균형선 100</span>
+      <span class="lg l100" id="apcLg100" hidden><i></i>95 경계선</span>
     </div>
-    <p class="apc-buynote" id="apcBuyNote" hidden>20 이하 ‘관심’ · 바닥 후 반등 시 ‘매수 시그널’ (집값 저점은 보통 6~9개월 후행)</p>
-    <p class="apc-foot">건수 <b>AUCT</b> · 금리 <b>한국은행 기준금리 / 주택담보 예상대출금리</b> · 매수우위 <b>KB부동산 주간·월간 매수우위지수(서울)</b> · 2006.01~현재 월별 평균 흐름을 한눈에 볼 수 있습니다.</p>
+    <p class="apc-buynote" id="apcBuyNote" hidden>100 = 매수자·매도자 균형 · 95 이하 ‘하락 압력’ · 105 이상 ‘매수 우위’ (한국부동산원 R-ONE 주간 매매수급지수 · 서울)</p>
+    <p class="apc-foot">건수 <b>AUCT</b> · 금리 <b>한국은행 기준금리 / 주택담보 예상대출금리</b> · 매매수급 <b>한국부동산원 R-ONE 주간 매매수급지수(서울)</b> · 2006.01~현재 월별 평균 흐름을 한눈에 볼 수 있습니다.</p>
   </section>
 
   <figure class="cat-img"><img src="img/1797766744031.png" alt="경매 매각 건수 진입 타이밍과 청산 타이밍" loading="lazy"></figure><div class="auc-tools-bottom">
@@ -1363,47 +1365,55 @@
   }
 
   let aptAuction = null;
-  /* 2026-12-31 사용자 요청: 상단 경매 그래프 매수우위 겹쳐보기 기본 OFF. 키를 v2로 올려 이전 ON 저장값은 무시, 사용자가 켜면 유지 */
-  const APC = { mode: 'fit', pts: [], geo: null, avg: null, buy: null, buyMap: null, buyOn: false };
-  try { if (localStorage.getItem('auction_buy_overlay_v2') === '1') APC.buyOn = true; } catch (e) {}
+  /* 2026-12-31 사용자 요청: 상단 경매 그래프 겹쳐보기 지표를 KB 매수우위 → R-ONE 서울 매매수급지수로 교체 · 기본 OFF.
+     새 키 auction_supply_overlay_v1 — 이전 KB 키(auction_buy_overlay_v2)는 무시하므로 기존 방문자도 OFF로 열리고, 사용자가 켜면 유지 */
+  const APC = { mode: 'fit', pts: [], geo: null, avg: null, sup: null, supMap: null, supOn: false };
+  try { if (localStorage.getItem('auction_supply_overlay_v1') === '1') APC.supOn = true; } catch (e) {}
 
-  /* ── KB 서울 매수우위지수 (data/kb_buy_index.json · 2026-12-30 #64095·#64107·#64138) ──
-     경매건수 그래프 하나 안에 오른쪽 Y축(0~120) 이중축으로 겹쳐 그린다.
-     실측: KB부동산 데이터허브 매수우위지수 서울 — 월간 2006.01~2026.12 · 주간 2021.12.27~2026.12.21.
-     상태: 20 이하 '관심' / 20 이하 저점 후 의미 있는 반등 '매수 시그널' / 20~35 '접근' / 35 초과 '중립' */
-  const APC_BUY_MAX = 120;
-  function apcBuyMonthlyMap() {
-    const mm = APC.buy && APC.buy.monthly;
-    if (!mm || !mm.months || !mm.values) return null;
+  /* ── R-ONE 서울 매매수급지수 (data/rone_supply_index.json · 2026-12-31 사용자 요청) ──
+     경매건수 그래프 하나 안에 오른쪽 Y축(60~120) 이중축으로 주간 실측(2020-12-28~)을 겹쳐 그린다.
+     실측: 한국부동산원 R-ONE 주간아파트동향 '(주) 매매수급동향' 서울 — 주 311 · 100 균형 · 95 경계.
+     상태: 105 이상 '매수 우위' / 95 이하 '하락 압력' / 그 밖 '중립' */
+  const APC_SUP_MIN = 60, APC_SUP_MAX = 120;
+  function apcSupSeries() {
+    const s = APC.sup && APC.sup.series;
+    return Array.isArray(s) ? s : [];
+  }
+  function apcSupMonthlyMap() {
+    const list = apcSupSeries();
+    const acc = {};
+    for (let i = 0; i < list.length; i++) {
+      const x = list[i]; if (!x || !x.d) continue;
+      const v = +x.v; if (!isFinite(v)) continue;
+      const k = String(x.d).slice(0, 7);
+      (acc[k] = acc[k] || []).push(v);
+    }
     const map = {};
-    for (let i = 0; i < mm.months.length; i++) map[mm.months[i]] = mm.values[i];
+    Object.keys(acc).forEach(k => { const a = acc[k]; let sm = 0; for (let i = 0; i < a.length; i++) sm += a[i]; map[k] = sm / a.length; });
     return map;
   }
-  function apcBuyState() {
-    const w = APC.buy && APC.buy.weekly;
-    if (!w || !w.values || !w.values.length) return null;
-    const n = w.values.length;
-    const v = +w.values[n - 1];
-    const prev = n > 1 ? +w.values[n - 2] : null;
-    let low = v, lowDate = w.dates[n - 1];
-    for (let i = Math.max(0, n - 52); i < n; i++) { const x = +w.values[i]; if (x < low) { low = x; lowDate = w.dates[i]; } }
+  function apcSupState() {
+    const list = apcSupSeries();
+    if (!list.length) return null;
+    const last = list[list.length - 1], prev = list.length > 1 ? list[list.length - 2] : null;
+    const v = +last.v, pv = prev ? +prev.v : null;
     let state = 'neutral', label = '중립';
-    if (v <= 20) { state = 'watch'; label = '관심'; }
-    else if (low <= 20 && (v - low) >= 2 && prev != null && v >= prev + 0.5) { state = 'buy'; label = '매수 시그널'; }
-    else if (v <= 35) { state = 'near'; label = '접근'; }
-    return { v: v, prev: prev, date: w.dates[n - 1], low: low, lowDate: lowDate, state: state, label: label, delta: prev != null ? v - prev : null };
+    if (v >= 105) { state = 'buy'; label = '매수 우위'; }
+    else if (v <= 95) { state = 'drop'; label = '하락 압력'; }
+    return { v: v, prev: pv, date: last.d, delta: pv != null ? v - pv : null, state: state, label: label,
+             n: list.length, first: list[0].d };
   }
-  function apcBuySync() {
+  function apcSupSync() {
     const row = $('#apcBuyRow');
     if (!row) return;
-    const st = apcBuyState();
+    const st = apcSupState();
     if (!st) { row.hidden = true; return; }
     row.hidden = false;
     const dt = String(st.date).split('-');
     $('#apcBuyVal').textContent = st.v.toFixed(1);
     $('#apcBuyDate').textContent = (+dt[1]) + '.' + (+dt[2]);
-    $('#apcBuyDate').title = st.date + ' 기준 (KB부동산 주간)';
-    $('#apcBuyVal').title = 'KB부동산 주간 서울 매수우위지수 ' + st.v.toFixed(1) + ' (' + st.date + ', 전주 대비 ' + (st.delta == null ? '—' : st.delta.toFixed(1) + 'p') + ') · 그래프 선은 월간 2006.01~2026.12 실측';
+    $('#apcBuyDate').title = st.date + ' 기준 (한국부동산원 R-ONE 주간)';
+    $('#apcBuyVal').title = '한국부동산원 R-ONE 주간 서울 매매수급지수 ' + st.v.toFixed(1) + ' (' + st.date + ', 전주 대비 ' + (st.delta == null ? '—' : st.delta.toFixed(1) + 'p') + ') · 그래프 선은 주간 실측 ' + String(st.first).slice(0, 7).replace('-', '.') + '~' + dt[0] + '.' + (+dt[1]) + ' · 100 균형선 · 95 경계선';
     const bd = $('#apcBuyBadge');
     bd.textContent = st.label;
     bd.className = 'apc-badge ' + st.state;
@@ -1412,7 +1422,7 @@
       dl.textContent = (st.delta > 0 ? '▲' : '▼') + Math.abs(st.delta).toFixed(1) + 'p';
       dl.className = 'd ' + (st.delta > 0 ? 'up' : 'dn');
     } else { dl.textContent = ''; dl.className = 'd'; }
-    const on = APC.buyOn;
+    const on = APC.supOn;
     const tg = $('#apcBuyTog');
     if (tg) { tg.classList.toggle('on', on); tg.setAttribute('aria-checked', on ? 'true' : 'false'); }
     ['#apcLgBuy', '#apcLg20', '#apcLg100', '#apcBuyNote'].forEach(sel => { const el = $(sel); if (el) el.hidden = !on; });
@@ -1521,7 +1531,7 @@
     const cnt = n => n == null ? '—' : aptNum(n) + '<em>건</em>';
     const rate = n => n == null ? '—' : (Math.round(n * 100) / 100).toFixed(2) + '<em>%</em>';
     box.innerHTML =
-      '<div class="apc-kpi"><span>경매건수 평균' + (mLabel ? ' · ' + esc(mLabel) : '') + '</span><b>' + cnt(monthAvg) + '</b></div>' +
+      '<div class="apc-kpi"><span>경매건수 월평균' + (mLabel ? ' · ' + esc(mLabel) : '') + '</span><b>' + cnt(monthAvg) + '</b></div>' +
       '<div class="apc-kpi c-wk"><span>장기 평균(2006~)</span><b>' +
         (avgAll != null ? aptNum(avgAll) + '건' : '—') +
         (diff != null && diff !== 0 ? ' <i class="' + (diff > 0 ? 'up' : 'down') + '">' + (diff > 0 ? '▲' : '▼') + aptNum(Math.abs(diff)) + '</i>' : '') +
@@ -1538,23 +1548,38 @@
     APC.pts = pts; APC.avg = avgAll;
     apcKpis(a, pts, avgAll);
 
-    const buyMap = APC.buyOn ? apcBuyMonthlyMap() : null;
-    const buyOn = !!buyMap;
-    APC.buyMap = buyMap;
+    const supOn = !!APC.supOn;
+    const supMap = supOn ? apcSupMonthlyMap() : null;
+    APC.supMap = supMap;
 
     const wide = APC.mode === 'wide';
     const W = wide ? 780 : 440, H = 300;
-    const padL = 32, padR = buyOn ? 46 : 28, padT = 40, padB = 54;
-    const pw = W - padL - padR, ph = H - padT - padB;
+    const padL = 32, padT = 40, padB = 54;
     const miMax = pts[pts.length - 1].mi || 1;
+    // R-ONE 주간 실측(2020-12-28~) → 2006~2026 월 축 위의 소수 월 인덱스로 매핑(보간 없음)
+    const supPts = [];
+    if (supOn) {
+      apcSupSeries().forEach(x => {
+        if (!x || !x.d) return;
+        const dp = String(x.d).split('-'); const yy = +dp[0], mm = +dp[1], dd = +dp[2] || 1;
+        if (!yy || !mm) return;
+        const dim = new Date(yy, mm, 0).getDate();
+        // 해당 월 슬롯(전월 포인트~이번 달 포인트) 안에 날짜 비율로 배치 — 월 포인트(월초)와 겹치지 않고 2026.12 마지막 주까지 축 안에 들어온다
+        const mi = (yy - fy) * 12 + (mm - fm) - 1 + dd / dim;
+        if (mi < 0 || mi > miMax + 0.001) return;
+        const v = +x.v; if (!isFinite(v)) return;
+        supPts.push({ mi: mi, v: v });
+      });
+    }
+    const supDraw = supOn && supPts.length > 0;
+    const padR = supDraw ? 44 : 28;
+    const pw = W - padL - padR, ph = H - padT - padB;
     const yMax = 3000, rMax = 9;
     const X = mi => padL + (mi / miMax) * pw;
     const Y = v => padT + ph - (Math.max(0, Math.min(v, yMax)) / yMax) * ph;
     const R = v => padT + ph - (Math.max(0, Math.min(v, rMax)) / rMax) * ph;
-    const B = v => padT + ph - (Math.max(0, Math.min(v, APC_BUY_MAX)) / APC_BUY_MAX) * ph;
+    const S = v => padT + ph - (Math.max(APC_SUP_MIN, Math.min(v, APC_SUP_MAX)) - APC_SUP_MIN) / (APC_SUP_MAX - APC_SUP_MIN) * ph;
     const miOf = (y, m) => (y - fy) * 12 + (m - fm);
-    const buyPts = [];
-    if (buyOn) pts.forEach(p => { const v = buyMap[p.y + '-' + pad(p.m)]; if (v != null && isFinite(+v)) buyPts.push({ mi: p.mi, v: +v, y: p.y, m: p.m }); });
 
     const s = [];
     s.push(`<svg class="apc-svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">`);
@@ -1566,12 +1591,11 @@
       s.push(`<line x1="${padL}" y1="${gy.toFixed(1)}" x2="${padL+pw}" y2="${gy.toFixed(1)}" stroke="#EAE2D2" stroke-width="0.8"/>`);
       s.push(`<text x="${padL-4}" y="${(gy+3).toFixed(1)}" text-anchor="end" font-size="8" fill="#9A917F">${aptNum(g)}</text>`);
     }
-    if (buyOn) {
-      // 오른쪽 이중축: KB 서울 매수우위지수 0~120 (100↔9% · 80↔6% · 40↔3% · 0↔0% — 기존 금리축과 같은 눈금)
-      for (let t = 0; t <= APC_BUY_MAX; t += 20) {
-        const ty = B(t);
-        const pct = (t % 40 === 0) ? `<tspan font-size="6.3" font-weight="700" fill="#B08A45" dx="1.5">${(t / 40 * 3)}%</tspan>` : '';
-        s.push(`<text x="${padL+pw+4}" y="${(ty+3).toFixed(1)}" text-anchor="start" font-size="8" font-weight="800" fill="${t <= 20 ? '#C98600' : '#A66A08'}">${t}${pct}</text>`);
+    if (supDraw) {
+      // 오른쪽 이중축: R-ONE 서울 매매수급지수 60~120 (하단 금리 % 눈금과 겹치지 않게 60/80/100/120)
+      for (let t = APC_SUP_MIN; t <= APC_SUP_MAX; t += 20) {
+        const ty = S(t);
+        s.push(`<text x="${padL+pw+4}" y="${(ty+3).toFixed(1)}" text-anchor="start" font-size="8" font-weight="800" fill="${t === 100 ? '#1B365D' : '#0B7377'}">${t}</text>`);
       }
     } else {
       for (let rg = 0; rg <= rMax; rg += 3) {
@@ -1609,16 +1633,15 @@
     if (avgAll != null) {
       const ay = Y(avgAll);
       s.push(`<line x1="${padL}" y1="${ay.toFixed(1)}" x2="${padL+pw}" y2="${ay.toFixed(1)}" stroke="#8FB3D9" stroke-width="0.8" stroke-dasharray="5 4" opacity="0.85"/>`);
-      s.push(`<rect x="${(padL+pw-92).toFixed(1)}" y="${padT+2}" width="88" height="15" rx="7.5" fill="#fff" opacity="0.92" stroke="#5F7A96" stroke-width="0.8"/><text x="${(padL+pw-48).toFixed(1)}" y="${padT+12.5}" text-anchor="middle" font-size="8.2" font-weight="800" fill="#4E6B86">장기 평균 ${aptNum(avgAll)}건</text>`);
     }
 
-    if (buyOn && buyPts.length) {
-      const y100 = B(100), y20 = B(20);
-      s.push(`<line x1="${padL}" y1="${y100.toFixed(1)}" x2="${padL+pw}" y2="${y100.toFixed(1)}" stroke="#8E99A6" stroke-width="0.9" stroke-dasharray="4 4" opacity="0.8"/>`);
-      s.push(`<text x="${(padL+pw-3).toFixed(1)}" y="${(y100-3.2).toFixed(1)}" text-anchor="end" font-size="6.8" font-weight="800" fill="#7E8A98">매수우위선 100</text>`);
-      s.push(`<line x1="${padL}" y1="${y20.toFixed(1)}" x2="${padL+pw}" y2="${y20.toFixed(1)}" stroke="#E0A100" stroke-width="1.15" stroke-dasharray="4 3" opacity="0.95"/>`);
-      s.push(`<rect x="${(padL+pw-48).toFixed(1)}" y="${(y20+3).toFixed(1)}" width="46" height="13" rx="6.5" fill="#FFF8E2" stroke="#E0A100" stroke-width="0.8"/>`);
-      s.push(`<text x="${(padL+pw-25).toFixed(1)}" y="${(y20+12).toFixed(1)}" text-anchor="middle" font-size="7.6" font-weight="900" fill="#A86400">관심 20</text>`);
+    if (supDraw) {
+      /* R-ONE 기준선: 100 균형선(딥네이비 점선) · 95 경계선(은은한 티얼 점선) — 왼쪽 끝에 라벨 */
+      const y100 = S(100), y95 = S(95);
+      s.push(`<line x1="${padL}" y1="${y100.toFixed(1)}" x2="${padL+pw}" y2="${y100.toFixed(1)}" stroke="#1B365D" stroke-width="1.0" stroke-dasharray="5 4" opacity="0.72"/>`);
+      s.push(`<text x="${(padL+4).toFixed(1)}" y="${(y100-3.4).toFixed(1)}" text-anchor="start" font-size="6.9" font-weight="900" fill="#1B365D" stroke="#FFFDF8" stroke-width="2.2" paint-order="stroke">균형선 100</text>`);
+      s.push(`<line x1="${padL}" y1="${y95.toFixed(1)}" x2="${padL+pw}" y2="${y95.toFixed(1)}" stroke="#7FB3B5" stroke-width="0.95" stroke-dasharray="2 3" opacity="0.95"/>`);
+      s.push(`<text x="${(padL+4).toFixed(1)}" y="${(y95+9.2).toFixed(1)}" text-anchor="start" font-size="6.6" font-weight="800" fill="#5E8E90" stroke="#FFFDF8" stroke-width="2.2" paint-order="stroke">95 경계선</text>`);
     }
 
     const cp = pts.map(p => `${X(p.mi).toFixed(1)},${Y(p.count).toFixed(1)}`).join(' ');
@@ -1637,20 +1660,19 @@
     });
     s.push(`<polyline points="${bp.join(' ')}" fill="none" stroke="#FFD400" stroke-width="0.9" stroke-linejoin="round"/>`);
 
-    if (buyOn && buyPts.length) {
-      // KB 서울 매수우위지수 실선(앰버) — 월간 실측값을 월 축에 1:1 매핑(보간 없음)
-      const bpl = buyPts.map(q => `${X(q.mi).toFixed(1)},${B(q.v).toFixed(1)}`).join(' ');
-      s.push(`<polyline points="${bpl}" fill="none" stroke="#FFC94D" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.26"/>`);
-      s.push(`<polyline points="${bpl}" fill="none" stroke="#D97706" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>`);
-      let mn = buyPts[0]; buyPts.forEach(q => { if (q.v < mn.v) mn = q; });
-      let rmn = null; buyPts.forEach(q => { if (q.mi >= miMax - 60 && (!rmn || q.v < rmn.v)) rmn = q; });
-      const mark = (q, txt, above) => {
-        const mx = X(q.mi), my = B(q.v);
-        s.push(`<circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="2.7" fill="#C77800" stroke="#FFFDF8" stroke-width="0.9"/>`);
-        s.push(`<text x="${mx.toFixed(1)}" y="${(above ? my - 6 : my + 11).toFixed(1)}" text-anchor="middle" font-size="7.3" font-weight="900" fill="#A86400" stroke="#FFFDF8" stroke-width="2" paint-order="stroke">${esc(txt)}</text>`);
-      };
-      if (rmn && rmn !== mn) mark(rmn, rmn.y + '.' + pad(rmn.m) + ' ' + rmn.v.toFixed(1), true);
-      mark(mn, mn.y + '.' + pad(mn.m) + ' 최저 ' + mn.v.toFixed(1), true);
+    if (supDraw) {
+      // R-ONE 서울 매매수급지수 실선(티얼) — 주간 실측값을 날짜 비율대로 매핑(보간 없음)
+      const spl = supPts.map(q => `${X(q.mi).toFixed(1)},${S(q.v).toFixed(1)}`).join(' ');
+      s.push(`<polyline points="${spl}" fill="none" stroke="#8FE0DD" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.30"/>`);
+      s.push(`<polyline points="${spl}" fill="none" stroke="#0E8C8C" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>`);
+      const q = supPts[supPts.length - 1];
+      const qx = X(q.mi), qy = S(q.v);
+      s.push(`<circle cx="${qx.toFixed(1)}" cy="${qy.toFixed(1)}" r="2.8" fill="#0E8C8C" stroke="#FFFDF8" stroke-width="1"/>`);
+      s.push(`<text x="${(qx - 10).toFixed(1)}" y="${(qy - 11).toFixed(1)}" text-anchor="end" font-size="8.2" font-weight="900" fill="#0B7377" stroke="#FFFDF8" stroke-width="2.4" paint-order="stroke">R-ONE ${q.v.toFixed(1)}</text>`);
+    }
+
+    if (avgAll != null) {
+      s.push(`<rect x="${(padL+pw-92).toFixed(1)}" y="${padT+2}" width="88" height="15" rx="7.5" fill="#fff" opacity="0.92" stroke="#5F7A96" stroke-width="0.8"/><text x="${(padL+pw-48).toFixed(1)}" y="${padT+12.5}" text-anchor="middle" font-size="8.2" font-weight="800" fill="#4E6B86">장기 평균 ${aptNum(avgAll)}건</text>`);
     }
 
     APC_STARS.forEach(st => {
@@ -1666,7 +1688,7 @@
     s.push(`<circle cx="${lx2.toFixed(1)}" cy="${ly2.toFixed(1)}" r="6.2" fill="none" stroke="#1B365D" stroke-width="0.8" opacity="0.35"/>`);
     const anchor = lx2 > padL + pw - 44 ? 'end' : 'start';
     const offx = anchor === 'end' ? -7 : 7;
-    s.push(`<text x="${(lx2+offx).toFixed(1)}" y="${(ly2-5).toFixed(1)}" text-anchor="${anchor}" font-size="9.6" font-weight="900" fill="#1B365D">평균 ${aptNum(lastP.count)}건</text>`);
+    s.push(`<text x="${(lx2+offx).toFixed(1)}" y="${(ly2-5).toFixed(1)}" text-anchor="${anchor}" font-size="9.6" font-weight="900" fill="#1B365D">월평균 ${aptNum(lastP.count)}건</text>`);
     const lr = R(lastP.base);
     s.push(`<circle cx="${lx2.toFixed(1)}" cy="${lr.toFixed(1)}" r="2.6" fill="#A8801F"/>`);
     s.push(`<text x="${(lx2+offx).toFixed(1)}" y="${(lr+11).toFixed(1)}" text-anchor="${anchor}" font-size="9" font-weight="900" fill="#A8801F">${Number(lastP.base).toFixed(2)}%</text>`);
@@ -1703,7 +1725,7 @@
       guide.querySelector('circle').setAttribute('cy', pY.toFixed(1));
     }
     let buyTip = '';
-    if (APC.buyOn && APC.buyMap) { const bv = APC.buyMap[p.y + '-' + pad(p.m)]; if (bv != null) buyTip = `<span class="t-buy">KB 매수우위 ${(+bv).toFixed(1)} (월간)</span>`; }
+    if (APC.supOn && APC.supMap) { const sv = APC.supMap[p.y + '-' + pad(p.m)]; if (sv != null) buyTip = `<span class="t-buy">R-ONE 매매수급 ${(+sv).toFixed(1)} (월평균)</span>`; }
     tip.innerHTML = `<b>${p.y}.${pad(p.m)}</b><span class="t-count">진행 ${aptNum(p.count)}건</span><span class="t-loan">예상대출 ${p.loan==null?'—':p.loan.toFixed(2)+'%'}</span><span class="t-base">기준금리 ${p.base==null?'—':p.base.toFixed(2)+'%'}</span>` + buyTip;
     tip.hidden = false;
     const box = $('#apcScroll').getBoundingClientRect();
@@ -1766,9 +1788,9 @@
     apcRender();
   });
   $('#apcBuyTog').addEventListener('click', () => {
-    APC.buyOn = !APC.buyOn;
-    try { localStorage.setItem('auction_buy_overlay_v2', APC.buyOn ? '1' : '0'); localStorage.removeItem('auction_buy_overlay'); } catch (e) {}
-    apcBuySync();
+    APC.supOn = !APC.supOn;
+    try { localStorage.setItem('auction_supply_overlay_v1', APC.supOn ? '1' : '0'); } catch (e) {}
+    apcSupSync();
     apcRender();
     apcHide();
   });
@@ -1884,11 +1906,11 @@
       $('#apaSido').textContent = '데이터를 불러오지 못했습니다.';
     });
 
-  fetch('data/kb_buy_index.json?t=' + Date.now())
+  fetch('data/rone_supply_index.json?t=' + Date.now())
     .then(r => r.json())
     .then(d => {
-      APC.buy = d;
-      apcBuySync();
+      APC.sup = d;
+      apcSupSync();
       apcRender();
     })
     .catch(() => {
