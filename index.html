@@ -322,16 +322,6 @@
   .ms-foot{margin:9px 3px 0;font-size:10.5px;line-height:1.65;color:#9A917F;word-break:keep-all}
   .ms-foot b{color:#7C7261}
 
-  /* ── 오늘의 주요거래 TOP 10 (data/top_trades.json · 2027-01-01 사용자 요청) ── */
-  .tt-row{display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:center;column-gap:9px;padding:8px 2px;border-top:1px solid #F4ECDC}
-  .tt-row:first-child{border-top:0}
-  .tt-rank{font-size:17px;font-weight:900;color:#1B365D;text-align:center;font-variant-numeric:tabular-nums}
-  .tt-name{font-size:14.5px;font-weight:900;color:#3B362D;letter-spacing:-0.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .tt-rec{display:inline-block;margin-left:5px;padding:1px 6px;border-radius:999px;background:#D32F2F;color:#fff;font-size:10px;font-weight:900;vertical-align:2px}
-  .tt-meta{font-size:11.5px;font-weight:700;color:#8C8371;letter-spacing:-0.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .tt-price{font-size:16px;font-weight:900;color:#1B365D;letter-spacing:-0.4px;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
-  .tt-row.rec .tt-price{color:#D32F2F}
-  .tt-per{font-size:11px;font-weight:800;color:#9A917F;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 
   .ms-empty{margin:0;padding:16px 10px;text-align:center;font-size:13px;font-weight:700;line-height:1.6;color:#7C7261;word-break:keep-all;font-family:inherit}
 
@@ -1269,17 +1259,6 @@
   </a>
 </div>
 
-<!-- 🏆 오늘의 주요거래 TOP 10 — data/top_trades.json (2027-01-01 사용자 요청 · 국토부 실거래가 · apt.today) -->
-<section class="ms-section" id="topTrades" aria-label="오늘의 주요거래 TOP 10">
-  <div class="ms-head">
-    <h2>🏆 <span id="ttDate">1월 1일</span> 오늘의 주요거래 TOP 10</h2>
-    <p>평당가 순 · 국토부 실거래가 기준</p>
-  </div>
-  <div class="ms-card"><div id="ttList"><p class="ms-empty">주요거래 데이터를 불러오는 중…</p></div></div>
-  <p class="ms-foot">출처 · 국토부 실거래가 · 오늘의 아파트 apt.today</p>
-
-
-</section>
 
 <!-- 📉 서울 수급지수 (주간 · R-ONE + KB) — auction 페이지 맨 아래 카드 (2026-12-31 사용자 요청)
      "주간변동률에 KB부동산 서울매수우위 그래프도 중첩시켜줘. 그게 더 선행하잖아. 그리고 그래프 내에서 핀치줌인아웃 가능하게 해주고." + "auction 맨아래에 추가해주고"
@@ -3865,17 +3844,6 @@
 
   bgEnsure();
 })();
-</script>
-<script>
-fetch('data/top_trades.json?t=' + Date.now()).then(r=>r.json()).then(d=>{
-  document.getElementById('ttDate').textContent=d.dateLabel||'';
-  document.getElementById('ttList').innerHTML=d.items.map(i=>
-    '<div class="tt-row'+(i.record?' rec':'')+'"><div class="tt-rank">'+i.rank+'</div>'+
-    '<div><div class="tt-name">'+i.name+(i.record?'<span class="tt-rec">신고가</span>':'')+'</div>'+
-    '<div class="tt-meta">'+i.gu+' · '+i.area+'㎡ ('+i.pyeong+'평) · '+i.tradeDate+' 거래</div></div>'+
-    '<div><div class="tt-price">'+i.priceEok+'억</div><div class="tt-per">'+i.perPyeong+'</div></div></div>'
-  ).join('');
-}).catch(()=>{document.getElementById('ttList').innerHTML='<p class="ms-empty">주요거래 데이터를 불러오지 못했습니다.</p>';});
 </script>
 </body>
 </html>
