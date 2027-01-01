@@ -1277,14 +1277,6 @@
   </div>
   <div class="ms-card"><div id="ttList"><p class="ms-empty">주요거래 데이터를 불러오는 중…</p></div></div>
   <p class="ms-foot">출처 · 국토부 실거래가 · 오늘의 아파트 apt.today</p>
-  <div class="ms-head" style="margin-top:14px"><h2>🏘️ 송파권 주요 거래 내역</h2><p>출처 · 월천도사</p></div>
-  <div class="ms-card"><div id="ttSongpa"><p class="ms-empty">불러오는 중…</p></div></div>
-  <p class="ms-foot" id="ttSongpaNote"></p>
-  <div class="ms-head" style="margin-top:14px"><h2>🚇 서울 3호선 역별 대장 아파트</h2><p>전용 84㎡ 매매 실거래가 · 2026.12.31 조사</p></div>
-  <div class="ms-card"><div id="ttLine3"><p class="ms-empty">불러오는 중…</p></div></div>
-  <p class="ms-foot">출처 · 국토부 실거래가 · Asset_1page</p>
-  <div class="ms-head" style="margin-top:14px"><h2>🔺 아파트 신고가 실거래 목록</h2><p>27.01.01 · 출처 · 그로의 부동산 연구소</p></div>
-  <div class="ms-card"><div id="ttRecords"><p class="ms-empty">불러오는 중…</p></div></div>
 
 
 </section>
@@ -3883,16 +3875,6 @@ fetch('data/top_trades.json?t=' + Date.now()).then(r=>r.json()).then(d=>{
     '<div class="tt-meta">'+i.gu+' · '+i.area+'㎡ ('+i.pyeong+'평) · '+i.tradeDate+' 거래</div></div>'+
     '<div><div class="tt-price">'+i.priceEok+'억</div><div class="tt-per">'+i.perPyeong+'</div></div></div>'
   ).join('');
-  if(d.songpa){document.getElementById('ttSongpa').innerHTML=d.songpa.items.map(i=>
-    '<div class="tt-row" style="grid-template-columns:minmax(0,1fr) auto"><div><div class="tt-name">'+i.name+'</div>'+
-    '<div class="tt-meta">'+i.rows.map(r=>r.pyeong+' '+r.price).join(' · ')+'</div></div></div>').join('');
-    document.getElementById('ttSongpaNote').textContent='참고 · '+d.songpa.note+' (출처 · '+d.songpa.source+')';}
-  if(d.line3){document.getElementById('ttLine3').innerHTML=d.line3.items.map(i=>
-    '<div class="tt-row" style="grid-template-columns:86px minmax(0,1fr) auto"><div class="tt-meta" style="font-weight:900;color:#C62828">'+i.station+'</div>'+
-    '<div class="tt-name">'+i.name+'</div><div class="tt-price">'+i.price+'</div></div>').join('');}
-  if(d.recordHighs){document.getElementById('ttRecords').innerHTML=d.recordHighs.items.map(i=>
-    '<div class="tt-row" style="grid-template-columns:minmax(0,1fr) auto"><div><div class="tt-name">'+i.name+'<span class="tt-rec">신고가</span></div>'+
-    '<div class="tt-meta">'+i.region+' · '+i.size+'</div></div><div class="tt-price" style="color:#D32F2F">'+i.price+'</div></div>').join('');}
 }).catch(()=>{document.getElementById('ttList').innerHTML='<p class="ms-empty">주요거래 데이터를 불러오지 못했습니다.</p>';});
 </script>
 </body>
