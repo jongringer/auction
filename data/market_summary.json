@@ -68,7 +68,7 @@
     "asOf": "01/02",
     "asOfText": "대장 단지 77곳 · 1월 2일 기준",
     "overallLabel": "토허제 지역 전체 · 고점 대비",
-    "overallPct": -4.8,
+    "overallPct": -4.9,
     "upTitle": "많이 오른 곳",
     "upPeriod": "1주",
     "up": [
@@ -82,22 +82,22 @@
         "listings": -14
       },
       {
-        "name": "래미안트리베라1단지",
-        "district": "강북구",
-        "dong": "미아동",
-        "area": 85,
-        "price": "11.9억",
-        "pct": 3.5,
-        "listings": -3
-      },
-      {
         "name": "주공아파트 5단지",
         "district": "송파구",
         "dong": "잠실동",
         "area": 76,
         "price": "32.5억",
         "pct": 3.2,
-        "listings": -42
+        "listings": -44
+      },
+      {
+        "name": "목동신시가지1",
+        "district": "양천구",
+        "dong": "목동",
+        "area": 98,
+        "price": "29억",
+        "pct": 2.8,
+        "listings": -5
       }
     ],
     "downTitle": "많이 내린 곳",
@@ -108,9 +108,9 @@
         "district": "서초구",
         "dong": "반포동",
         "area": 85,
-        "price": "46.9억",
-        "pct": -16.2,
-        "listings": 265
+        "price": "46.5억",
+        "pct": -17.0,
+        "listings": 269
       },
       {
         "name": "아크로리버파크",
@@ -119,7 +119,7 @@
         "area": 85,
         "price": "42.8억",
         "pct": -14.4,
-        "listings": 117
+        "listings": 116
       },
       {
         "name": "고덕아르테온",
@@ -128,7 +128,7 @@
         "area": 85,
         "price": "21억",
         "pct": -6.7,
-        "listings": 38
+        "listings": 40
       }
     ]
   },
