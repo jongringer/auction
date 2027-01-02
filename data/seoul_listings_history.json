@@ -9,8 +9,8 @@
   "sourceUrl": "https://asil.kr/app/offer_sum_chart.jsp?area=11",
   "sourceEndpoint": "https://asil.kr/app/data/data_offer_sum.jsp?apt=&area=11&deal=123&mode=2",
   "note": "온라인상 중개사가 같은 매물을 중복 게재하면 1건으로 집계한 수치(아실). 총매물수 = 매매 + 전세 + 월세. 아실 원천에 값이 없는 날은 추정하지 않고 비워 둔다(그래프는 선으로 이어 표시).",
-  "updatedAt": "2027-01-01",
-  "latestDate": "2027-01-01",
+  "updatedAt": "2027-01-02",
+  "latestDate": "2027-01-02",
   "baselineDate": "2023-01-01",
   "rangeStart": "2023-01-01",
   "missingCount": 62,
@@ -1478,6 +1478,7 @@
     { "date": "2026-12-29", "sale": 86278, "jeonse": 22532, "wolse": 20788, "total": 129598 },
     { "date": "2026-12-30", "sale": 87076, "jeonse": 22695, "wolse": 21059, "total": 130830 },
     { "date": "2026-12-31", "sale": 86293, "jeonse": 22601, "wolse": 21032, "total": 129926 },
-    { "date": "2027-01-01", "sale": 86221, "jeonse": 22515, "wolse": 20905, "total": 129641 }
+    { "date": "2027-01-01", "sale": 86221, "jeonse": 22515, "wolse": 20905, "total": 129641 },
+    { "date": "2027-01-02", "sale": 85165, "jeonse": 22140, "wolse": 20533, "total": 127838 }
   ]
 }
